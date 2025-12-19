@@ -3,7 +3,7 @@
 #
 cmake_minimum_required (VERSION 3.9)
 
-project ("STreeD")
+project ("SOGAR")
 include(CTest)
 set (CMAKE_CXX_STANDARD 20)
 
@@ -38,15 +38,58 @@ else()
     message(WARNING "OpenMP not found - multithreading will be disabled")
 endif()
 
-if(APPLE)
-	execute_process(COMMAND brew --prefix tbb OUTPUT_VARIABLE TBB_PREFIX OUTPUT_STRIP_TRAILING_WHITESPACE)
-	if(TBB_PREFIX)
-		message(STATUS "Found TBB via Homebrew at: ${TBB_PREFIX}")
-		set(CMAKE_PREFIX_PATH "${TBB_PREFIX};${CMAKE_PREFIX_PATH}")
+# Optional TBB support for parallel processing
+option(USE_TBB "Enable TBB support for parallel processing" ON)
+if(USE_TBB)
+	# Support custom TBB installation via TBB_ROOT environment variable
+	# Users can set: export TBB_ROOT=/path/to/custom/tbb
+	if(DEFINED ENV{TBB_ROOT})
+		message(STATUS "Using TBB_ROOT from environment: $ENV{TBB_ROOT}")
+		list(APPEND CMAKE_PREFIX_PATH "$ENV{TBB_ROOT}")
+		list(APPEND CMAKE_PREFIX_PATH "$ENV{TBB_ROOT}/lib/cmake/TBB")
+		list(APPEND CMAKE_PREFIX_PATH "$ENV{TBB_ROOT}/cmake")
 	endif()
-endif()
+	
+	if(APPLE)
+		# macOS: Try Homebrew installation
+		execute_process(COMMAND brew --prefix tbb OUTPUT_VARIABLE TBB_PREFIX OUTPUT_STRIP_TRAILING_WHITESPACE)
+		if(TBB_PREFIX)
+			message(STATUS "Found TBB via Homebrew at: ${TBB_PREFIX}")
+			set(CMAKE_PREFIX_PATH "${TBB_PREFIX};${CMAKE_PREFIX_PATH}")
+		endif()
+	elseif(UNIX AND NOT APPLE)
+		# Linux/Ubuntu: Add common TBB installation paths
+		# Ubuntu/Debian typically installs to /usr/lib/x86_64-linux-gnu or /usr/lib
+		list(APPEND CMAKE_PREFIX_PATH 
+			"/usr/lib/x86_64-linux-gnu/cmake/TBB"
+			"/usr/lib/cmake/TBB"
+			"/usr/local/lib/cmake/TBB"
+			"/usr/share/cmake/TBB"
+			"/usr/lib64/cmake/TBB"
+			"/opt/intel/oneapi/tbb/latest/lib/cmake/tbb")
+		message(STATUS "Searching for TBB in standard Linux paths")
+	endif()
 
-find_package(TBB REQUIRED)
+	# Try to find TBB - will search in CMAKE_PREFIX_PATH and standard locations
+	find_package(TBB QUIET)
+	
+	if(TBB_FOUND)
+		message(STATUS "✓ TBB found and enabled for parallel processing")
+		message(STATUS "  TBB include dirs: ${TBB_INCLUDE_DIRS}")
+		if(TBB_VERSION)
+			message(STATUS "  TBB version: ${TBB_VERSION}")
+		endif()
+	else()
+		message(FATAL_ERROR "TBB not found! Please install TBB or set TBB_ROOT environment variable.\n"
+			"  Ubuntu/Debian: sudo apt-get install libtbb-dev\n"
+			"  macOS: brew install tbb\n"
+			"  Custom path: export TBB_ROOT=/path/to/tbb\n"
+			"  Or disable TBB: cmake -DUSE_TBB=OFF ..")
+	endif()
+else()
+	message(STATUS "TBB support disabled (use -DUSE_TBB=ON to enable)")
+	add_compile_definitions(DISABLE_TBB)
+endif()
 
 # Optional CUDA support for GPU-accelerated cache
 option(USE_CUDA "Enable CUDA support for GPU-accelerated cache" OFF)
@@ -271,8 +314,8 @@ add_executable(STREED ${PROJECT_SOURCE_DIR}/main.cpp)
 target_include_directories(STREEDLib PUBLIC ${PROJECT_INCLUDE_DIR}) # ${Python3_INCLUDE_DIRS})
 # target_link_libraries(STREEDLib ${Python3_LIBRARIES})
 
-# Add TBB include directories
-if(TBB_FOUND)
+# Add TBB include directories if enabled
+if(USE_TBB AND TBB_FOUND)
 	target_include_directories(STREEDLib PUBLIC ${TBB_INCLUDE_DIRS})
 	target_include_directories(STREED PUBLIC ${TBB_INCLUDE_DIRS})
 endif()
@@ -283,16 +326,25 @@ if(USE_CUDA)
     target_include_directories(STREED PUBLIC ${CUDAToolkit_INCLUDE_DIRS})
 endif()
 
-target_link_libraries(STREEDLib PRIVATE TBB::tbb)
-target_include_directories(STREEDLib PUBLIC /opt/homebrew/include/)
-target_include_directories(STREED PUBLIC /opt/homebrew/include/)
-# Link OpenMP if available
-#if(OpenMP_CXX_FOUND)
-#    target_link_libraries(STREEDLib OpenMP::OpenMP_CXX)
-#endif()
+# Link TBB if enabled
+if(USE_TBB AND TBB_FOUND)
+	target_link_libraries(STREEDLib PRIVATE TBB::tbb)
+	message(STATUS "Linking TBB library")
+endif()
 
-target_link_libraries(STREEDLib PRIVATE OpenMP::OpenMP_CXX)
-target_link_libraries(STREEDLib PRIVATE TBB::tbb)
+# Add platform-specific include directories
+if(APPLE)
+	if(EXISTS "/opt/homebrew/include")
+		target_include_directories(STREEDLib PUBLIC /opt/homebrew/include/)
+		target_include_directories(STREED PUBLIC /opt/homebrew/include/)
+	endif()
+endif()
+
+# Link OpenMP if available
+if(OpenMP_CXX_FOUND)
+	target_link_libraries(STREEDLib PRIVATE OpenMP::OpenMP_CXX)
+	message(STATUS "Linking OpenMP library")
+endif()
 
 # Link CUDA libraries if enabled
 if(USE_CUDA)

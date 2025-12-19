@@ -27,5 +27,5 @@ cp STREED ../STREED-tbb
 cd ..
 
 echo "✅ Built STREED-tbb successfully!"
-echo "   Location: ./build/STREED_tbb"
+echo "   Location: ./STREED-tbb"
 echo "   Features: TBB parallel processing, CPU-only"

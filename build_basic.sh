@@ -10,7 +10,7 @@ cd build_basic
 cmake .. \
     -DCMAKE_BUILD_TYPE=Release \
     -DUSE_CUDA=OFF \
-    -DCMAKE_CXX_FLAGS="-DDISABLE_TBB"
+    -DUSE_TBB=OFF
 
 if [ $? -ne 0 ]; then
     echo "❌ CMake configuration failed"
@@ -28,5 +28,5 @@ cp STREED ../STREED-basic
 cd ..
 
 echo "✅ Built STREED-basic successfully!"
-echo "   Location: ./build/STREED_basic"
+echo "   Location: ./STREED-basic"
 echo "   Features: Sequential processing, CPU-only"
