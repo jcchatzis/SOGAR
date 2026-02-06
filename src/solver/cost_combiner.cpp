@@ -512,6 +512,6 @@ namespace STreeD {
 	template class CostCalculator<EqOpp>;
 	template class CostCalculator<PrescriptivePolicy>;
 	template class CostCalculator<SurvivalAnalysis>;
-	template class CostCalculator<NewOptTask>;
+	template class CostCalculator<Recourse>;
 	
 }

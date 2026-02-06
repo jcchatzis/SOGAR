@@ -13,7 +13,7 @@ namespace STreeD {
 		parameters.DefineNewCategory("Algorithmic Parameters");
 		parameters.DefineNewCategory("Objective Parameters");
 		parameters.DefineNewCategory("Task-specific Parameters");
-		parameters.DefineNewCategory("Task-specific Parameters (new-opt-task)");
+		parameters.DefineNewCategory("Task-specific Parameters (recourse)");
 
 		parameters.DefineStringParameter(
 			"task",
@@ -24,7 +24,7 @@ namespace STreeD {
 			"f1-score", "group-fairness", "survival-analysis",
 			"regression", "cost-complex-regression", "piecewise-linear-regression",
 			"simple-linear-regression", "equality-of-opportunity", "cost-sensitive",
-			"prescriptive-policy", "instance-cost-sensitive", "new-opt-task" }
+			"prescriptive-policy", "instance-cost-sensitive", "recourse" }
 		);
 		parameters.DefineBooleanParameter
 		(
@@ -258,38 +258,20 @@ namespace STreeD {
 			{ "equivalent", "kmeans" },
 			true
 		);
-		// New Optimization Task parameters (new-opt-task) ////////////////////////////////////////////////////
 	parameters.DefineFloatParameter(
 		"gamma",
 		"Gamma parameter for actionable recourse (trade-off between cost and failure rate).",
-		0.5,				// default value
-		"Task-specific Parameters (new-opt-task)",
-		0.0,				// min value
-		1.0		// max value
-	);
-	parameters.DefineStringParameter(
-		"model",
-		"Model name for actionable recourse (e.g., lightgbm, xgboost). Used to locate cost_prediction.csv in tmp/<dataset>/<model>/seed_<num>/ directory.",
-		"lightgbm",		// default value
-		"Task-specific Parameters (new-opt-task)"
+		1.0,
+		"Task-specific Parameters (recourse)",
+		0.0,
+		1.0
 	);
 	parameters.DefineStringParameter(
 		"deny-branch-on-features",
 		"Deny branching on features. This is used to avoid breaking group constraints.",
-		"",		// default value
-		"Task-specific Parameters (new-opt-task)"
+		"",
+		"Task-specific Parameters (recourse)"
 	);
-	parameters.DefineIntegerParameter(
-		"max-pareto-size",
-		"Maximum number of non-dominated solutions to keep in Pareto frontier for actionable recourse optimization. Set to 0 for unlimited (no pruning).",
-		0,		// default value (0 = unlimited, no pruning)
-		"Task-specific Parameters (new-opt-task)",
-		0,		// min value (0 = unlimited)
-		1000	// max value
-	);
-	// Note: multithreading and use-gpu are now compile-time configured via executable selection
-	// No runtime parameters needed - build different executables: STREED_basic, STREED_tbb, STREED_cuda
-	////////////////////////////////////////////////////////////////////////////////////////
 	return parameters;
 	}
 }

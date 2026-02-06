@@ -26,7 +26,7 @@ enum task_type {
     equality_of_opportunity,
     prescriptive_policy,
     survival_analysis,
-    new_opt_task
+    recourse
 };
 
 task_type get_task_type_code(std::string& task) {
@@ -44,7 +44,7 @@ task_type get_task_type_code(std::string& task) {
     else if (task == "equality-of-opportunity") return equality_of_opportunity;
     else if (task == "prescriptive-policy") return prescriptive_policy;
     else if (task == "survival-analysis") return survival_analysis;
-    else if (task == "new-opt-task") return new_opt_task;
+    else if (task == "recourse") return recourse;
     else {
         std::cout << "Encountered unknown optimization task: " << task << std::endl;
         exit(1);
@@ -286,7 +286,7 @@ PYBIND11_MODULE(cstreed, m) {
     DefineSolver<GroupFairness>(m, "GroupFairness");
     DefineSolver<EqOpp>(m, "EqOpp");
     DefineSolver<InstanceCostSensitive>(m, "InstanceCostSensitive");
-    DefineSolver<NewOptTask>(m, "NewOptTask");
+    DefineSolver<Recourse>(m, "Recourse");
     py::class_<Solver<CostSensitive>> cost_sensitive_solver = DefineSolver<CostSensitive>(m, "CostSensitive");
     cost_sensitive_solver.def("specify_costs", [](Solver<CostSensitive>& solver, const CostSpecifier& cost_specifier) {
         solver.GetTask()->UpdateCostSpecifier(cost_specifier);
@@ -315,7 +315,7 @@ PYBIND11_MODULE(cstreed, m) {
             case equality_of_opportunity: solver = new Solver<EqOpp>(parameters, &rng); break;
             case prescriptive_policy: solver = new Solver<PrescriptivePolicy>(parameters, &rng); break;
             case survival_analysis: solver = new Solver<SurvivalAnalysis>(parameters, &rng); break;
-            case new_opt_task: solver = new Solver<NewOptTask>(parameters, &rng); break;
+            case recourse: solver = new Solver<Recourse>(parameters, &rng); break;
         }
         return solver;
     }, py::keep_alive<0, 1>());

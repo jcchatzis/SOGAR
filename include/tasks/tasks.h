@@ -18,4 +18,4 @@
 #include "tasks/eq_opp.h"
 #include "tasks/prescriptive_policy.h"
 #include "tasks/survival_analysis.h"
-#include "tasks/new_opt_task.h"
+#include "tasks/recourse.h"

@@ -1,26 +1,5 @@
-#!/usr/bin/env python3
-"""
-Cost Prediction Cache Generation for SOGAR Datasets
-
-This script generates cost prediction cache files for SOGAR datasets using the same
-logic as cost_prediction_cache.py but adapted for non-binarized data.
-
-Key features:
-- Uses concatenated_instances.csv (non-binarized format with original feature values)
-- Uses actions.json from sogar/<dataset>/ folder (binarized actions)
-- Converts binarized actions to work with original feature space
-- Handles ordered features (distinct/interval)
-- Uses batch prediction for efficiency
-- Saves cache in sogar/<dataset>/<model>/f<fold>/
-
-Usage:
-    python cache.py attrition
-    python cache.py attrition --model lightgbm --fold 1
-"""
-
 import pandas as pd
 import numpy as np
-from scipy.interpolate import interp1d
 import os
 import sys
 import json
@@ -28,7 +7,6 @@ import pickle
 import argparse
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
-from scipy.stats import gaussian_kde as kde
 import struct
 import multiprocessing
 import signal
@@ -37,22 +15,24 @@ import shutil
 import warnings
 
 SOGAR_COST_OUTPUT_DTYPE = np.float32
-SOGAR_LOSS_OUTPUT_DTYPE = np.float32
+SOGAR_LOSS_OUTPUT_DTYPE = np.uint8
 SOGAR_COST_BYTES = np.dtype(SOGAR_COST_OUTPUT_DTYPE).itemsize
 SOGAR_LOSS_BYTES = np.dtype(SOGAR_LOSS_OUTPUT_DTYPE).itemsize
 SOGAR_RECORD_SIZE = SOGAR_COST_BYTES + SOGAR_LOSS_BYTES  # cost + prediction byte
-SOGAR_NUM_OF_WORKERS = 0  # 1 = single process, 0 = auto-detect (use all CPU cores)
+SOGAR_NUM_OF_WORKERS = 8  # 1 = single process, 0 = auto-detect (use all CPU cores)
 SOGAR_BATCH_SIZE = 10 # (predict SOGAR_BATCH_SIZE (instances x features) x NUM_ACTIONS at once)
 SOGAR_MODEL_THREADS = 4
 
-# Import loss from util.py (only loads numpy, not torch/tabnet)
-from util import loss_hinge
-from util import loss_proba
-from util import apply_action_to_instance_nonbinarized
-from util import apply_action
-from util import CDF
+from util import CDF, loss_hinge, loss_proba
 
-# Global cleanup registry for temporary files/directories
+try:
+    from util import DNNClassifier as _DNNClassifier
+    if not hasattr(sys.modules.get('__main__'), 'DNNClassifier'):
+        setattr(sys.modules['__main__'], 'DNNClassifier', _DNNClassifier)
+except Exception:
+    pass
+from util import apply_action
+
 _cleanup_registry = {
     'temp_dirs': [],
     'temp_files': [],
@@ -60,59 +40,45 @@ _cleanup_registry = {
 }
 
 def cleanup_temp_resources():
-    """Clean up all registered temporary resources"""
     if not _cleanup_registry['temp_dirs'] and not _cleanup_registry['temp_files'] and not _cleanup_registry['shared_files']:
         return
-
-    print("\n🧹 Cleaning up temporary resources...")
-
-    # Remove individual temp files
+    print("\n  Cleaning up temporary resources...")
     for temp_file in _cleanup_registry['temp_files']:
         try:
             if os.path.exists(temp_file):
                 os.remove(temp_file)
         except Exception as e:
-            print(f"  ⚠️  Failed to remove {temp_file}: {e}")
-
-    # Remove shared data files
+            print(f"    Failed to remove {temp_file}: {e}")
     for shared_file in _cleanup_registry['shared_files']:
         try:
             if os.path.exists(shared_file):
                 os.remove(shared_file)
         except Exception as e:
-            print(f"  ⚠️  Failed to remove {shared_file}: {e}")
-
-    # Remove temp directories
+            print(f"    Failed to remove {shared_file}: {e}")
     for temp_dir in _cleanup_registry['temp_dirs']:
         try:
             if os.path.exists(temp_dir):
                 shutil.rmtree(temp_dir, ignore_errors=True)
         except Exception as e:
-            print(f"  ⚠️  Failed to remove {temp_dir}: {e}")
-
-    # Clear registry
+            print(f"    Failed to remove {temp_dir}: {e}")
     _cleanup_registry['temp_dirs'].clear()
     _cleanup_registry['temp_files'].clear()
     _cleanup_registry['shared_files'].clear()
     print("  ✓ Cleanup complete")
 
 def signal_handler(signum, frame):
-    """Handle interrupt signals (Ctrl+C, etc.)"""
-    print(f"\n\n⚠️  Received interrupt signal ({signal.Signals(signum).name})")
+    print(f"\n\n   Received interrupt signal ({signal.Signals(signum).name})")
     cleanup_temp_resources()
-    print("❌ Process interrupted by user")
+    print("  Process interrupted by user")
     sys.exit(1)
 
-# Register cleanup handlers
 atexit.register(cleanup_temp_resources)
 signal.signal(signal.SIGINT, signal_handler)   # Ctrl+C
 signal.signal(signal.SIGTERM, signal_handler)  # Termination signal
 
 def load_actions(actions_file):
-    """Load actions from actions.json"""
     with open(actions_file, 'r') as f:
         actions_dict = json.load(f)
-    # Convert to list sorted by action index
     actions = []
     for idx in sorted(actions_dict.keys(), key=int):
         action = actions_dict[idx]
@@ -122,56 +88,32 @@ def load_actions(actions_file):
     return actions, actions_dict
 
 def load_concatenated_instances(csv_file):
-    """
-    Load concatenated_instances.csv (non-binarized format)
-    Returns:
-        tuple: (X_df, y)
-    """
     df = pd.read_csv(csv_file)
-    # Target is last column
     target_col = df.columns[-1]
     X_df = df.drop(target_col, axis=1)
     y = df[target_col]
     return X_df, y
 
 def process_instance_chunk(args):
-    """
-    Worker function to process a chunk of instances and write to a temporary file.
-    Used for multiprocessing parallelization with reduced I/O contention.
-    Args:
-        args: Tuple of (worker_id, instance_chunk, shared_data_file,
-              model_file, temp_dir)
-    Returns:
-        tuple: (worker_id, temp_file_path, num_entries, stats_dict)
-    """
     (worker_id, instance_chunk, shared_data_file, model_file, temp_dir, use_in_memory) = args
-    
-    # Suppress sklearn version warnings
     warnings.filterwarnings('ignore', category=UserWarning, module='sklearn')
     
-    # Load shared data in worker process (avoids pickling large objects)
     with open(shared_data_file, 'rb') as f:
         shared_data = pickle.load(f)
     
     actions = shared_data['actions']
-    value_cdf_cache = shared_data['value_cdf_cache']
-    interpolation_cache = shared_data['interpolation_cache']
     cost_method = shared_data['cost']
     loss_funct = shared_data['loss']
     model_type = shared_data['model_type']
     n_features = shared_data['num_features']
     cdf = shared_data['cdf']
-    # Load model in worker process
     with open(model_file, 'rb') as f:
         model = pickle.load(f)
-
     try:
-        # sklearn API
         model.set_params(n_jobs=SOGAR_MODEL_THREADS)
         model.set_params(num_threads=SOGAR_MODEL_THREADS)  # LightGBM param name
     except Exception:
         try:
-            # Booster API
             model.set_params(num_threads=SOGAR_MODEL_THREADS)
         except Exception:
             if hasattr(model, 'params'):
@@ -186,7 +128,6 @@ def process_instance_chunk(args):
         buffer_view = memoryview(result_buffer)
     else:
         temp_file = os.path.join(temp_dir, f'worker_{worker_id}.tmp')
-
     num_entries = 0
     stats_total_positive = 0
     stats_total_negative = 0
@@ -194,11 +135,7 @@ def process_instance_chunk(args):
     stats_nonzero_cost = 0
     stats_apply_time = 0.0
     stats_predict_time = 0.0
-    
-    # Process instances in sub-batches to avoid memory issues
-    # Each sub-batch: 50 instances × num_actions
     sub_batch_size = SOGAR_BATCH_SIZE
-    
     output_handle = None
     try:
         if not use_in_memory:
@@ -233,16 +170,13 @@ def process_instance_chunk(args):
                         action,
                         cdf,
                         method=cost_method
-                        #interpolation_cache=interpolation_cache
                     )
-                    # Restore original diff-based patch capture
                     idxs = np.flatnonzero(modified != instance_features)
                     single_cache[action_id] = (idxs, modified[idxs], cost)
                     modified_array[k] = modified
                     costs_array[k] = cost
                     k += 1
 
-                # 2) Combinations using cached singles (assumes no overlap)
                 scratch = np.empty(instance_features.shape, dtype=dest_dtype)
                 if cost_method == 'MPS':
                     for action_id, action in enumerate(actions[combo_start_idx:], start=combo_start_idx):
@@ -270,7 +204,6 @@ def process_instance_chunk(args):
 
             n = k
             t_pred_start = time.time()
-            # Get probabilities from model (shape: n x 2)
             loss_array = None
             if loss_funct == '01':
                 loss_array = model.predict(modified_array[:n, :]).astype(SOGAR_LOSS_OUTPUT_DTYPE)
@@ -289,12 +222,13 @@ def process_instance_chunk(args):
                 elif model_type == 'xgboost':
                     import xgboost as xgb
                     logits = model.predict(modified_array[:n, :], output_margin=True)
+                elif model_type == 'dnn':
+                    logits = model.decision_function(modified_array[:n, :])
                 loss_array = loss_hinge(logits, loss_type=loss_funct, target=0, dtype=SOGAR_LOSS_OUTPUT_DTYPE)
             else:
                 proba_array = model.predict_proba(modified_array[:n, :])
                 loss_array = loss_proba(proba_array, loss_type=loss_funct, target=0, dtype=SOGAR_LOSS_OUTPUT_DTYPE)
-            # Compute loss using util.loss_batch (target=0 means we want class 0)
-            # loss_array = loss_batch(proba_array, loss_type='proba', target=0, dtype=SOGAR_LOSS_OUTPUT_DTYPE)
+
             stats_predict_time += (time.time() - t_pred_start)
             costs_view = costs_array[:n]
 
@@ -311,7 +245,6 @@ def process_instance_chunk(args):
                     output_handle.write(loss_array[i_out].tobytes())
 
             num_entries += n
-            # For loss-based tracking: loss=0 means successful flip, loss>0 means not flipped
             stats_total_positive += int(np.sum(loss_array == 0.0))
             stats_total_negative += int(np.sum(loss_array > 0.0))
             stats_zero_cost += int(np.sum(costs_view == 0.0))
@@ -330,40 +263,17 @@ def process_instance_chunk(args):
         'apply_time_sec': stats_apply_time,
         'predict_time_sec': stats_predict_time,
     }
-    
     if use_in_memory:
         result_bytes = bytes(result_buffer[:write_offset])
         return (worker_id, result_bytes, num_entries, stats, True)
-    
     return (worker_id, temp_file, num_entries, stats, False)
 
-
 def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
-    """
-    Generate cost prediction cache for a SOGAR dataset using batch processing.
-    
-    Args:
-        dataset_name: Name of the dataset (e.g., 'attrition')
-        model_type: Type of model (e.g., 'lightgbm')
-        fold: Fold number (1-10)
-    Returns:
-        str: Path to generated cache file
-    """
-    print(f"\n{'=' * 80}")
-    print(f"COST PREDICTION CACHE GENERATION - SOGAR")
-    print(f"{'=' * 80}")
-    print(f"\nDataset: {dataset_name}")
-    print(f"Model: {model_type}")
-    print(f"Fold: {fold}")
     sogar_dir = 'sogar'
-    # Determine number of workers
     n_workers = SOGAR_NUM_OF_WORKERS
     if n_workers == 0:
         n_workers = multiprocessing.cpu_count()
-    print(f"Mode: Multiprocessing ({n_workers} workers)")
-    print()
     
-    # Setup paths
     dataset_dir = os.path.join(sogar_dir, dataset_name)
     fold_dir = os.path.join(dataset_dir, model_type, f'f{fold}')
 
@@ -380,103 +290,20 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
         (model_file, 'trained_model.pkl')
     ]:
         if not os.path.exists(file_path):
-            print(f"❌ Error: {file_desc} not found at {file_path}")
+            print(f"  Error: {file_desc} not found at {file_path}")
             return None
-    
-    print("📂 Loading files...")
-    print(f"  ✓ Actions: {os.path.relpath(actions_file)}")
-    print(f"  ✓ Instances: {os.path.relpath(concatenated_file)}")
-    print(f"  ✓ Model: {os.path.relpath(model_file)}")
-    
-    # Load data
+
     actions, actions_dict = load_actions(actions_file)
     X_df, y = load_concatenated_instances(concatenated_file)
     num_features = X_df.shape[1]
     with open(model_file, 'rb') as f: model = pickle.load(f)
-    # Auto-detect GPU availability (after model is loaded)
-    gpu_available = False
-    try:
-        import lightgbm as lgb
-        # Check if model has device attribute or if GPU is available
-        if hasattr(model, 'params') and model.params.get('device') == 'gpu':
-            gpu_available = True
-    except:
-        pass
-    
-    if gpu_available:
-        print(f"  ✓ GPU: Auto-detected and enabled")
-    else:
-        print(f"  ✓ GPU: Not available or not configured")
-    
-    # Load value-level CDF cache (REQUIRED for cost calculation)
-    value_cdf_cache_file = os.path.join(fold_dir, 'value_cdf_cache.json')
-    with open(value_cdf_cache_file, 'r') as f: value_cdf_cache = json.load(f)
-    
-    if value_cdf_cache:
-        print(f"  ✓ Value CDF Cache: {os.path.relpath(value_cdf_cache_file)} ({len(value_cdf_cache)} features)")
-    else:
-        print(f"\n❌ Error: value_cdf_cache.json not found at {value_cdf_cache_file}")
-        print(f"   This file is REQUIRED for cost calculation.")
-        print(f"   Run: python precompute_value_cdf-new.py {dataset_name}")
-        return None
-    
-    print(f"\n📊 Dataset Statistics:")
-    print(f"  Total instances: {len(X_df)}")
-    print(f"  Features       : {num_features}")
-    print(f"  Actions        : {len(actions)}")
-    
-    # Process ALL instances in concatenated_instances.csv
-    # These are already filtered to predicted=1 instances (need recourse)
-    # Note: y contains actual labels, not predictions - don't filter by y
+
     X_df_negative = X_df.reset_index(drop=True)
-    
-    # Convert instances to numpy array for faster access
     X_array = X_df_negative.values
-    
-    # OPTIMIZATION 2: Precompute interpolation functions
-    # This is used to interpolate values not found in cdf_lookup
-    # for taget values if not found in cdf_lookup and for current values in test data that not found in cdf_lookup
-    # the cdf grid and cdf_lookup created only from train data
-    interpolation_cache = {}
-    for group_name, cache_entry in value_cdf_cache.items():
-        values_type = cache_entry.get('values_type')
-        grid = cache_entry.get('grid')
-        l_buff = 1e-6
-        r_buff = 1e-6
-
-        if values_type in ['integer', 'continuous']:
-            original_feature_idx = cache_entry.get('original_feature')
-            if original_feature_idx is None:
-                continue
-
-            # Re-calculate CDF on the fly using KDE from train_data.csv
-            train_df = pd.read_csv(train_data_file)
-            X_feature = train_df.iloc[:, original_feature_idx].values
-            x_vals = np.array(grid)
-
-            # Perform KDE to get PDF
-            kde_estimator = kde(X_feature)
-            pdf = kde_estimator(x_vals)
-
-            # Compute raw CDF from PDF and normalize
-            cdf_raw = np.cumsum(pdf)
-            total = cdf_raw[-1] + l_buff + r_buff
-            y_vals = (l_buff + cdf_raw) / total
-
-            # Create and store the interpolation function
-            if len(x_vals) >= 2:
-                interpolation_cache[group_name] = interp1d(
-                    x_vals, y_vals, kind='linear',
-                    bounds_error=False, fill_value=(l_buff, 1.0 - r_buff)
-                )
-    
     start_time = time.time()
 
-    # MULTIPROCESSING MODE: Split instances across workers, each writes to temp file
-    print(f"\n💾 Starting parallel processing with {n_workers} workers...")
     sys.stdout.flush()
 
-    # Calculate cache size: instances × actions × (float32 + uint8) = instances × actions × 5 bytes
     cache_size_bytes = len(X_df_negative) * len(actions) * 5
     cache_size_gb = cache_size_bytes / (1024 ** 3)
 
@@ -498,8 +325,8 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
             mem_available_gb = mem_available_kb / (1024 * 1024)
             if mem_total_gb > 16 and mem_available_gb > (cache_size_gb + 4):
                 use_in_memory = True
-                print(f"  ✓ System memory: {mem_total_gb:.1f} GB total, {mem_available_gb:.1f} GB available")
-                print(f"  ✓ Cache size: {cache_size_gb:.2f} GB - keeping chunks in RAM")
+                print(f"   System memory: {mem_total_gb:.1f} GB total, {mem_available_gb:.1f} GB available")
+                print(f"   Cache size: {cache_size_gb:.2f} GB - keeping chunks in RAM")
         except Exception:
             use_in_memory = False
 
@@ -515,25 +342,17 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
     shared_data = {
         'actions': actions,
         'cdf': cdf,
-        'value_cdf_cache': value_cdf_cache,
-        'interpolation_cache': interpolation_cache,
         'num_features': num_features,
         'cost': cost,
         'loss': loss,
         'model_type': model_type
     }
 
-    # print(f"  ⏳ Saving shared data to disk...")
     with open(shared_data_file, 'wb') as f:
         pickle.dump(shared_data, f)
-    # print(f"  ✓ Shared data saved ({os.path.getsize(shared_data_file) / 1024 / 1024:.1f} MB)")
-
-    # Register shared data file for cleanup on interruption
     _cleanup_registry['shared_files'].append(shared_data_file)
-
     sys.stdout.flush()
 
-    # Split instances into chunks for workers
     instances_per_worker = (len(X_df_negative) + n_workers - 1) // n_workers
     worker_tasks = []
 
@@ -544,7 +363,6 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
         if start_idx >= len(X_df_negative):
             break
 
-        # Build chunk: list of (instance_id, instance_features)
         instance_chunk = [
             (idx, X_array[idx]) for idx in range(start_idx, end_idx)
         ]
@@ -558,12 +376,11 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
             use_in_memory,
         ))
 
-    # print(f"  ✓ Split {len(X_df_negative)} instances into {len(worker_tasks)} chunks")
-    # print(f"  ✓ Each worker processes ~{instances_per_worker} instances")
-    # print(f"  ✓ Temporary directory: {temp_dir}")
+    print(f"   Split {len(X_df_negative)} instances into {len(worker_tasks)} chunks")
+    print(f"   Each worker processes ~{instances_per_worker} instances")
+    print(f"   Temporary directory: {temp_dir}")
     sys.stdout.flush()
 
-    # Process in parallel
     temp_files = []
     total_written = 0
     stats_total_positive = 0
@@ -572,21 +389,13 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
     stats_nonzero_cost = 0  # Count of entries with cost > 0.0 (modified)
     total_apply_time = 0.0  # sum of per-worker apply times (CPU-seconds)
     total_predict_time = 0.0  # sum of per-worker predict times (CPU-seconds)
-
-    # Use spawn method for compatibility (especially on macOS)
     ctx = multiprocessing.get_context('spawn')
-
-    print(f"  ⏳ Submitting {len(worker_tasks)} tasks to workers...")
     sys.stdout.flush()
 
     try:
         with ProcessPoolExecutor(max_workers=n_workers, mp_context=ctx) as executor:
             futures = {executor.submit(process_instance_chunk, task): idx for idx, task in enumerate(worker_tasks)}
-
-            print(f"  ✓ All tasks submitted, waiting for workers to complete...")
             sys.stdout.flush()
-
-            # Collect results as they complete
             completed = 0
             for future in as_completed(futures):
                 try:
@@ -595,7 +404,6 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
                         in_memory_results.append((worker_id, data_or_path))
                     else:
                         temp_files.append((worker_id, data_or_path, num_entries))
-                        # Register temp file for cleanup on interruption
                         _cleanup_registry['temp_files'].append(data_or_path)
 
                     total_written += num_entries
@@ -610,19 +418,18 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
                     elapsed = time.time() - start_time
                     rate = total_written / elapsed if elapsed > 0 else 0
                     percent = (completed / len(worker_tasks)) * 100
-                    print(f"  ✓ Worker {worker_id:2d} done: {num_entries:,} entries | Progress: {completed:2d}/{len(worker_tasks)} ({percent:.0f}%) | Rate: {rate:,.0f} entries/sec")
+                    print(f"   Worker {worker_id:2d} done: {num_entries:,} entries | Progress: {completed:2d}/{len(worker_tasks)} ({percent:.0f}%) | Rate: {rate:,.0f} entries/sec")
                     sys.stdout.flush()
                 except Exception as e:
-                    print(f"  ❌ Worker {futures[future]} failed: {e}")
+                    print(f"   Worker {futures[future]} failed: {e}")
                     sys.stdout.flush()
                     raise
     except (KeyboardInterrupt, Exception) as e:
-        print(f"\n❌ Error during multiprocessing: {e}")
+        print(f"\n Error during multiprocessing: {e}")
         cleanup_temp_resources()
         raise
 
-    # Merge temporary files into final output
-    print(f"\n  📝 Merging results...")
+    print(f"\n  - Merging results...")
     sys.stdout.flush()
 
     with open(output_file, 'wb') as f_out:
@@ -634,7 +441,7 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
             for worker_id, buffer_bytes in sorted(in_memory_results, key=lambda x: x[0]):
                 f_out.write(buffer_bytes)
                 total_entries_written += len(buffer_bytes) // 5
-            print(f"  ✓ Merged in-memory chunks from {len(in_memory_results)} workers")
+            print(f"   Merged in-memory chunks from {len(in_memory_results)} workers")
         else:
             temp_files.sort(key=lambda x: x[0])
             for worker_id, temp_file, num_entries in temp_files:
@@ -643,7 +450,7 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
                 os.remove(temp_file)
                 if temp_file in _cleanup_registry['temp_files']:
                     _cleanup_registry['temp_files'].remove(temp_file)
-            print(f"  ✓ Merged {len(temp_files)} temporary files")
+            print(f"   Merged {len(temp_files)} temporary files")
 
     if shared_data_file and os.path.exists(shared_data_file):
         os.remove(shared_data_file)
@@ -657,41 +464,21 @@ def generate_cost_prediction_cache(dataset_name, model_type, fold, loss, cost):
             shutil.rmtree(temp_dir, ignore_errors=True)
         if temp_dir in _cleanup_registry['temp_dirs']:
             _cleanup_registry['temp_dirs'].remove(temp_dir)
-
-    print(f"  ✓ Cleanup complete")
     
     elapsed_time = time.time() - start_time
-    print(f"\n  ✓ Generated {total_written:,} entries in {elapsed_time:.1f}s")
-    print(f"     Zero-cost entries:    {stats_zero_cost:,}")
-    print(f"     Non-zero entries:    {stats_nonzero_cost:,}")
-    # Timing breakdown (sum over workers; can exceed wall time due to parallelism)
-    total_apply_predict = total_apply_time + total_predict_time
-    if total_apply_predict > 0:
-        apply_pct = (total_apply_time / total_apply_predict) * 100.0
-        predict_pct = (total_predict_time / total_apply_predict) * 100.0
-    else:
-        apply_pct = predict_pct = 0.0
-    print(f"\n⏱️  Timing (sum of worker CPU-seconds):")
-    print(f"     Apply actions: {total_apply_time:.3f}s ({apply_pct:.1f}%)")
-    print(f"     Predict:       {total_predict_time:.3f}s ({predict_pct:.1f}%)")
-    print(f"     Sum:           {total_apply_predict:.3f}s (may exceed wall time due to parallelism)")
-    # print(f"     Modified entries:     {stats_modified:,}")
-    # print(f"     Non-modified entries: {stats_non_modified:,}")
-    
+    print(f"  * {total_written:,} entries in {elapsed_time:.1f}s")
     return output_file
-
 
 def main():
     parser = argparse.ArgumentParser(description='Generate cost prediction cache for SOGAR datasets')
     parser.add_argument('dataset', help='Dataset name (e.g., attrition)')
-    parser.add_argument('--model', default='lightgbm', help='Model type (default: lightgbm)')
-    parser.add_argument('--fold', type=int, default=1, help='Fold number (default: 1)')
-    parser.add_argument('--loss', default='01', help='loss function (default: 01)')
+    parser.add_argument('--model', default='lightgbm', choices=['lightgbm', 'logistic', 'tabnet', 'xgboost', 'mlp', 'dnn'], help='Model type (default: lightgbm)')
+    parser.add_argument('--fold', type=int, choices=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], default=1, help='Fold number (default: 1)')
+    parser.add_argument('--loss', default='01', choices=['01', 'proba', 'hinge', 'logloss'], help='loss function (default: 01)', )
     parser.add_argument('--cost', default='MPS', help='cost method (default: MPS)')
     
     args = parser.parse_args()
-    
-    # Generate cache (hardcoded: sogar_dir='sogar', multiprocessing=True, workers=all CPUs, GPU=auto-detect)
+
     cache_file = generate_cost_prediction_cache(
         dataset_name=args.dataset,
         model_type=args.model,
@@ -701,10 +488,6 @@ def main():
     )
     
     if cache_file:
-        print(f"\n{'=' * 80}")
-        print(f"SUCCESS")
-        print(f"{'=' * 80}")
-        print(f"Cache file: {cache_file}")
         sys.exit(0)
     else:
         print(f"\n{'=' * 80}")
@@ -712,15 +495,6 @@ def main():
         print(f"{'=' * 80}")
         sys.exit(1)
 
-
 if __name__ == '__main__':
-    try:
-        main()
-    except KeyboardInterrupt:
-        print("\n\n⚠️  Process interrupted by user")
-        sys.exit(1)
-    except Exception as e:
-        print(f"\n\n❌ Error: {e}")
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
+    main()
+

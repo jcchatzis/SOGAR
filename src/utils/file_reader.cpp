@@ -24,7 +24,6 @@ namespace STreeD {
 		test_data = ADataView(&data, instances_per_label, {});
 	}
 
-	// Read the file(s) specified in parameters, stores the instances in data, and provides train and test dataviews in train_data and test_data
 	template <class OT>
 	void FileReader::ReadData(ParameterHandler& parameters, AData& data, ADataView& train_data, ADataView& test_data, std::default_random_engine* rng) {
 		std::string train_file = parameters.GetStringParameter("file");
@@ -175,6 +174,6 @@ namespace STreeD {
 	template void FileReader::ReadData<EqOpp>(ParameterHandler&, AData&, ADataView&, ADataView&, std::default_random_engine*);
 	template void FileReader::ReadData<PrescriptivePolicy>(ParameterHandler&, AData&, ADataView&, ADataView&, std::default_random_engine*);
 	template void FileReader::ReadData<SurvivalAnalysis>(ParameterHandler&, AData&, ADataView&, ADataView&, std::default_random_engine*);
-	template void FileReader::ReadData<NewOptTask>(ParameterHandler&, AData&, ADataView&, ADataView&, std::default_random_engine*);
+	template void FileReader::ReadData<Recourse>(ParameterHandler&, AData&, ADataView&, ADataView&, std::default_random_engine*);
 
 }

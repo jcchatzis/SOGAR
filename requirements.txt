@@ -1,0 +1,10 @@
+numpy
+pandas
+tabulate
+scikit-learn
+lightgbm
+graphviz
+matplotlib
+torch
+xgboost
+pytorch_tabnet

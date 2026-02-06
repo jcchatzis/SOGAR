@@ -1,15 +1,6 @@
 #include "solver/solver.h"
 #include "utils/debug.h"
 #include "utils/utils.h"
-#include <iomanip>
-#include <chrono>
-#include <atomic>
-#include <functional> // for std::less in deterministic comparator
-#ifdef _OPENMP
-#include <omp.h>
-#endif
-
-// Explicit oneTBB headers (avoid umbrella headers that may include deprecated task.h)
 
 namespace STreeD {
 
@@ -55,33 +46,36 @@ namespace STreeD {
 	}
 
 	void ProgressTracker::UpdateProgressCount(int new_count, Statistics& stats) {
+		static int leaf_calls_ = 0;
+		static int hits_ = 0;
+		static double leaf_time_ = 0.0;
+		static double leaf_merge_time_ = 0.0;
 		for (; count <= new_count; count++) {
 			if (count % print_progress_every == 0) {
 				double percentage = (double(count) / double(num_features)) * 100.0;
-				// Get SolveLeafNode statistics from NewOptTask if available
-				int leaf_calls = NewOptTask::GetStaticSolveLeafCallCount();
-				int leaf_cache_hits = NewOptTask::GetStaticSolveLeafCacheHits();
-				double leaf_time = NewOptTask::GetStaticSolveLeafTotalTime();
-				double leaf_merge_time = NewOptTask::GetStaticSolveLeafMergeTotalTime();
-				// Get current wall clock time
+				int leaf_calls = Recourse::GetStaticSolveLeafCallCount();
+				int leaf_cache_hits = Recourse::GetStaticSolveLeafCacheHits();
+				double leaf_time = Recourse::GetStaticSolveLeafTotalTime();
+				double leaf_merge_time = Recourse::GetStaticSolveLeafMergeTotalTime();
 				auto now = std::chrono::system_clock::now();
 				auto now_time_t = std::chrono::system_clock::to_time_t(now);
 				auto now_tm = std::localtime(&now_time_t);
-				// Calculate padding width based on num_features digits
 				int width = std::to_string(num_features).length();
-				// Clear line and print progress (pad with spaces to clear previous content)
 				std::cout << "Progress: " << std::fixed << std::setprecision(1)
 				          << std::setw(5) << percentage << "% (" << std::setw(width) << count << "/" << num_features << ")"
 				          << " | Time: " << std::put_time(now_tm, "%H:%M:%S")
-				          << " | SolveLeafNode: " << leaf_calls 
-				          << " (" << std::setprecision(1) << leaf_time << "s)    " << " (" << leaf_merge_time << "s)    " << "sub: " << stats.time_ub_subtracting << "[" << stats.substructing_calls << "]" << " merge: " << stats.time_merging << " [" << stats.merge_calls  << "] [hits = " << leaf_cache_hits << ", size = " << NewOptTask::GetStaticLeafCacheSize() << "]" << std::endl;
+				          << " | SolveLeafNode: " << leaf_calls << " [" << leaf_calls - leaf_calls_ << ", " << leaf_calls - leaf_calls_ - (leaf_cache_hits - hits_) << "]"
+				          << " (" << std::setprecision(1) << leaf_time << "s, " << leaf_time - leaf_time_ << "s) gpu: (" << leaf_merge_time << "s, " << leaf_merge_time - leaf_merge_time_ << ") " << "sub: " << stats.time_ub_subtracting << "[" << stats.substructing_calls << "]" << " merge: " << stats.time_merging << " [" << stats.merge_calls  << "] [hits = " << leaf_cache_hits << ", size = " << Recourse::GetStaticLeafCacheSize() << "]" << std::endl;
 				          	//" term: " << stats.time_in_terminal_node << " recon: " << stats.time_reconstructing << " lbmerge: " << stats.time_lb_merging << " total: " << stats.total_time << "s" << " lbcomp: " << stats.time_lb_computation << std::endl;
+				leaf_calls_ = leaf_calls;
+				hits_ = leaf_cache_hits;
+				leaf_time_ = leaf_time;
+				leaf_merge_time_ = leaf_merge_time;
 			}
 		}
 	}
 
 	void ProgressTracker::Done() {
-		//UpdateProgressCount(num_features, Statistics()	);
 		std::cout << std::endl;  // Final newline after 100%
 	}
 
@@ -115,14 +109,11 @@ namespace STreeD {
 
 		Solver<OT>::Context root_context;
 
-		// if no UB is given yet, compute the leaf solutions in the root node and use these as UB
 		auto result = InitializeSol<OT>();
 		if (CheckEmptySol<OT>(global_UB)) {
 			global_UB = InitializeSol<OT>();
-			// If an upper bound is provided, and the objective is numeric, add it to the UB
 			if constexpr (std::is_same<Solver<OT>::SolType, double>::value || std::is_same<Solver<OT>::SolType, int>::value) {
 				double ub = parameters.GetFloatParameter("upper-bound");
-				// if INT32-MAX upper bound (default), but the solution value is a double, change the UB to DBL_MAX
 				if (std::abs(ub - INT32_MAX) < 1 && std::is_same<Solver<OT>::SolType, double>::value) {
 					ub = DBL_MAX;
 				}
@@ -803,7 +794,6 @@ namespace STreeD {
 		typename Solver<OT>::SolContainer& left_sols, typename Solver<OT>::SolContainer& right_sols, const typename Solver<OT>::SolType& branching_costs, typename Solver<OT>::SolContainer& final_sols, TreeNode<U>* tree) {
 		runtime_assert(reconstruct != (tree == nullptr));
 		stats.merge_calls++;
-		//stats.merge_prod += left_sols->Size() * right_sols->Size();
 		if (left_sols->Size() == 0 || right_sols->Size() == 0) return;
 		clock_t clock_start = clock();
 		auto start = std::chrono::steady_clock::now();
@@ -811,42 +801,21 @@ namespace STreeD {
 
 		// Compute new solutions by computing the product of left and right solutions
 		Node<OT> node;
-		#ifdef DISABLE_TBB
-			// Sequential version
-			for (auto& sol_left : left_sols->GetSolutions()) {
-				for (auto& sol_right : right_sols->GetSolutions()) {
-					if constexpr (reconstruct) {
-						if (CheckReconstructSolution<OT>(sol_left, sol_right, branching_costs, tree)) return;
-					} else {
-						CombineSols(feature, sol_left, sol_right, branching_costs, node);
-						if (!SatisfiesConstraint(node, context)) continue;
-						if (solver_parameters.use_upper_bounding && UB->StrictDominates(node)) continue;
-						AddSol<OT>(task, current_depth, final_sols, node);
-						UpdateUB(context, UB, node);
-					}
-				}
-			}
-		#else
-		if constexpr (reconstruct) {
-			for (auto& sol_left : left_sols->GetSolutions()) {
-				for (auto& sol_right : right_sols->GetSolutions()) {
+		for (auto& sol_left : left_sols->GetSolutions()) {
+			for (auto& sol_right : right_sols->GetSolutions()) {
+				if constexpr (reconstruct) {
 					if (CheckReconstructSolution<OT>(sol_left, sol_right, branching_costs, tree)) return;
-				}
-			}
-		} else {
-			for (auto& sol_left : left_sols->GetSolutions()) {
-				for (auto& sol_right : right_sols->GetSolutions()) {
+				} else {
 					CombineSols(feature, sol_left, sol_right, branching_costs, node);
 					if (!SatisfiesConstraint(node, context)) continue;
-					if (UB->StrictDominates(node)) continue;
+					if (solver_parameters.use_upper_bounding && UB->StrictDominates(node)) continue;
 					AddSol<OT>(task, current_depth, final_sols, node);
 					UpdateUB(context, UB, node);
 				}
 			}
 		}
-		#endif
-		auto elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-		stats.time_merging += elapsed;
+
+		stats.time_merging += std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();;
 		//stats.time_merging += double(clock() - clock_start) / CLOCKS_PER_SEC;
 	}
 
@@ -1490,6 +1459,6 @@ namespace STreeD {
 	template class Solver<EqOpp>;
 	template class Solver<PrescriptivePolicy>;
 	template class Solver<SurvivalAnalysis>;
-	template class Solver<NewOptTask>;
+	template class Solver<Recourse>;
 }
 

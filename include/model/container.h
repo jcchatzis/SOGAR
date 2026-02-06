@@ -170,10 +170,6 @@ namespace STreeD {
         // This is useful to reduce memory usage and copy time when storing a container in the cache
 		inline void RemoveTempData() { uniques.clear(); }
 
-		// Reserve storage for solutions to minimize reallocations when the
-		// expected frontier size is known.
-		inline void Reserve(size_t capacity) { solutions.reserve(capacity); }
-
         // Set the size budget that was used to obtain this solution container
         // currently not used
 		inline void SetSizeBudget(int max_depth, int max_num_nodes) { this->max_depth = max_depth; this->max_num_nodes = max_num_nodes; }

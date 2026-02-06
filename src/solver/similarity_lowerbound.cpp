@@ -156,5 +156,5 @@ namespace STreeD {
 	template class SimilarityLowerBoundComputer<GroupFairness>;
 	template class SimilarityLowerBoundComputer<EqOpp>;
 	template class SimilarityLowerBoundComputer<PrescriptivePolicy>;
-	template class SimilarityLowerBoundComputer<NewOptTask>;
+	template class SimilarityLowerBoundComputer<Recourse>;
 }

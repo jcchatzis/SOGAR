@@ -26,6 +26,11 @@ namespace STreeD {
 	template <class OT>
 	struct Tree : public std::enable_shared_from_this<Tree<OT>> {
 
+		// SOGAR Store leaf costs computed during score calculation
+		mutable std::vector<std::pair<typename OT::SolLabelType, typename OT::SolType>> cached_leaf_costs;
+		mutable std::vector<std::pair<typename OT::SolLabelType, typename OT::SolType>> cached_test_leaf_costs;
+		// SOGAR //////////////////////////////////////////////////
+
 		static std::shared_ptr<Tree<OT>> CreateLabelNode(const typename OT::SolLabelType& label) {
 			runtime_assert(label != OT::worst_label);
 			return std::make_shared<Tree<OT>>(INT32_MAX, label);
@@ -77,8 +82,12 @@ namespace STreeD {
 			const ADataView& train_data, InternalTrainScore<OT>& result) const {
 			result.average_path_length += train_data.Size();
 			if (IsLabelNode()) {
-				result.train_value = OT::Add(result.train_value, task->GetLeafCosts(train_data, context, label));
+				auto leaf_cost = task->GetLeafCosts(train_data, context, label);
+				result.train_value = OT::Add(result.train_value, leaf_cost);
 				result.train_test_value = OT::TestAdd(result.train_test_value, task->GetTestLeafCosts(train_data, context, label));
+				// SOGAR Store leaf cost for later retrieval
+				cached_leaf_costs.push_back({label, leaf_cost});
+				// SOGAR //////////////////////////////////////////////////
 				return;
 			}
 			typename OT::ContextType left_context, right_context;
@@ -98,7 +107,11 @@ namespace STreeD {
 			const std::vector<int>& flipped_features, const ADataView& test_data, InternalTestScore<OT>& result) const {
 			result.average_path_length += test_data.Size();
 			if (IsLabelNode()) {
-				result.test_test_value = OT::TestAdd(result.test_test_value, task->GetTestLeafCosts(test_data, context, label));
+				auto test_leaf_cost = task->GetTestLeafCosts(test_data, context, label);
+				result.test_test_value = OT::TestAdd(result.test_test_value, test_leaf_cost);
+				// SOGAR Store test leaf cost for later retrieval
+				cached_test_leaf_costs.push_back({label, test_leaf_cost});
+				// SOGAR //////////////////////////////////////////////////
 				return;
 			}
 			typename OT::ContextType left_context, right_context;
