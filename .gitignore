@@ -1,0 +1,30 @@
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+# Build / runs
+streed/build/
+streed/cmake-build-*/
+results/*
+!results/sogar/
+results/sogar/*
+!results/sogar/.gitkeep
+# LLM / AI tools
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+GEMINI.md
+.cursor/
+.cursorrules
+.aider*
+.codex/
+.github/copilot-instructions.md
+graphify-out/
+.graphifyignore

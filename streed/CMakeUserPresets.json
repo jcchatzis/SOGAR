@@ -1,0 +1,32 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "Release-CUDA",
+      "displayName": "Release-CUDA",
+      "description": "Release build of the cstreed Python module with CUDA (recourse_gpu.cu, recourse_gpu.cpp), in build.sh's build/ folder",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "USE_CUDA": "ON",
+        "CMAKE_CUDA_COMPILER": "/usr/local/cuda-13.1/bin/nvcc",
+        "CMAKE_CUDA_ARCHITECTURES": "89",
+        "STATIC_CUDA": "ON",
+        "Python_EXECUTABLE": "${sourceDir}/../.venv/bin/python3",
+        "pybind11_DIR": "${sourceDir}/../.venv/lib/python3.11/site-packages/pybind11/share/cmake/pybind11"
+      },
+      "environment": {
+        "PATH": "/usr/local/cuda-13.1/bin:$penv{PATH}",
+        "CUDACXX": "/usr/local/cuda-13.1/bin/nvcc"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Release-CUDA",
+      "displayName": "Release-CUDA",
+      "configurePreset": "Release-CUDA"
+    }
+  ]
+}

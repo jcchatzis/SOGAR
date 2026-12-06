@@ -1,0 +1,14 @@
+numpy
+pandas
+tabulate
+scikit-learn
+threadpoolctl
+scipy
+numba
+lightgbm
+graphviz
+matplotlib
+torch>=2.6
+xgboost
+pytorch_tabnet
+pybind11

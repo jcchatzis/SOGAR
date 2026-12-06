@@ -1,0 +1,371 @@
+{
+  "adult": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 500,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "Income",
+      "labels": [">50K", "<=50K"],
+      "distribution": {
+        "0": 7841,
+        "1": 24720
+      }
+    },
+    "exp": true,
+    "metadata": {
+      "n_rows": 32561,
+      "n_features": 108,
+      "n_atomic": 0,
+      "n_integer": 6,
+      "n_continuous": 0,
+      "n_categorical": 102,
+      "n_categories": 8
+    },
+    "features": {
+      "atomic": [],
+      "integer": ["Age", "fnlwgt", "Education-Num", "Capital_Gain", "Capital_Loss", "Hours_per_week"],
+      "continuous": [],
+      "categorical": ["Workclass:Unknown", "Workclass:Federal-gov", "Workclass:Local-gov", "Workclass:Never-worked", "Workclass:Private", "Workclass:Self-emp-inc", "Workclass:Self-emp-not-inc", "Workclass:State-gov", "Workclass:Without-pay", "Education:10th", "Education:11th", "Education:12th", "Education:1st-4th", "Education:5th-6th", "Education:7th-8th", "Education:9th", "Education:Assoc-acdm", "Education:Assoc-voc", "Education:Bachelors", "Education:Doctorate", "Education:HS-grad", "Education:Masters", "Education:Preschool", "Education:Prof-school", "Education:Some-college", "Marital_Status:Divorced", "Marital_Status:Married-AF-spouse", "Marital_Status:Married-civ-spouse", "Marital_Status:Married-spouse-absent", "Marital_Status:Never-married", "Marital_Status:Separated", "Marital_Status:Widowed", "Occupation:Unknown", "Occupation:Adm-clerical", "Occupation:Armed-Forces", "Occupation:Craft-repair", "Occupation:Exec-managerial", "Occupation:Farming-fishing", "Occupation:Handlers-cleaners", "Occupation:Machine-op-inspct", "Occupation:Other-service", "Occupation:Priv-house-serv", "Occupation:Prof-specialty", "Occupation:Protective-serv", "Occupation:Sales", "Occupation:Tech-support", "Occupation:Transport-moving", "Relationship:Husband", "Relationship:Not-in-family", "Relationship:Other-relative", "Relationship:Own-child", "Relationship:Unmarried", "Relationship:Wife", "Race:Amer-Indian-Eskimo", "Race:Asian-Pac-Islander", "Race:Black", "Race:Other", "Race:White", "Sex:Female", "Sex:Male", "Country:Unknown", "Country:Cambodia", "Country:Canada", "Country:China", "Country:Columbia", "Country:Cuba", "Country:Dominican-Republic", "Country:Ecuador", "Country:El-Salvador", "Country:England", "Country:France", "Country:Germany", "Country:Greece", "Country:Guatemala", "Country:Haiti", "Country:Holand-Netherlands", "Country:Honduras", "Country:Hong", "Country:Hungary", "Country:India", "Country:Iran", "Country:Ireland", "Country:Italy", "Country:Jamaica", "Country:Japan", "Country:Laos", "Country:Mexico", "Country:Nicaragua", "Country:Outlying-US(Guam-USVI-etc)", "Country:Peru", "Country:Philippines", "Country:Poland", "Country:Portugal", "Country:Puerto-Rico", "Country:Scotland", "Country:South", "Country:Taiwan", "Country:Thailand", "Country:Trinadad&Tobago", "Country:United-States", "Country:Vietnam", "Country:Yugoslavia"],
+      "categorical_groups": {
+        "Workclass": ["Unknown", "Federal-gov", "Local-gov", "Never-worked", "Private", "Self-emp-inc", "Self-emp-not-inc", "State-gov", "Without-pay"],
+        "Education": ["10th", "11th", "12th", "1st-4th", "5th-6th", "7th-8th", "9th", "Assoc-acdm", "Assoc-voc", "Bachelors", "Doctorate", "HS-grad", "Masters", "Preschool", "Prof-school", "Some-college"],
+        "Marital_Status": ["Divorced", "Married-AF-spouse", "Married-civ-spouse", "Married-spouse-absent", "Never-married", "Separated", "Widowed"],
+        "Occupation": ["Unknown", "Adm-clerical", "Armed-Forces", "Craft-repair", "Exec-managerial", "Farming-fishing", "Handlers-cleaners", "Machine-op-inspct", "Other-service", "Priv-house-serv", "Prof-specialty", "Protective-serv", "Sales", "Tech-support", "Transport-moving"],
+        "Relationship": ["Husband", "Not-in-family", "Other-relative", "Own-child", "Unmarried", "Wife"],
+        "Race": ["Amer-Indian-Eskimo", "Asian-Pac-Islander", "Black", "Other", "White"],
+        "Sex": ["Female", "Male"],
+        "Country": ["Unknown", "Cambodia", "Canada", "China", "Columbia", "Cuba", "Dominican-Republic", "Ecuador", "El-Salvador", "England", "France", "Germany", "Greece", "Guatemala", "Haiti", "Holand-Netherlands", "Honduras", "Hong", "Hungary", "India", "Iran", "Ireland", "Italy", "Jamaica", "Japan", "Laos", "Mexico", "Nicaragua", "Outlying-US(Guam-USVI-etc)", "Peru", "Philippines", "Poland", "Portugal", "Puerto-Rico", "Scotland", "South", "Taiwan", "Thailand", "Trinadad&Tobago", "United-States", "Vietnam", "Yugoslavia"]
+      },
+      "immutable": ["fnlwgt", "Race", "Sex", "Country"],
+      "bins": {
+        "Age": {
+          "n_bins": 10,
+          "max_steps": 5,
+          "step_size": 5
+        },
+        "fnlwgt": {
+          "n_bins": 10
+        },
+        "Education-Num": {
+          "n_bins": 10,
+          "max_steps": 5
+        },
+        "Capital_Gain": {
+          "n_bins": 10,
+          "max_steps": 5,
+          "step_size": 500
+        },
+        "Capital_Loss": {
+          "n_bins": 10,
+          "max_steps": 5,
+          "step_size": 500
+        },
+        "Hours_per_week": {
+          "n_bins": 10,
+          "max_steps": 5,
+          "step_size": 3
+        }
+      },
+      "increase": ["Age"]
+    }
+  },
+  "attrition": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "actions_combinations": 3,
+    "target": {
+      "name": "Attrition",
+      "labels": ["No", "Yes"],
+      "distribution": {
+        "0": 1233,
+        "1": 237
+      }
+    },
+    "exp": true,
+    "metadata": {
+      "n_rows": 1470,
+      "n_features": 44,
+      "n_atomic": 3,
+      "n_integer": 20,
+      "n_continuous": 0,
+      "n_categorical": 21,
+      "n_categories": 4
+    },
+    "features": {
+      "atomic": ["Gender", "OverTime", "OutstandingPerformanceRating"],
+      "integer": ["Age", "BusinessTravel", "DistanceFromHome", "Education", "EnvironmentSatisfaction", "JobInvolvement", "JobLevel", "JobSatisfaction", "MonthlyIncome", "NumCompaniesWorked", "PercentSalaryHike", "RelationshipSatisfaction", "StockOptionLevel", "TotalWorkingYears", "TrainingTimesLastYear", "WorkLifeBalance", "YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrManager"],
+      "continuous": [],
+      "categorical": ["Department:HumanResources", "Department:ResearchAndDevelopment", "Department:Sales", "EducationField:HumanResources", "EducationField:LifeSciences", "EducationField:Marketing", "EducationField:Medical", "EducationField:Other", "EducationField:TechnicalDegree", "JobRole:HealthcareRepresentative", "JobRole:HumanResources", "JobRole:LaboratoryTechnician", "JobRole:Manager", "JobRole:ManufacturingDirector", "JobRole:ResearchDirector", "JobRole:ResearchScientist", "JobRole:SalesExecutive", "JobRole:SalesRepresentative", "MaritalStatus:Divorced", "MaritalStatus:Married", "MaritalStatus:Single"],
+      "categorical_groups": {
+        "Department": ["HumanResources", "ResearchAndDevelopment", "Sales"],
+        "EducationField": ["HumanResources", "LifeSciences", "Marketing", "Medical", "Other", "TechnicalDegree"],
+        "JobRole": ["HealthcareRepresentative", "HumanResources", "LaboratoryTechnician", "Manager", "ManufacturingDirector", "ResearchDirector", "ResearchScientist", "SalesExecutive", "SalesRepresentative"],
+        "MaritalStatus": ["Divorced", "Married", "Single"]
+      },
+      "immutable": ["Age", "DistanceFromHome", "Education", "NumCompaniesWorked", "EducationField", "MaritalStatus", "Gender"],
+      "bins": {
+        "Age": {
+          "n_bins": 20
+        },
+        "BusinessTravel": {
+          "n_bins": 3,
+          "max_steps": 2
+        },
+        "DistanceFromHome": {
+          "n_bins": 5
+        },
+        "Education": {
+          "n_bins": 5
+        },
+        "EnvironmentSatisfaction": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "JobInvolvement": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "JobLevel": {
+          "n_bins": 5,
+          "max_steps": 3
+        },
+        "JobSatisfaction": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "MonthlyIncome": {
+          "n_bins": 50,
+          "max_steps": 3,
+          "step_size": 500
+        },
+        "NumCompaniesWorked": {
+          "n_bins": 4
+        },
+        "PercentSalaryHike": {
+          "n_bins": 7,
+          "max_steps": 3
+        },
+        "RelationshipSatisfaction": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "StockOptionLevel": {
+          "n_bins": 4,
+          "max_steps": 1
+        },
+        "TotalWorkingYears": {
+          "n_bins": 9,
+          "max_steps": 2
+        },
+        "TrainingTimesLastYear": {
+          "n_bins": 7,
+          "max_steps": 2
+        },
+        "WorkLifeBalance": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "YearsAtCompany": {
+          "n_bins": 5,
+          "max_steps": 4
+        },
+        "YearsInCurrentRole": {
+          "n_bins": 5,
+          "max_steps": 4
+        },
+        "YearsSinceLastPromotion": {
+          "n_bins": 5,
+          "max_steps": 4
+        },
+        "YearsWithCurrManager": {
+          "n_bins": 5,
+          "max_steps": 4
+        }
+      },
+      "increase": ["YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrentManager"]
+    }
+  },
+  "bank": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "subscribe",
+      "labels": ["Yes", "No"],
+      "distribution": {
+        "0": 521,
+        "1": 4000
+      }
+    },
+    "exp": true,
+    "metadata": {
+      "n_rows": 4521,
+      "n_features": 35,
+      "n_atomic": 3,
+      "n_integer": 6,
+      "n_continuous": 0,
+      "n_categorical": 26,
+      "n_categories": 5
+    },
+    "features": {
+      "atomic": ["default", "housing", "loan"],
+      "integer": ["age", "balance", "duration", "campaign", "pdays", "previous"],
+      "continuous": [],
+      "categorical": ["job:admin", "job:blue-collar", "job:entrepreneur", "job:housemaid", "job:management", "job:retired", "job:self-employed", "job:services", "job:student", "job:technician", "job:unemployed", "job:unknown", "marital:divorced", "marital:married", "marital:single", "education:primary", "education:secondary", "education:tertiary", "education:unknown", "contact:cellular", "contact:telephone", "contact:unknown", "poutcome:failure", "poutcome:other", "poutcome:success", "poutcome:unknown"],
+      "categorical_groups": {
+        "job": ["admin", "blue-collar", "entrepreneur", "housemaid", "management", "retired", "self-employed", "services", "student", "technician", "unemployed", "unknown"],
+        "marital": ["divorced", "married", "single"],
+        "education": ["primary", "secondary", "tertiary", "unknown"],
+        "contact": ["cellular", "telephone", "unknown"],
+        "poutcome": ["failure", "other", "success", "unknown"]
+      },
+      "immutable": ["age", "balance", "job", "marital", "education", "default", "housing", "loan"],
+      "bins": {
+        "age": {
+          "n_bins": 10
+        },
+        "balance": {
+          "n_bins": 10
+        },
+        "duration": {
+          "n_bins": 20,
+          "max_steps": 5,
+          "step_size": 50
+        },
+        "campaign": {
+          "n_bins": 20,
+          "max_steps": 5,
+          "step_size": 5
+        },
+        "pdays": {
+          "n_bins": 10,
+          "max_steps": 5,
+          "step_size": 50
+        },
+        "previous": {
+          "n_bins": 5,
+          "max_steps": 4,
+          "step_size": 2
+        }
+      },
+      "increase": ["campaign", "previous"]
+    }
+  },
+  "german": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "GoodCustomer",
+      "labels": ["Good", "Bad"],
+      "distribution": {
+        "0": 700,
+        "1": 300
+      }
+    },
+    "exp": true,
+    "metadata": {
+      "n_rows": 1000,
+      "n_features": 40,
+      "n_atomic": 15,
+      "n_integer": 6,
+      "n_continuous": 0,
+      "n_categorical": 19,
+      "n_categories": 4
+    },
+    "features": {
+      "atomic": ["MultipleLiableIndividuals", "HasTelephone", "MissedPayments", "NoCurrentLoan", "CriticalAccountOrLoansElsewhere", "OtherLoansAtBank", "HasCoapplicant", "HasGuarantor", "OwnsHouse", "RentsHouse", "Unemployed", "JobClassIsSkilled", "ForeignWorker", "Single", "Gender"],
+      "integer": ["Age", "LoanDuration", "LoanAmount", "LoanRateAsPercentOfIncome", "YearsAtCurrentHome", "NumberOfOtherLoansAtBank"],
+      "continuous": [],
+      "categorical": ["PurposeOfLoan:Business", "PurposeOfLoan:Education", "PurposeOfLoan:Electronics", "PurposeOfLoan:Furniture", "PurposeOfLoan:HomeAppliances", "PurposeOfLoan:NewCar", "PurposeOfLoan:Other", "PurposeOfLoan:Repairs", "PurposeOfLoan:Retraining", "PurposeOfLoan:UsedCar", "YearsAtCurrentJob:<1", "YearsAtCurrentJob:>=4", "YearsAtCurrentJob:1<=_<4", "CheckingAccountBalance:<0", "CheckingAccountBalance:0<=_<200", "CheckingAccountBalance:>=200", "SavingsAccountBalance:<100", "SavingsAccountBalance:100<=_<500", "SavingsAccountBalance:>=500"],
+      "categorical_groups": {
+        "PurposeOfLoan": ["Business", "Education", "Electronics", "Furniture", "HomeAppliances", "NewCar", "Other", "Repairs", "Retraining", "UsedCar"],
+        "YearsAtCurrentJob": ["<1", ">=4", "1<=_<4"],
+        "CheckingAccountBalance": ["<0", "0<=_<200", ">=200"],
+        "SavingsAccountBalance": ["<100", "100<=_<500", ">=500"]
+      },
+      "immutable": ["Age", "ForeignWorker", "Single", "Gender"],
+      "bins": {
+        "Age": {
+          "n_bins": 5
+        },
+        "LoanDuration": {
+          "n_bins": 30,
+          "max_steps": 5,
+          "step_size": 2
+        },
+        "LoanAmount": {
+          "n_bins": 10,
+          "max_steps": 10,
+          "step_size": 500
+        },
+        "LoanRateAsPercentOfIncome": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "YearsAtCurrentHome": {
+          "n_bins": 4,
+          "max_steps": 3
+        },
+        "NumberOfOtherLoansAtBank": {
+          "n_bins": 4,
+          "max_steps": 3
+        }
+      },
+      "increase": []
+    }
+  }
+}

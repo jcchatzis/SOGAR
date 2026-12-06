@@ -1,0 +1,1858 @@
+
+================================================================================
+PREPARE DATASET: german
+================================================================================
+  - Target column moved to end
+            Rows : 1000
+        Features : 40
+          Target : GoodCustomer
+    Distribution : 0 = 700 (70.0%), 1 = 300 (30.0%)
+
+Features breakdown :
+  • Binary      : 34
+  • Atomic      : 15
+  • Categorical : 19
+  • Categories  : 4
+  • Integer     : 6
+  • Continuous  : 0
+
+Feature                           Type     Detail
+--------------------------------  -------  ----------
+Age                               Integer  53 values
+LoanDuration                      Integer  33 values
+LoanAmount                        Integer  921 values
+LoanRateAsPercentOfIncome         Integer  4 values
+YearsAtCurrentHome                Integer  4 values
+NumberOfOtherLoansAtBank          Integer  4 values
+MultipleLiableIndividuals         Binary   0/1
+HasTelephone                      Binary   0/1
+MissedPayments                    Binary   0/1
+NoCurrentLoan                     Binary   0/1
+CriticalAccountOrLoansElsewhere   Binary   0/1
+OtherLoansAtBank                  Binary   0/1
+HasCoapplicant                    Binary   0/1
+HasGuarantor                      Binary   0/1
+OwnsHouse                         Binary   0/1
+RentsHouse                        Binary   0/1
+Unemployed                        Binary   0/1
+JobClassIsSkilled                 Binary   0/1
+PurposeOfLoan:Business            Binary   0/1
+PurposeOfLoan:Education           Binary   0/1
+PurposeOfLoan:Electronics         Binary   0/1
+PurposeOfLoan:Furniture           Binary   0/1
+PurposeOfLoan:HomeAppliances      Binary   0/1
+PurposeOfLoan:NewCar              Binary   0/1
+PurposeOfLoan:Other               Binary   0/1
+PurposeOfLoan:Repairs             Binary   0/1
+PurposeOfLoan:Retraining          Binary   0/1
+PurposeOfLoan:UsedCar             Binary   0/1
+YearsAtCurrentJob:<1              Binary   0/1
+YearsAtCurrentJob:>=4             Binary   0/1
+YearsAtCurrentJob:1<=_<4          Binary   0/1
+CheckingAccountBalance:<0         Binary   0/1
+CheckingAccountBalance:0<=_<200   Binary   0/1
+CheckingAccountBalance:>=200      Binary   0/1
+SavingsAccountBalance:<100        Binary   0/1
+SavingsAccountBalance:100<=_<500  Binary   0/1
+SavingsAccountBalance:>=500       Binary   0/1
+ForeignWorker                     Binary   0/1
+Single                            Binary   0/1
+Gender                            Binary   0/1
+
+ Output directory : results/sogar/german
+ File created     : german.csv
+
+### Context JSON created: results/sogar/german/context.json
+     Feature groups    : 10
+     Atomic features   : 15
+     Features binarized: 91
+     Features original : 40
+     Target            : GoodCustomer (1 = 300, 0 = 700)
+     Instances         : 1000
+   Binarized dataset created: results/sogar/german/binarized.csv
+   Generated 91 single actions
+   Generated 3749 unique 2-action combinations
+   Generated 93577 unique 3-action combinations
+   Generated 97417 actions
+
+================================================================================
+K-FOLD TRAINING, fold 1 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 1
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 1/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 1 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.09
+   Train accuracy    : 0.934444
+   Test accuracy     : 0.690000
+   Test precision    : 0.487179
+   Test recall       : 0.633333
+   Test F1 score     : 0.550725
+   Train predicted=1 : 321
+   Test predicted=1  : 39
+
+================================================================================
+### TRAINING COMPLETE - fold 1
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f1
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 360  Features: 40  Actions: 97,417 (91 single)
+   Entries: 35,070,120  Cache size: 0.16 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.6s: packed, 5,692 distinct costs, 66.9 MB
+
+    Deny Branch On Features:
+     Count:          19 features
+  * Denying branching on 19 features: 4,5,6,7,8,32,33,34,44,48,52,54,55,56,61,63,64,65,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 360 instances x 97417 actions
+   Packed GPU cache from cache.py: 5692 distinct cost values (double table), 66.9 MB
+   Exact sums: on (fixed point 2^-48, 48-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (6 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 361)
+   Train data : 321 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:00 | SolveLeafNode: 3 [3, 1] | ActualLeaves: 0 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:00 | SolveLeafNode: 707 [704, 3] | ActualLeaves: 692 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[698] merge: 0.0 [348] [hits = 703, size = 822]
+Progress:   6.6% ( 6/91) | Time: 10:06:00 | SolveLeafNode: 907 [200, 1] | ActualLeaves: 888 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[896] merge: 0.0 [447] [hits = 902, size = 1082]
+Progress:   9.9% ( 9/91) | Time: 10:06:00 | SolveLeafNode: 907 [0, 0] | ActualLeaves: 888 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[896] merge: 0.0 [447] [hits = 902, size = 1082]
+Progress:  13.2% (12/91) | Time: 10:06:00 | SolveLeafNode: 1379 [472, 1] | ActualLeaves: 1348 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1362] merge: 0.0 [679] [hits = 1373, size = 1789]
+Progress:  16.5% (15/91) | Time: 10:06:00 | SolveLeafNode: 1581 [202, 0] | ActualLeaves: 1546 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1562] merge: 0.0 [779] [hits = 1575, size = 2040]
+Progress:  19.8% (18/91) | Time: 10:06:00 | SolveLeafNode: 2209 [628, 0] | ActualLeaves: 2162 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2184] merge: 0.0 [1090] [hits = 2203, size = 2786]
+Progress:  23.1% (21/91) | Time: 10:06:00 | SolveLeafNode: 2843 [634, 0] | ActualLeaves: 2784 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2812] merge: 0.0 [1404] [hits = 2837, size = 3413]
+Progress:  26.4% (24/91) | Time: 10:06:00 | SolveLeafNode: 3245 [402, 0] | ActualLeaves: 3178 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3210] merge: 0.0 [1603] [hits = 3239, size = 3951]
+Progress:  29.7% (27/91) | Time: 10:06:00 | SolveLeafNode: 3813 [568, 1] | ActualLeaves: 3734 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3772] merge: 0.0 [1884] [hits = 3806, size = 4732]
+Progress:  33.0% (30/91) | Time: 10:06:00 | SolveLeafNode: 4317 [504, 3] | ActualLeaves: 4226 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4270] merge: 0.0 [2133] [hits = 4307, size = 5518]
+Progress:  36.3% (33/91) | Time: 10:06:00 | SolveLeafNode: 4479 [162, 1] | ActualLeaves: 4384 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4430] merge: 0.0 [2213] [hits = 4468, size = 5715]
+Progress:  39.6% (36/91) | Time: 10:06:00 | SolveLeafNode: 4643 [164, 1] | ActualLeaves: 4544 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4592] merge: 0.0 [2294] [hits = 4631, size = 5903]
+Progress:  42.9% (39/91) | Time: 10:06:00 | SolveLeafNode: 5261 [618, 0] | ActualLeaves: 5150 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5204] merge: 0.0 [2600] [hits = 5249, size = 6426]
+Progress:  46.2% (42/91) | Time: 10:06:00 | SolveLeafNode: 5919 [658, 0] | ActualLeaves: 5796 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5856] merge: 0.0 [2926] [hits = 5907, size = 6677]
+Progress:  49.5% (45/91) | Time: 10:06:00 | SolveLeafNode: 6319 [400, 1] | ActualLeaves: 6188 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6252] merge: 0.0 [3124] [hits = 6306, size = 6678]
+Progress:  52.7% (48/91) | Time: 10:06:00 | SolveLeafNode: 6989 [670, 2] | ActualLeaves: 6846 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6916] merge: 0.0 [3456] [hits = 6974, size = 6680]
+Progress:  56.0% (51/91) | Time: 10:06:00 | SolveLeafNode: 7427 [438, 1] | ActualLeaves: 7276 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7350] merge: 0.0 [3673] [hits = 7411, size = 6681]
+Progress:  59.3% (54/91) | Time: 10:06:00 | SolveLeafNode: 7915 [488, 2] | ActualLeaves: 7756 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7834] merge: 0.0 [3915] [hits = 7897, size = 6683]
+Progress:  62.6% (57/91) | Time: 10:06:00 | SolveLeafNode: 7915 [0, 0] | ActualLeaves: 7756 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7834] merge: 0.0 [3915] [hits = 7897, size = 6683]
+Progress:  65.9% (60/91) | Time: 10:06:00 | SolveLeafNode: 8491 [576, 3] | ActualLeaves: 8320 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8404] merge: 0.0 [4200] [hits = 8470, size = 6686]
+Progress:  69.2% (63/91) | Time: 10:06:00 | SolveLeafNode: 8933 [442, 2] | ActualLeaves: 8754 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8842] merge: 0.0 [4419] [hits = 8910, size = 6688]
+Progress:  72.5% (66/91) | Time: 10:06:00 | SolveLeafNode: 8933 [0, 0] | ActualLeaves: 8754 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8842] merge: 0.0 [4419] [hits = 8910, size = 6688]
+Progress:  75.8% (69/91) | Time: 10:06:00 | SolveLeafNode: 9533 [600, 3] | ActualLeaves: 9342 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9436] merge: 0.0 [4716] [hits = 9507, size = 6691]
+Progress:  79.1% (72/91) | Time: 10:06:00 | SolveLeafNode: 10279 [746, 2] | ActualLeaves: 10076 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10176] merge: 0.0 [5086] [hits = 10251, size = 6693]
+Progress:  82.4% (75/91) | Time: 10:06:00 | SolveLeafNode: 10845 [566, 3] | ActualLeaves: 10630 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10736] merge: 0.0 [5366] [hits = 10814, size = 6696]
+Progress:  85.7% (78/91) | Time: 10:06:00 | SolveLeafNode: 11427 [582, 5] | ActualLeaves: 11200 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11312] merge: 0.0 [5654] [hits = 11391, size = 6701]
+Progress:  89.0% (81/91) | Time: 10:06:00 | SolveLeafNode: 12001 [574, 3] | ActualLeaves: 11762 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11880] merge: 0.0 [5938] [hits = 11962, size = 6704]
+Progress:  92.3% (84/91) | Time: 10:06:00 | SolveLeafNode: 12509 [508, 4] | ActualLeaves: 12258 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12382] merge: 0.0 [6189] [hits = 12466, size = 6708]
+Progress:  95.6% (87/91) | Time: 10:06:00 | SolveLeafNode: 13137 [628, 3] | ActualLeaves: 12874 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13004] merge: 0.0 [6495] [hits = 13091, size = 6711]
+Progress:  98.9% (90/91) | Time: 10:06:00 | SolveLeafNode: 13597 [460, 3] | ActualLeaves: 13326 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13460] merge: 0.0 [6723] [hits = 13548, size = 6714]
+
+ |   0.0 seconds | SolveLeafNode: 13845 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:00 | SolveLeafNode: 13847 [250, 1] | ActualLeaves: 13570 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13706] merge: 0.0 [6846] [hits = 13797, size = 6715]
+Progress:   3.3% ( 3/91) | Time: 10:06:00 | SolveLeafNode: 61805 [47958, 0] | ActualLeaves: 60238 (0.4s, 0.3s) gpu: (0.3s, 0.2) sub: 0.4[61072] merge: 0.1 [30509] [hits = 61755, size = 29029]
+Progress:   6.6% ( 6/91) | Time: 10:06:01 | SolveLeafNode: 74645 [12840, 0] | ActualLeaves: 72708 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[73740] merge: 0.1 [36840] [hits = 74595, size = 34768]
+Progress:   9.9% ( 9/91) | Time: 10:06:01 | SolveLeafNode: 74645 [0, 0] | ActualLeaves: 72708 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[73740] merge: 0.1 [36840] [hits = 74595, size = 34768]
+Progress:  13.2% (12/91) | Time: 10:06:01 | SolveLeafNode: 106418 [31773, 0] | ActualLeaves: 103779 (0.6s, 0.1s) gpu: (0.5s, 0.1) sub: 0.6[105248] merge: 0.1 [52577] [hits = 106368, size = 46012]
+Progress:  16.5% (15/91) | Time: 10:06:01 | SolveLeafNode: 117576 [11158, 0] | ActualLeaves: 114607 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.7[116276] merge: 0.2 [58091] [hits = 117526, size = 50691]
+Progress:  19.8% (18/91) | Time: 10:06:01 | SolveLeafNode: 148072 [30496, 0] | ActualLeaves: 144205 (0.8s, 0.2s) gpu: (0.7s, 0.1) sub: 0.9[146496] merge: 0.2 [73200] [hits = 148022, size = 62204]
+Progress:  23.1% (21/91) | Time: 10:06:02 | SolveLeafNode: 174400 [26328, 0] | ActualLeaves: 169761 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[172680] merge: 0.2 [86289] [hits = 174350, size = 70245]
+Progress:  26.4% (24/91) | Time: 10:06:02 | SolveLeafNode: 193906 [19506, 0] | ActualLeaves: 188663 (1.0s, 0.1s) gpu: (0.9s, 0.1) sub: 1.1[191980] merge: 0.2 [95936] [hits = 193856, size = 77608]
+Progress:  29.7% (27/91) | Time: 10:06:02 | SolveLeafNode: 220152 [26246, 0] | ActualLeaves: 214105 (1.1s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[217984] merge: 0.3 [108935] [hits = 220102, size = 86302]
+Progress:  33.0% (30/91) | Time: 10:06:02 | SolveLeafNode: 235390 [15238, 0] | ActualLeaves: 228879 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.4[233256] merge: 0.3 [116570] [hits = 235340, size = 89339]
+Progress:  36.3% (33/91) | Time: 10:06:02 | SolveLeafNode: 242248 [6858, 0] | ActualLeaves: 235539 (1.2s, 0.0s) gpu: (1.0s, 0.0) sub: 1.4[240076] merge: 0.3 [119980] [hits = 242198, size = 91055]
+Progress:  39.6% (36/91) | Time: 10:06:02 | SolveLeafNode: 251134 [8886, 0] | ActualLeaves: 244191 (1.3s, 0.0s) gpu: (1.1s, 0.0) sub: 1.5[248890] merge: 0.3 [124383] [hits = 251084, size = 93993]
+Progress:  42.9% (39/91) | Time: 10:06:03 | SolveLeafNode: 278448 [27314, 0] | ActualLeaves: 270693 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.7[276004] merge: 0.4 [137937] [hits = 278398, size = 103365]
+Progress:  46.2% (42/91) | Time: 10:06:03 | SolveLeafNode: 306960 [28512, 0] | ActualLeaves: 298347 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[304310] merge: 0.4 [152089] [hits = 306910, size = 113189]
+Progress:  49.5% (45/91) | Time: 10:06:03 | SolveLeafNode: 323386 [16426, 0] | ActualLeaves: 314257 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[320616] merge: 0.4 [160242] [hits = 323336, size = 118515]
+Progress:  52.7% (48/91) | Time: 10:06:03 | SolveLeafNode: 349300 [25914, 0] | ActualLeaves: 339399 (1.7s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[346422] merge: 0.4 [173144] [hits = 349250, size = 126505]
+Progress:  56.0% (51/91) | Time: 10:06:04 | SolveLeafNode: 364894 [15594, 0] | ActualLeaves: 354513 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.2[361970] merge: 0.5 [180914] [hits = 364844, size = 131012]
+Progress:  59.3% (54/91) | Time: 10:06:04 | SolveLeafNode: 380650 [15756, 0] | ActualLeaves: 369809 (1.8s, 0.1s) gpu: (1.6s, 0.1) sub: 2.2[377750] merge: 0.5 [188799] [hits = 380600, size = 135252]
+Progress:  62.6% (57/91) | Time: 10:06:04 | SolveLeafNode: 380650 [0, 0] | ActualLeaves: 369809 (1.8s, 0.0s) gpu: (1.6s, 0.0) sub: 2.2[377750] merge: 0.5 [188799] [hits = 380600, size = 135252]
+Progress:  65.9% (60/91) | Time: 10:06:04 | SolveLeafNode: 400450 [19800, 0] | ActualLeaves: 389033 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.4[397510] merge: 0.5 [198678] [hits = 400400, size = 140482]
+Progress:  69.2% (63/91) | Time: 10:06:04 | SolveLeafNode: 412968 [12518, 0] | ActualLeaves: 401157 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.4[410072] merge: 0.5 [204959] [hits = 412918, size = 143514]
+Progress:  72.5% (66/91) | Time: 10:06:04 | SolveLeafNode: 412968 [0, 0] | ActualLeaves: 401157 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.4[410072] merge: 0.5 [204959] [hits = 412918, size = 143514]
+Progress:  75.8% (69/91) | Time: 10:06:04 | SolveLeafNode: 431287 [18319, 0] | ActualLeaves: 418964 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.5[428472] merge: 0.6 [214157] [hits = 431237, size = 147795]
+Progress:  79.1% (72/91) | Time: 10:06:04 | SolveLeafNode: 445317 [14030, 0] | ActualLeaves: 432526 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.6[442774] merge: 0.6 [221307] [hits = 445267, size = 150415]
+Progress:  82.4% (75/91) | Time: 10:06:05 | SolveLeafNode: 459954 [14637, 0] | ActualLeaves: 446653 (2.2s, 0.1s) gpu: (1.8s, 0.0) sub: 2.7[457460] merge: 0.6 [228650] [hits = 459904, size = 153540]
+Progress:  85.7% (78/91) | Time: 10:06:05 | SolveLeafNode: 475831 [15877, 0] | ActualLeaves: 462050 (2.2s, 0.1s) gpu: (1.9s, 0.1) sub: 2.8[473432] merge: 0.6 [236624] [hits = 475781, size = 157342]
+Progress:  89.0% (81/91) | Time: 10:06:05 | SolveLeafNode: 486139 [10308, 0] | ActualLeaves: 471852 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.9[483802] merge: 0.6 [241805] [hits = 486089, size = 158905]
+Progress:  92.3% (84/91) | Time: 10:06:05 | SolveLeafNode: 503995 [17856, 0] | ActualLeaves: 489232 (2.3s, 0.1s) gpu: (2.0s, 0.1) sub: 3.0[501682] merge: 0.7 [250738] [hits = 503945, size = 163084]
+Progress:  95.6% (87/91) | Time: 10:06:05 | SolveLeafNode: 510697 [6702, 0] | ActualLeaves: 495650 (2.4s, 0.0s) gpu: (2.0s, 0.0) sub: 3.0[508694] merge: 0.7 [254243] [hits = 510647, size = 163775]
+Progress:  98.9% (90/91) | Time: 10:06:05 | SolveLeafNode: 512465 [1768, 0] | ActualLeaves: 497264 (2.4s, 0.0s) gpu: (2.0s, 0.0) sub: 3.0[510764] merge: 0.7 [255278] [hits = 512415, size = 163852]
+
+ |   5.0 seconds | SolveLeafNode: 512717 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.7
+	LB Merging time: 0.0
+	UB Substracting time: 3.0
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.9s over 515241 calls, avg front 19.2 points
+UB subtracting: 511190 calls, 0 trivial (copy UB), 511190 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.4 max 12
+	corners     avg 11.2 max 84
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 63.5
+Merge index: 254317 of 257713 merges, 102337808 of 105096934 candidates rejected by it (11851 merges skipping runs: 10057249 index queries)
+Merge live: 254317 merges (254317 dense index), 2759126 candidates accepted, 2435351 into the UB, 2428130 into the solutions
+ Depth-1 batches: 3932, leaves prefetched: 166510
+   prefetch host: prep 0.36s (0 batches on 24 threads), gpu calls (wall) 1.99s, build 0.00s
+   prefetch device: sums 1.01s, fronts 0.87s over 3932 batches (0.48 ms/batch)
+   prefetch children: 166510 computed, 2705 duplicates dropped, 3213308 front points, 11333488 buckets
+   leaf cache hits: 515191 in 0.14s
+ Leaf keys by branch (leaves of 256+ instances): 1441 of 515191 cache hits, 491 leaves registered
+ Look-ahead: 128 depth-2 nodes (0.01s), 6714 children queued, 0 dropped, 6696 batched by the worker; search's depth-1 nodes: 5751 done ahead, 208 waited for (0.09s), 18 taken from the queue, 0 not queued
+ Sibling subtraction: 3214 splits, 123 parent passes; summed 0.2M leaf instances vs 0.6M directly (29.9%)
+  * 320 solutions in 5.00 s: lightgbm/f1/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1250       0.0280       0.1531       0.1299       0.1795       0.3094      
+2      #1     3       7       0.1224       0.0312       0.1535       0.1256       0.1795       0.3051      
+3      #2     3       7       0.1198       0.0343       0.1541       0.1311       0.1795       0.3106      
+4      #3     3       7       0.1171       0.0374       0.1545       0.1269       0.1795       0.3064      
+5      #4     3       7       0.1147       0.0405       0.1552       0.1250       0.1795       0.3045      
+6      #5     3       7       0.1306       0.0249       0.1555       0.1299       0.1795       0.3094      
+7      #6     3       7       0.1125       0.0436       0.1561       0.1178       0.1795       0.2973      
+8      #7     3       7       0.1110       0.0467       0.1577       0.1242       0.1282       0.2524      
+9      #8     3       7       0.1372       0.0218       0.1590       0.1315       0.1795       0.3110      
+10     #9     3       7       0.1094       0.0498       0.1592       0.1178       0.1538       0.2716      
+
+================================================================================
+K-FOLD TRAINING, fold 2 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 2
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 2/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 2 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.946667
+   Test accuracy     : 0.640000
+   Test precision    : 0.400000
+   Test recall       : 0.400000
+   Test F1 score     : 0.400000
+   Train predicted=1 : 306
+   Test predicted=1  : 30
+
+================================================================================
+### TRAINING COMPLETE - fold 2
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f2
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 336  Features: 40  Actions: 97,417 (91 single)
+   Entries: 32,732,112  Cache size: 0.15 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,382 distinct costs, 62.4 MB
+
+    Deny Branch On Features:
+     Count:          19 features
+  * Denying branching on 19 features: 4,5,6,7,8,33,34,44,48,52,54,55,56,61,63,64,65,83,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 336 instances x 97417 actions
+   Packed GPU cache from cache.py: 5382 distinct cost values (double table), 62.4 MB
+   Exact sums: on (fixed point 2^-49, 49-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (7 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 337)
+   Train data : 306 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:06 | SolveLeafNode: 3 [-512462, -49] | ActualLeaves: 497444 (0.0s, -2.4s) gpu: (0.0s, -2.0) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:06 | SolveLeafNode: 701 [698, 4] | ActualLeaves: 498130 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[692] merge: 0.0 [345] [hits = 696, size = 636]
+Progress:   6.6% ( 6/91) | Time: 10:06:06 | SolveLeafNode: 907 [206, 1] | ActualLeaves: 498332 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[896] merge: 0.0 [447] [hits = 901, size = 813]
+Progress:   9.9% ( 9/91) | Time: 10:06:06 | SolveLeafNode: 907 [0, 0] | ActualLeaves: 498332 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[896] merge: 0.0 [447] [hits = 901, size = 813]
+Progress:  13.2% (12/91) | Time: 10:06:06 | SolveLeafNode: 1345 [438, 2] | ActualLeaves: 498758 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1328] merge: 0.0 [663] [hits = 1337, size = 1476]
+Progress:  16.5% (15/91) | Time: 10:06:06 | SolveLeafNode: 1545 [200, 0] | ActualLeaves: 498954 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1526] merge: 0.0 [762] [hits = 1537, size = 1734]
+Progress:  19.8% (18/91) | Time: 10:06:06 | SolveLeafNode: 2163 [618, 0] | ActualLeaves: 499560 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2138] merge: 0.0 [1068] [hits = 2155, size = 2354]
+Progress:  23.1% (21/91) | Time: 10:06:06 | SolveLeafNode: 2785 [622, 0] | ActualLeaves: 500170 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2754] merge: 0.0 [1376] [hits = 2777, size = 2991]
+Progress:  26.4% (24/91) | Time: 10:06:06 | SolveLeafNode: 3189 [404, 0] | ActualLeaves: 500566 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3154] merge: 0.0 [1576] [hits = 3181, size = 3423]
+Progress:  29.7% (27/91) | Time: 10:06:06 | SolveLeafNode: 3759 [570, 0] | ActualLeaves: 501124 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3718] merge: 0.0 [1858] [hits = 3751, size = 4177]
+Progress:  33.0% (30/91) | Time: 10:06:06 | SolveLeafNode: 4269 [510, 0] | ActualLeaves: 501622 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4222] merge: 0.0 [2110] [hits = 4261, size = 4821]
+Progress:  36.3% (33/91) | Time: 10:06:06 | SolveLeafNode: 4575 [306, 1] | ActualLeaves: 501920 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4524] merge: 0.0 [2261] [hits = 4566, size = 5248]
+Progress:  39.6% (36/91) | Time: 10:06:06 | SolveLeafNode: 4729 [154, 1] | ActualLeaves: 502070 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4676] merge: 0.0 [2337] [hits = 4719, size = 5484]
+Progress:  42.9% (39/91) | Time: 10:06:06 | SolveLeafNode: 5331 [602, 0] | ActualLeaves: 502660 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5272] merge: 0.0 [2635] [hits = 5321, size = 5932]
+Progress:  46.2% (42/91) | Time: 10:06:06 | SolveLeafNode: 5989 [658, 0] | ActualLeaves: 503306 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5924] merge: 0.0 [2961] [hits = 5979, size = 6420]
+Progress:  49.5% (45/91) | Time: 10:06:06 | SolveLeafNode: 6397 [408, 1] | ActualLeaves: 503706 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6328] merge: 0.0 [3163] [hits = 6386, size = 6551]
+Progress:  52.7% (48/91) | Time: 10:06:06 | SolveLeafNode: 7059 [662, 2] | ActualLeaves: 504356 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6984] merge: 0.0 [3491] [hits = 7046, size = 6553]
+Progress:  56.0% (51/91) | Time: 10:06:06 | SolveLeafNode: 7489 [430, 1] | ActualLeaves: 504778 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7410] merge: 0.0 [3703] [hits = 7475, size = 6554]
+Progress:  59.3% (54/91) | Time: 10:06:06 | SolveLeafNode: 7971 [482, 2] | ActualLeaves: 505252 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7888] merge: 0.0 [3942] [hits = 7955, size = 6556]
+Progress:  62.6% (57/91) | Time: 10:06:06 | SolveLeafNode: 7971 [0, 0] | ActualLeaves: 505252 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7888] merge: 0.0 [3942] [hits = 7955, size = 6556]
+Progress:  65.9% (60/91) | Time: 10:06:06 | SolveLeafNode: 8535 [564, 3] | ActualLeaves: 505804 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8446] merge: 0.0 [4221] [hits = 8516, size = 6559]
+Progress:  69.2% (63/91) | Time: 10:06:06 | SolveLeafNode: 8971 [436, 2] | ActualLeaves: 506232 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8878] merge: 0.0 [4437] [hits = 8950, size = 6561]
+Progress:  72.5% (66/91) | Time: 10:06:06 | SolveLeafNode: 8971 [0, 0] | ActualLeaves: 506232 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8878] merge: 0.0 [4437] [hits = 8950, size = 6561]
+Progress:  75.8% (69/91) | Time: 10:06:06 | SolveLeafNode: 9557 [586, 3] | ActualLeaves: 506806 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9458] merge: 0.0 [4727] [hits = 9533, size = 6564]
+Progress:  79.1% (72/91) | Time: 10:06:06 | SolveLeafNode: 10285 [728, 2] | ActualLeaves: 507522 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10180] merge: 0.0 [5087] [hits = 10259, size = 6566]
+Progress:  82.4% (75/91) | Time: 10:06:06 | SolveLeafNode: 10829 [544, 3] | ActualLeaves: 508054 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10718] merge: 0.0 [5356] [hits = 10800, size = 6569]
+Progress:  85.7% (78/91) | Time: 10:06:06 | SolveLeafNode: 11405 [576, 5] | ActualLeaves: 508618 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11288] merge: 0.0 [5641] [hits = 11371, size = 6574]
+Progress:  89.0% (81/91) | Time: 10:06:06 | SolveLeafNode: 11947 [542, 3] | ActualLeaves: 509148 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11824] merge: 0.0 [5909] [hits = 11910, size = 6577]
+Progress:  92.3% (84/91) | Time: 10:06:06 | SolveLeafNode: 12323 [376, 3] | ActualLeaves: 509516 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12196] merge: 0.0 [6094] [hits = 12283, size = 6580]
+Progress:  95.6% (87/91) | Time: 10:06:06 | SolveLeafNode: 12947 [624, 3] | ActualLeaves: 510128 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12814] merge: 0.0 [6403] [hits = 12904, size = 6583]
+Progress:  98.9% (90/91) | Time: 10:06:06 | SolveLeafNode: 13407 [460, 2] | ActualLeaves: 510580 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13270] merge: 0.0 [6631] [hits = 13362, size = 6585]
+
+ |   0.0 seconds | SolveLeafNode: 13643 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:06 | SolveLeafNode: 13645 [238, 1] | ActualLeaves: 510812 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13504] merge: 0.0 [6748] [hits = 13599, size = 6586]
+Progress:   3.3% ( 3/91) | Time: 10:06:06 | SolveLeafNode: 60283 [46638, 0] | ActualLeaves: 556176 (0.4s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[59560] merge: 0.1 [29751] [hits = 60237, size = 28148]
+Progress:   6.6% ( 6/91) | Time: 10:06:07 | SolveLeafNode: 72791 [12508, 0] | ActualLeaves: 568310 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[71898] merge: 0.1 [35910] [hits = 72745, size = 33680]
+Progress:   9.9% ( 9/91) | Time: 10:06:07 | SolveLeafNode: 72791 [0, 0] | ActualLeaves: 568310 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[71898] merge: 0.1 [35910] [hits = 72745, size = 33680]
+Progress:  13.2% (12/91) | Time: 10:06:07 | SolveLeafNode: 103462 [30671, 0] | ActualLeaves: 598365 (0.6s, 0.1s) gpu: (0.5s, 0.1) sub: 0.6[102352] merge: 0.1 [51125] [hits = 103416, size = 44241]
+Progress:  16.5% (15/91) | Time: 10:06:07 | SolveLeafNode: 114268 [10806, 0] | ActualLeaves: 608845 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[113030] merge: 0.1 [56462] [hits = 114222, size = 48802]
+Progress:  19.8% (18/91) | Time: 10:06:07 | SolveLeafNode: 143910 [29642, 0] | ActualLeaves: 637595 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.8[142392] merge: 0.1 [71141] [hits = 143864, size = 59915]
+Progress:  23.1% (21/91) | Time: 10:06:08 | SolveLeafNode: 169824 [25914, 0] | ActualLeaves: 662747 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 0.9[168160] merge: 0.2 [84012] [hits = 169778, size = 67696]
+Progress:  26.4% (24/91) | Time: 10:06:08 | SolveLeafNode: 189246 [19422, 0] | ActualLeaves: 681561 (1.0s, 0.1s) gpu: (0.8s, 0.1) sub: 1.1[187374] merge: 0.2 [93613] [hits = 189200, size = 74715]
+Progress:  29.7% (27/91) | Time: 10:06:08 | SolveLeafNode: 213616 [24370, 0] | ActualLeaves: 705179 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[211556] merge: 0.2 [105704] [hits = 213570, size = 82622]
+Progress:  33.0% (30/91) | Time: 10:06:08 | SolveLeafNode: 230338 [16722, 0] | ActualLeaves: 721397 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[228278] merge: 0.2 [114062] [hits = 230292, size = 86368]
+Progress:  36.3% (33/91) | Time: 10:06:08 | SolveLeafNode: 246063 [15725, 0] | ActualLeaves: 736746 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.4[243928] merge: 0.3 [121887] [hits = 246017, size = 90872]
+Progress:  39.6% (36/91) | Time: 10:06:08 | SolveLeafNode: 254585 [8522, 0] | ActualLeaves: 745088 (1.3s, 0.0s) gpu: (1.1s, 0.0) sub: 1.5[252404] merge: 0.3 [126122] [hits = 254539, size = 93548]
+Progress:  42.9% (39/91) | Time: 10:06:09 | SolveLeafNode: 279961 [25376, 0] | ActualLeaves: 769682 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[277594] merge: 0.3 [138712] [hits = 279915, size = 102022]
+Progress:  46.2% (42/91) | Time: 10:06:09 | SolveLeafNode: 307033 [27072, 0] | ActualLeaves: 795918 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.7[304482] merge: 0.3 [152151] [hits = 306987, size = 111157]
+Progress:  49.5% (45/91) | Time: 10:06:09 | SolveLeafNode: 323653 [16620, 0] | ActualLeaves: 812022 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.8[320990] merge: 0.3 [160405] [hits = 323607, size = 116596]
+Progress:  52.7% (48/91) | Time: 10:06:09 | SolveLeafNode: 348559 [24906, 0] | ActualLeaves: 836184 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.0[345808] merge: 0.4 [172803] [hits = 348513, size = 124152]
+Progress:  56.0% (51/91) | Time: 10:06:09 | SolveLeafNode: 363981 [15422, 0] | ActualLeaves: 851128 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[361178] merge: 0.4 [180469] [hits = 363935, size = 128591]
+Progress:  59.3% (54/91) | Time: 10:06:09 | SolveLeafNode: 379173 [15192, 0] | ActualLeaves: 865874 (1.8s, 0.1s) gpu: (1.6s, 0.1) sub: 2.1[376402] merge: 0.4 [188066] [hits = 379127, size = 132630]
+Progress:  62.6% (57/91) | Time: 10:06:09 | SolveLeafNode: 379173 [0, 0] | ActualLeaves: 865874 (1.8s, 0.0s) gpu: (1.6s, 0.0) sub: 2.1[376402] merge: 0.4 [188066] [hits = 379127, size = 132630]
+Progress:  65.9% (60/91) | Time: 10:06:10 | SolveLeafNode: 398561 [19388, 0] | ActualLeaves: 884770 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.2[395784] merge: 0.4 [197750] [hits = 398515, size = 137776]
+Progress:  69.2% (63/91) | Time: 10:06:10 | SolveLeafNode: 410777 [12216, 0] | ActualLeaves: 896592 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.3[408038] merge: 0.4 [203873] [hits = 410731, size = 140689]
+Progress:  72.5% (66/91) | Time: 10:06:10 | SolveLeafNode: 410777 [0, 0] | ActualLeaves: 896592 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.3[408038] merge: 0.4 [203873] [hits = 410731, size = 140689]
+Progress:  75.8% (69/91) | Time: 10:06:10 | SolveLeafNode: 428686 [17909, 0] | ActualLeaves: 914011 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.4[426036] merge: 0.5 [212861] [hits = 428640, size = 144841]
+Progress:  79.1% (72/91) | Time: 10:06:10 | SolveLeafNode: 441998 [13312, 0] | ActualLeaves: 926869 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.5[439616] merge: 0.5 [219642] [hits = 441952, size = 147328]
+Progress:  82.4% (75/91) | Time: 10:06:10 | SolveLeafNode: 457215 [15217, 0] | ActualLeaves: 941546 (2.2s, 0.1s) gpu: (1.8s, 0.0) sub: 2.6[454830] merge: 0.5 [227248] [hits = 457169, size = 150568]
+Progress:  85.7% (78/91) | Time: 10:06:10 | SolveLeafNode: 472614 [15399, 0] | ActualLeaves: 956465 (2.2s, 0.1s) gpu: (1.9s, 0.1) sub: 2.7[470318] merge: 0.5 [234987] [hits = 472568, size = 154167]
+Progress:  89.0% (81/91) | Time: 10:06:11 | SolveLeafNode: 484078 [11464, 0] | ActualLeaves: 967549 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[481868] merge: 0.5 [240756] [hits = 484032, size = 156006]
+Progress:  92.3% (84/91) | Time: 10:06:11 | SolveLeafNode: 491444 [7366, 0] | ActualLeaves: 974647 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[489334] merge: 0.5 [244487] [hits = 491398, size = 157193]
+Progress:  95.6% (87/91) | Time: 10:06:11 | SolveLeafNode: 497852 [6408, 0] | ActualLeaves: 980767 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[496046] merge: 0.5 [247834] [hits = 497806, size = 157857]
+Progress:  98.9% (90/91) | Time: 10:06:11 | SolveLeafNode: 499396 [1544, 0] | ActualLeaves: 982147 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[497882] merge: 0.5 [248752] [hits = 499350, size = 157920]
+
+ |   5.0 seconds | SolveLeafNode: 499580 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.5
+	LB Merging time: 0.0
+	UB Substracting time: 2.8
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.8s over 501914 calls, avg front 16.8 points
+UB subtracting: 498238 calls, 0 trivial (copy UB), 498238 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 11.0 max 69
+	updated UB  avg 10.7 max 12
+	corner merge pairs avg 60.7
+Merge index: 247385 of 251004 merges, 78323829 of 80554435 candidates rejected by it (6348 merges skipping runs: 6709664 index queries)
+Merge live: 247385 merges (247385 dense index), 2230606 candidates accepted, 1853078 into the UB, 1846228 into the solutions
+ Depth-1 batches: 3842, leaves prefetched: 160451
+   prefetch host: prep 0.37s (0 batches on 24 threads), gpu calls (wall) 1.94s, build 0.00s
+   prefetch device: sums 0.99s, fronts 0.85s over 3842 batches (0.48 ms/batch)
+   prefetch children: 160451 computed, 2574 duplicates dropped, 2721223 front points, 10593769 buckets
+   leaf cache hits: 501868 in 0.14s
+ Leaf keys by branch (leaves of 256+ instances): 595 of 501868 cache hits, 207 leaves registered
+ Look-ahead: 123 depth-2 nodes (0.01s), 6585 children queued, 0 dropped, 6569 batched by the worker; search's depth-1 nodes: 5586 done ahead, 219 waited for (0.08s), 16 taken from the queue, 0 not queued
+ Sibling subtraction: 3171 splits, 119 parent passes; summed 0.2M leaf instances vs 0.6M directly (30.4%)
+  * 304 solutions in 5.00 s: lightgbm/f2/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1142       0.0425       0.1567       0.1065       0.1000       0.2065      
+2      #1     3       7       0.1208       0.0359       0.1568       0.1065       0.1000       0.2065      
+3      #2     3       7       0.1182       0.0392       0.1574       0.1109       0.1000       0.2109      
+4      #3     3       7       0.1248       0.0327       0.1575       0.1109       0.1000       0.2109      
+5      #4     3       7       0.1118       0.0458       0.1576       0.1127       0.1333       0.2460      
+6      #5     3       7       0.1102       0.0490       0.1592       0.1127       0.1333       0.2460      
+7      #6     3       7       0.1055       0.0556       0.1611       0.1065       0.1000       0.2065      
+8      #7     3       7       0.1091       0.0523       0.1614       0.1137       0.1000       0.2137      
+9      #8     3       7       0.1358       0.0261       0.1620       0.1293       0.0000       0.1293      
+10     #9     3       7       0.1326       0.0294       0.1620       0.1489       0.0667       0.2155      
+
+================================================================================
+K-FOLD TRAINING, fold 3 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 3
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 3/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 3 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.946667
+   Test accuracy     : 0.720000
+   Test precision    : 0.531250
+   Test recall       : 0.566667
+   Test F1 score     : 0.548387
+   Train predicted=1 : 312
+   Test predicted=1  : 32
+
+================================================================================
+### TRAINING COMPLETE - fold 3
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f3
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 344  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,511,448  Cache size: 0.16 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,486 distinct costs, 63.9 MB
+
+    Deny Branch On Features:
+     Count:          18 features
+  * Denying branching on 18 features: 4,5,6,7,8,9,33,34,44,48,52,55,56,61,63,64,65,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 344 instances x 97417 actions
+   Packed GPU cache from cache.py: 5486 distinct cost values (double table), 63.9 MB
+   Exact sums: on (fixed point 2^-49, 49-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (7 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 345)
+   Train data : 312 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:11 | SolveLeafNode: 3 [-499393, -45] | ActualLeaves: 982271 (0.0s, -2.3s) gpu: (0.0s, -1.9) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:11 | SolveLeafNode: 723 [720, 3] | ActualLeaves: 982979 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[714] merge: 0.0 [357] [hits = 719, size = 838]
+Progress:   6.6% ( 6/91) | Time: 10:06:11 | SolveLeafNode: 943 [220, 1] | ActualLeaves: 983195 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[932] merge: 0.0 [466] [hits = 938, size = 1076]
+Progress:   9.9% ( 9/91) | Time: 10:06:11 | SolveLeafNode: 943 [0, 0] | ActualLeaves: 983195 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[932] merge: 0.0 [466] [hits = 938, size = 1076]
+Progress:  13.2% (12/91) | Time: 10:06:11 | SolveLeafNode: 1245 [302, 2] | ActualLeaves: 983489 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1230] merge: 0.0 [615] [hits = 1238, size = 1652]
+Progress:  16.5% (15/91) | Time: 10:06:11 | SolveLeafNode: 1445 [200, 0] | ActualLeaves: 983685 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1428] merge: 0.0 [714] [hits = 1438, size = 1902]
+Progress:  19.8% (18/91) | Time: 10:06:11 | SolveLeafNode: 2067 [622, 0] | ActualLeaves: 984295 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2044] merge: 0.0 [1022] [hits = 2060, size = 2657]
+Progress:  23.1% (21/91) | Time: 10:06:11 | SolveLeafNode: 2705 [638, 0] | ActualLeaves: 984921 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2676] merge: 0.0 [1338] [hits = 2698, size = 3178]
+Progress:  26.4% (24/91) | Time: 10:06:11 | SolveLeafNode: 3113 [408, 0] | ActualLeaves: 985321 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3080] merge: 0.0 [1540] [hits = 3106, size = 3678]
+Progress:  29.7% (27/91) | Time: 10:06:11 | SolveLeafNode: 3695 [582, 0] | ActualLeaves: 985891 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3656] merge: 0.0 [1828] [hits = 3688, size = 4405]
+Progress:  33.0% (30/91) | Time: 10:06:11 | SolveLeafNode: 4199 [504, 0] | ActualLeaves: 986383 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4154] merge: 0.0 [2077] [hits = 4192, size = 5046]
+Progress:  36.3% (33/91) | Time: 10:06:12 | SolveLeafNode: 4507 [308, 1] | ActualLeaves: 986683 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4460] merge: 0.0 [2230] [hits = 4499, size = 5374]
+Progress:  39.6% (36/91) | Time: 10:06:12 | SolveLeafNode: 4671 [164, 1] | ActualLeaves: 986843 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4622] merge: 0.0 [2311] [hits = 4662, size = 5613]
+Progress:  42.9% (39/91) | Time: 10:06:12 | SolveLeafNode: 5283 [612, 0] | ActualLeaves: 987443 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5228] merge: 0.0 [2614] [hits = 5274, size = 6137]
+Progress:  46.2% (42/91) | Time: 10:06:12 | SolveLeafNode: 5957 [674, 0] | ActualLeaves: 988105 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5896] merge: 0.0 [2948] [hits = 5948, size = 6633]
+Progress:  49.5% (45/91) | Time: 10:06:12 | SolveLeafNode: 6367 [410, 1] | ActualLeaves: 988507 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6302] merge: 0.0 [3151] [hits = 6357, size = 6767]
+Progress:  52.7% (48/91) | Time: 10:06:12 | SolveLeafNode: 7045 [678, 2] | ActualLeaves: 989173 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6974] merge: 0.0 [3486] [hits = 7033, size = 6769]
+Progress:  56.0% (51/91) | Time: 10:06:12 | SolveLeafNode: 7485 [440, 1] | ActualLeaves: 989605 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7410] merge: 0.0 [3704] [hits = 7472, size = 6770]
+Progress:  59.3% (54/91) | Time: 10:06:12 | SolveLeafNode: 7973 [488, 2] | ActualLeaves: 990085 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[7894] merge: 0.0 [3946] [hits = 7958, size = 6772]
+Progress:  62.6% (57/91) | Time: 10:06:12 | SolveLeafNode: 8115 [142, 1] | ActualLeaves: 990223 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8034] merge: 0.0 [4016] [hits = 8099, size = 6773]
+Progress:  65.9% (60/91) | Time: 10:06:12 | SolveLeafNode: 8701 [586, 3] | ActualLeaves: 990797 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8614] merge: 0.0 [4306] [hits = 8682, size = 6776]
+Progress:  69.2% (63/91) | Time: 10:06:12 | SolveLeafNode: 9147 [446, 2] | ActualLeaves: 991235 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9056] merge: 0.0 [4527] [hits = 9126, size = 6778]
+Progress:  72.5% (66/91) | Time: 10:06:12 | SolveLeafNode: 9147 [0, 0] | ActualLeaves: 991235 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9056] merge: 0.0 [4527] [hits = 9126, size = 6778]
+Progress:  75.8% (69/91) | Time: 10:06:12 | SolveLeafNode: 9741 [594, 3] | ActualLeaves: 991817 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9644] merge: 0.0 [4821] [hits = 9717, size = 6781]
+Progress:  79.1% (72/91) | Time: 10:06:12 | SolveLeafNode: 10483 [742, 2] | ActualLeaves: 992547 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10380] merge: 0.0 [5189] [hits = 10457, size = 6783]
+Progress:  82.4% (75/91) | Time: 10:06:12 | SolveLeafNode: 11027 [544, 3] | ActualLeaves: 993079 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10918] merge: 0.0 [5458] [hits = 10998, size = 6786]
+Progress:  85.7% (78/91) | Time: 10:06:12 | SolveLeafNode: 11619 [592, 5] | ActualLeaves: 993659 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11504] merge: 0.0 [5751] [hits = 11585, size = 6791]
+Progress:  89.0% (81/91) | Time: 10:06:12 | SolveLeafNode: 12211 [592, 3] | ActualLeaves: 994239 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12090] merge: 0.0 [6042] [hits = 12174, size = 6794]
+Progress:  92.3% (84/91) | Time: 10:06:12 | SolveLeafNode: 12721 [510, 4] | ActualLeaves: 994737 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12594] merge: 0.0 [6294] [hits = 12680, size = 6798]
+Progress:  95.6% (87/91) | Time: 10:06:12 | SolveLeafNode: 13355 [634, 3] | ActualLeaves: 995359 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13222] merge: 0.0 [6608] [hits = 13311, size = 6801]
+Progress:  98.9% (90/91) | Time: 10:06:12 | SolveLeafNode: 13821 [466, 2] | ActualLeaves: 995817 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13684] merge: 0.0 [6839] [hits = 13775, size = 6803]
+
+ |   1.0 seconds | SolveLeafNode: 14061 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:12 | SolveLeafNode: 14063 [242, 1] | ActualLeaves: 996053 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13922] merge: 0.0 [6958] [hits = 14016, size = 6804]
+Progress:   3.3% ( 3/91) | Time: 10:06:12 | SolveLeafNode: 62539 [48476, 0] | ActualLeaves: 1043211 (0.4s, 0.2s) gpu: (0.3s, 0.2) sub: 0.4[61794] merge: 0.1 [30881] [hits = 62492, size = 29242]
+Progress:   6.6% ( 6/91) | Time: 10:06:12 | SolveLeafNode: 76077 [13538, 0] | ActualLeaves: 1056359 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[75160] merge: 0.1 [37557] [hits = 76030, size = 35248]
+Progress:   9.9% ( 9/91) | Time: 10:06:12 | SolveLeafNode: 76077 [0, 0] | ActualLeaves: 1056359 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[75160] merge: 0.1 [37557] [hits = 76030, size = 35248]
+Progress:  13.2% (12/91) | Time: 10:06:12 | SolveLeafNode: 96753 [20676, 0] | ActualLeaves: 1076621 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.6[95696] merge: 0.1 [47825] [hits = 96706, size = 42404]
+Progress:  16.5% (15/91) | Time: 10:06:13 | SolveLeafNode: 107661 [10908, 0] | ActualLeaves: 1087207 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[106480] merge: 0.1 [53216] [hits = 107614, size = 46945]
+Progress:  19.8% (18/91) | Time: 10:06:13 | SolveLeafNode: 137729 [30068, 0] | ActualLeaves: 1116391 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.8[136280] merge: 0.2 [68116] [hits = 137682, size = 58118]
+Progress:  23.1% (21/91) | Time: 10:06:13 | SolveLeafNode: 164561 [26832, 0] | ActualLeaves: 1142443 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 1.0[162964] merge: 0.2 [81458] [hits = 164514, size = 66239]
+Progress:  26.4% (24/91) | Time: 10:06:13 | SolveLeafNode: 184763 [20202, 0] | ActualLeaves: 1162033 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.1[182958] merge: 0.2 [91455] [hits = 184716, size = 73845]
+Progress:  29.7% (27/91) | Time: 10:06:13 | SolveLeafNode: 211661 [26898, 0] | ActualLeaves: 1188117 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[209618] merge: 0.2 [104784] [hits = 211614, size = 82727]
+Progress:  33.0% (30/91) | Time: 10:06:14 | SolveLeafNode: 229603 [17942, 0] | ActualLeaves: 1205525 (1.1s, 0.1s) gpu: (1.0s, 0.1) sub: 1.4[227524] merge: 0.3 [113737] [hits = 229556, size = 86774]
+Progress:  36.3% (33/91) | Time: 10:06:14 | SolveLeafNode: 246092 [16489, 0] | ActualLeaves: 1221624 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.5[243928] merge: 0.3 [121937] [hits = 246045, size = 91499]
+Progress:  39.6% (36/91) | Time: 10:06:14 | SolveLeafNode: 255132 [9040, 0] | ActualLeaves: 1230474 (1.2s, 0.0s) gpu: (1.1s, 0.0) sub: 1.5[252918] merge: 0.3 [126432] [hits = 255085, size = 94408]
+Progress:  42.9% (39/91) | Time: 10:06:14 | SolveLeafNode: 281334 [26202, 0] | ActualLeaves: 1255882 (1.4s, 0.1s) gpu: (1.1s, 0.1) sub: 1.7[278932] merge: 0.3 [139439] [hits = 281287, size = 103048]
+Progress:  46.2% (42/91) | Time: 10:06:14 | SolveLeafNode: 310018 [28684, 0] | ActualLeaves: 1283696 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[307414] merge: 0.3 [153678] [hits = 309971, size = 112808]
+Progress:  49.5% (45/91) | Time: 10:06:15 | SolveLeafNode: 326612 [16594, 0] | ActualLeaves: 1299772 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.9[323896] merge: 0.4 [161918] [hits = 326565, size = 118033]
+Progress:  52.7% (48/91) | Time: 10:06:15 | SolveLeafNode: 352554 [25942, 0] | ActualLeaves: 1324942 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.1[349738] merge: 0.4 [174837] [hits = 352507, size = 125848]
+Progress:  56.0% (51/91) | Time: 10:06:15 | SolveLeafNode: 367748 [15194, 0] | ActualLeaves: 1339670 (1.7s, 0.1s) gpu: (1.5s, 0.1) sub: 2.2[364902] merge: 0.4 [182417] [hits = 367701, size = 130149]
+Progress:  59.3% (54/91) | Time: 10:06:15 | SolveLeafNode: 383350 [15602, 0] | ActualLeaves: 1354822 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.3[380538] merge: 0.4 [190234] [hits = 383303, size = 134319]
+Progress:  62.6% (57/91) | Time: 10:06:15 | SolveLeafNode: 395935 [12585, 0] | ActualLeaves: 1367161 (1.8s, 0.1s) gpu: (1.6s, 0.0) sub: 2.3[393016] merge: 0.4 [196472] [hits = 395888, size = 139077]
+Progress:  65.9% (60/91) | Time: 10:06:16 | SolveLeafNode: 415051 [19116, 0] | ActualLeaves: 1385717 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.5[412116] merge: 0.5 [206020] [hits = 415004, size = 143997]
+Progress:  69.2% (63/91) | Time: 10:06:16 | SolveLeafNode: 427627 [12576, 0] | ActualLeaves: 1397887 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.5[424728] merge: 0.5 [212324] [hits = 427580, size = 146973]
+Progress:  72.5% (66/91) | Time: 10:06:16 | SolveLeafNode: 427627 [0, 0] | ActualLeaves: 1397887 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.5[424728] merge: 0.5 [212324] [hits = 427580, size = 146973]
+Progress:  75.8% (69/91) | Time: 10:06:16 | SolveLeafNode: 445448 [17821, 0] | ActualLeaves: 1415214 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.6[442642] merge: 0.5 [221277] [hits = 445401, size = 150901]
+Progress:  79.1% (72/91) | Time: 10:06:16 | SolveLeafNode: 459006 [13558, 0] | ActualLeaves: 1428304 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.7[456468] merge: 0.5 [228188] [hits = 458959, size = 153303]
+Progress:  82.4% (75/91) | Time: 10:06:16 | SolveLeafNode: 474069 [15063, 0] | ActualLeaves: 1442837 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.8[471538] merge: 0.5 [235722] [hits = 474022, size = 156345]
+Progress:  85.7% (78/91) | Time: 10:06:16 | SolveLeafNode: 489370 [15301, 0] | ActualLeaves: 1457672 (2.2s, 0.1s) gpu: (1.8s, 0.0) sub: 2.9[486958] merge: 0.5 [243424] [hits = 489323, size = 159762]
+Progress:  89.0% (81/91) | Time: 10:06:16 | SolveLeafNode: 499688 [10318, 0] | ActualLeaves: 1467488 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 3.0[497360] merge: 0.6 [248621] [hits = 499641, size = 161290]
+Progress:  92.3% (84/91) | Time: 10:06:17 | SolveLeafNode: 519308 [19620, 0] | ActualLeaves: 1486604 (2.3s, 0.1s) gpu: (1.9s, 0.1) sub: 3.1[516978] merge: 0.6 [258425] [hits = 519261, size = 166649]
+Progress:  95.6% (87/91) | Time: 10:06:17 | SolveLeafNode: 526186 [6878, 0] | ActualLeaves: 1493192 (2.3s, 0.0s) gpu: (2.0s, 0.0) sub: 3.1[524172] merge: 0.6 [262017] [hits = 526139, size = 167373]
+Progress:  98.9% (90/91) | Time: 10:06:17 | SolveLeafNode: 527898 [1712, 0] | ActualLeaves: 1494740 (2.4s, 0.0s) gpu: (2.0s, 0.0) sub: 3.1[526182] merge: 0.6 [263020] [hits = 527851, size = 167443]
+
+ |   6.0 seconds | SolveLeafNode: 528152 
+Total time elapsed: 6.0
+	Terminal time: 0.0
+	Merging time: 0.6
+	LB Merging time: 0.0
+	UB Substracting time: 3.1
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.8s over 530569 calls, avg front 18.0 points
+UB subtracting: 526610 calls, 0 trivial (copy UB), 526610 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.4 max 12
+	corners     avg 11.2 max 75
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 63.2
+Merge index: 262377 of 265368 merges, 93295760 of 95503106 candidates rejected by it (5032 merges skipping runs: 7277804 index queries)
+Merge live: 262377 merges (262377 dense index), 2207346 candidates accepted, 1942414 into the UB, 1935226 into the solutions
+ Depth-1 batches: 3927, leaves prefetched: 171156
+   prefetch host: prep 0.37s (0 batches on 24 threads), gpu calls (wall) 1.97s, build 0.00s
+   prefetch device: sums 1.05s, fronts 0.85s over 3927 batches (0.48 ms/batch)
+   prefetch children: 171156 computed, 3758 duplicates dropped, 3121257 front points, 11663228 buckets
+   leaf cache hits: 530522 in 0.14s
+ Leaf keys by branch (leaves of 256+ instances): 1136 of 530522 cache hits, 418 leaves registered
+ Look-ahead: 127 depth-2 nodes (0.01s), 6803 children queued, 0 dropped, 6786 batched by the worker; search's depth-1 nodes: 5815 done ahead, 213 waited for (0.10s), 17 taken from the queue, 0 not queued
+ Sibling subtraction: 3288 splits, 121 parent passes; summed 0.2M leaf instances vs 0.6M directly (29.9%)
+  * 309 solutions in 6.00 s: lightgbm/f3/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1161       0.0385       0.1545       0.1202       0.0625       0.1827      
+2      #1     3       7       0.1136       0.0417       0.1553       0.1185       0.0625       0.1810      
+3      #2     3       7       0.1115       0.0449       0.1564       0.1106       0.0625       0.1731      
+4      #3     3       7       0.1221       0.0353       0.1573       0.1262       0.0625       0.1887      
+5      #4     3       7       0.1096       0.0481       0.1577       0.1086       0.0625       0.1711      
+6      #5     3       7       0.1073       0.0513       0.1586       0.1131       0.0625       0.1756      
+7      #6     3       7       0.1052       0.0545       0.1596       0.1052       0.0625       0.1677      
+8      #7     3       7       0.1033       0.0577       0.1609       0.1031       0.0625       0.1656      
+9      #8     3       7       0.1017       0.0609       0.1626       0.0980       0.0938       0.1917      
+10     #9     3       7       0.0998       0.0641       0.1639       0.0980       0.0938       0.1917      
+
+================================================================================
+K-FOLD TRAINING, fold 4 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 4
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 4/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 4 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.951111
+   Test accuracy     : 0.650000
+   Test precision    : 0.435897
+   Test recall       : 0.566667
+   Test F1 score     : 0.492754
+   Train predicted=1 : 306
+   Test predicted=1  : 39
+
+================================================================================
+### TRAINING COMPLETE - fold 4
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f4
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 345  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,608,865  Cache size: 0.16 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,486 distinct costs, 64.1 MB
+
+    Deny Branch On Features:
+     Count:          20 features
+  * Denying branching on 20 features: 4,5,6,7,8,9,32,33,34,44,48,52,54,55,56,61,63,64,65,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 345 instances x 97417 actions
+   Packed GPU cache from cache.py: 5486 distinct cost values (double table), 64.1 MB
+   Exact sums: on (fixed point 2^-49, 49-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (7 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 346)
+   Train data : 306 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:17 | SolveLeafNode: 3 [-527895, -46] | ActualLeaves: 1494931 (0.0s, -2.4s) gpu: (0.0s, -2.0) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:17 | SolveLeafNode: 707 [704, 3] | ActualLeaves: 1495623 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[698] merge: 0.0 [349] [hits = 703, size = 1057]
+Progress:   6.6% ( 6/91) | Time: 10:06:17 | SolveLeafNode: 917 [210, 1] | ActualLeaves: 1495829 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[906] merge: 0.0 [453] [hits = 912, size = 1364]
+Progress:   9.9% ( 9/91) | Time: 10:06:17 | SolveLeafNode: 917 [0, 0] | ActualLeaves: 1495829 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[906] merge: 0.0 [453] [hits = 912, size = 1364]
+Progress:  13.2% (12/91) | Time: 10:06:18 | SolveLeafNode: 1219 [302, 2] | ActualLeaves: 1496123 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1204] merge: 0.0 [602] [hits = 1212, size = 1862]
+Progress:  16.5% (15/91) | Time: 10:06:18 | SolveLeafNode: 1415 [196, 0] | ActualLeaves: 1496315 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1398] merge: 0.0 [699] [hits = 1408, size = 2019]
+Progress:  19.8% (18/91) | Time: 10:06:18 | SolveLeafNode: 2015 [600, 0] | ActualLeaves: 1496903 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1992] merge: 0.0 [996] [hits = 2008, size = 2719]
+Progress:  23.1% (21/91) | Time: 10:06:18 | SolveLeafNode: 2427 [412, 0] | ActualLeaves: 1497307 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2402] merge: 0.0 [1201] [hits = 2420, size = 3165]
+Progress:  26.4% (24/91) | Time: 10:06:18 | SolveLeafNode: 2831 [404, 0] | ActualLeaves: 1497703 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2802] merge: 0.0 [1401] [hits = 2824, size = 3551]
+Progress:  29.7% (27/91) | Time: 10:06:18 | SolveLeafNode: 3395 [564, 1] | ActualLeaves: 1498255 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3360] merge: 0.0 [1680] [hits = 3387, size = 4256]
+Progress:  33.0% (30/91) | Time: 10:06:18 | SolveLeafNode: 3895 [500, 3] | ActualLeaves: 1498743 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3854] merge: 0.0 [1927] [hits = 3884, size = 5079]
+Progress:  36.3% (33/91) | Time: 10:06:18 | SolveLeafNode: 4057 [162, 1] | ActualLeaves: 1498901 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4014] merge: 0.0 [2007] [hits = 4045, size = 5230]
+Progress:  39.6% (36/91) | Time: 10:06:18 | SolveLeafNode: 4223 [166, 1] | ActualLeaves: 1499063 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4178] merge: 0.0 [2089] [hits = 4210, size = 5426]
+Progress:  42.9% (39/91) | Time: 10:06:18 | SolveLeafNode: 4819 [596, 0] | ActualLeaves: 1499647 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4768] merge: 0.0 [2384] [hits = 4806, size = 5872]
+Progress:  46.2% (42/91) | Time: 10:06:18 | SolveLeafNode: 5467 [648, 0] | ActualLeaves: 1500283 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5410] merge: 0.0 [2705] [hits = 5454, size = 6298]
+Progress:  49.5% (45/91) | Time: 10:06:18 | SolveLeafNode: 5871 [404, 1] | ActualLeaves: 1500679 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5810] merge: 0.0 [2905] [hits = 5857, size = 6407]
+Progress:  52.7% (48/91) | Time: 10:06:18 | SolveLeafNode: 6529 [658, 2] | ActualLeaves: 1501325 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6462] merge: 0.0 [3231] [hits = 6513, size = 6409]
+Progress:  56.0% (51/91) | Time: 10:06:18 | SolveLeafNode: 6955 [426, 1] | ActualLeaves: 1501743 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6884] merge: 0.0 [3442] [hits = 6938, size = 6410]
+Progress:  59.3% (54/91) | Time: 10:06:18 | SolveLeafNode: 7441 [486, 3] | ActualLeaves: 1502221 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7366] merge: 0.0 [3683] [hits = 7421, size = 6413]
+Progress:  62.6% (57/91) | Time: 10:06:18 | SolveLeafNode: 7441 [0, 0] | ActualLeaves: 1502221 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7366] merge: 0.0 [3683] [hits = 7421, size = 6413]
+Progress:  65.9% (60/91) | Time: 10:06:18 | SolveLeafNode: 8007 [566, 3] | ActualLeaves: 1502775 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7926] merge: 0.0 [3963] [hits = 7984, size = 6416]
+Progress:  69.2% (63/91) | Time: 10:06:18 | SolveLeafNode: 8443 [436, 2] | ActualLeaves: 1503203 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8358] merge: 0.0 [4179] [hits = 8418, size = 6418]
+Progress:  72.5% (66/91) | Time: 10:06:18 | SolveLeafNode: 8443 [0, 0] | ActualLeaves: 1503203 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8358] merge: 0.0 [4179] [hits = 8418, size = 6418]
+Progress:  75.8% (69/91) | Time: 10:06:18 | SolveLeafNode: 9035 [592, 3] | ActualLeaves: 1503783 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8944] merge: 0.0 [4472] [hits = 9007, size = 6421]
+Progress:  79.1% (72/91) | Time: 10:06:18 | SolveLeafNode: 9773 [738, 2] | ActualLeaves: 1504509 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9676] merge: 0.0 [4838] [hits = 9743, size = 6423]
+Progress:  82.4% (75/91) | Time: 10:06:18 | SolveLeafNode: 10309 [536, 3] | ActualLeaves: 1505033 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10206] merge: 0.0 [5103] [hits = 10276, size = 6426]
+Progress:  85.7% (78/91) | Time: 10:06:18 | SolveLeafNode: 10889 [580, 5] | ActualLeaves: 1505601 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10780] merge: 0.0 [5390] [hits = 10851, size = 6431]
+Progress:  89.0% (81/91) | Time: 10:06:18 | SolveLeafNode: 11447 [558, 3] | ActualLeaves: 1506147 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11332] merge: 0.0 [5666] [hits = 11406, size = 6434]
+Progress:  92.3% (84/91) | Time: 10:06:18 | SolveLeafNode: 11947 [500, 4] | ActualLeaves: 1506635 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11826] merge: 0.0 [5913] [hits = 11902, size = 6438]
+Progress:  95.6% (87/91) | Time: 10:06:18 | SolveLeafNode: 12557 [610, 3] | ActualLeaves: 1507233 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12430] merge: 0.0 [6215] [hits = 12509, size = 6441]
+Progress:  98.9% (90/91) | Time: 10:06:18 | SolveLeafNode: 13007 [450, 3] | ActualLeaves: 1507675 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12876] merge: 0.0 [6438] [hits = 12956, size = 6444]
+
+ |   1.0 seconds | SolveLeafNode: 13239 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:18 | SolveLeafNode: 13241 [234, 1] | ActualLeaves: 1507903 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13106] merge: 0.0 [6552] [hits = 13189, size = 6445]
+Progress:   3.3% ( 3/91) | Time: 10:06:18 | SolveLeafNode: 60107 [46866, 0] | ActualLeaves: 1553483 (0.3s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[59384] merge: 0.1 [29685] [hits = 60055, size = 28357]
+Progress:   6.6% ( 6/91) | Time: 10:06:18 | SolveLeafNode: 72801 [12694, 0] | ActualLeaves: 1565797 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[71906] merge: 0.1 [35945] [hits = 72749, size = 34014]
+Progress:   9.9% ( 9/91) | Time: 10:06:18 | SolveLeafNode: 72801 [0, 0] | ActualLeaves: 1565797 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[71906] merge: 0.1 [35945] [hits = 72749, size = 34014]
+Progress:  13.2% (12/91) | Time: 10:06:18 | SolveLeafNode: 92287 [19486, 0] | ActualLeaves: 1584885 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.5[91256] merge: 0.1 [45620] [hits = 92235, size = 40857]
+Progress:  16.5% (15/91) | Time: 10:06:18 | SolveLeafNode: 102853 [10566, 0] | ActualLeaves: 1595137 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[101702] merge: 0.1 [50841] [hits = 102801, size = 45262]
+Progress:  19.8% (18/91) | Time: 10:06:19 | SolveLeafNode: 131377 [28524, 0] | ActualLeaves: 1622807 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.7[129966] merge: 0.1 [64969] [hits = 131325, size = 55871]
+Progress:  23.1% (21/91) | Time: 10:06:19 | SolveLeafNode: 149509 [18132, 0] | ActualLeaves: 1640391 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.8[147960] merge: 0.2 [73965] [hits = 149457, size = 62053]
+Progress:  26.4% (24/91) | Time: 10:06:19 | SolveLeafNode: 169203 [19694, 0] | ActualLeaves: 1659473 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 0.9[167442] merge: 0.2 [83704] [hits = 169151, size = 69552]
+Progress:  29.7% (27/91) | Time: 10:06:19 | SolveLeafNode: 195491 [26288, 0] | ActualLeaves: 1684965 (1.0s, 0.1s) gpu: (0.9s, 0.1) sub: 1.1[193492] merge: 0.2 [96727] [hits = 195439, size = 78344]
+Progress:  33.0% (30/91) | Time: 10:06:19 | SolveLeafNode: 212223 [16732, 0] | ActualLeaves: 1701211 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[210232] merge: 0.2 [105097] [hits = 212171, size = 81919]
+Progress:  36.3% (33/91) | Time: 10:06:20 | SolveLeafNode: 219389 [7166, 0] | ActualLeaves: 1708171 (1.1s, 0.0s) gpu: (0.9s, 0.0) sub: 1.2[217352] merge: 0.2 [108657] [hits = 219337, size = 83784]
+Progress:  39.6% (36/91) | Time: 10:06:20 | SolveLeafNode: 227895 [8506, 0] | ActualLeaves: 1716441 (1.1s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[225786] merge: 0.2 [112871] [hits = 227843, size = 86595]
+Progress:  42.9% (39/91) | Time: 10:06:20 | SolveLeafNode: 253637 [25742, 0] | ActualLeaves: 1741397 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.4[251332] merge: 0.3 [125644] [hits = 253585, size = 95319]
+Progress:  46.2% (42/91) | Time: 10:06:20 | SolveLeafNode: 280399 [26762, 0] | ActualLeaves: 1767333 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[277910] merge: 0.3 [138931] [hits = 280347, size = 104354]
+Progress:  49.5% (45/91) | Time: 10:06:20 | SolveLeafNode: 296655 [16256, 0] | ActualLeaves: 1783077 (1.5s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[294054] merge: 0.3 [147003] [hits = 296603, size = 109631]
+Progress:  52.7% (48/91) | Time: 10:06:20 | SolveLeafNode: 322295 [25640, 0] | ActualLeaves: 1807945 (1.6s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[319574] merge: 0.3 [159761] [hits = 322243, size = 117630]
+Progress:  56.0% (51/91) | Time: 10:06:21 | SolveLeafNode: 336937 [14642, 0] | ActualLeaves: 1822121 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[334172] merge: 0.3 [167059] [hits = 336885, size = 121787]
+Progress:  59.3% (54/91) | Time: 10:06:21 | SolveLeafNode: 352469 [15532, 0] | ActualLeaves: 1837199 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[349732] merge: 0.4 [174833] [hits = 352417, size = 126074]
+Progress:  62.6% (57/91) | Time: 10:06:21 | SolveLeafNode: 352469 [0, 0] | ActualLeaves: 1837199 (1.7s, 0.0s) gpu: (1.4s, 0.0) sub: 1.9[349732] merge: 0.4 [174833] [hits = 352417, size = 126074]
+Progress:  65.9% (60/91) | Time: 10:06:21 | SolveLeafNode: 371917 [19448, 0] | ActualLeaves: 1856083 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[369152] merge: 0.4 [184541] [hits = 371865, size = 131305]
+Progress:  69.2% (63/91) | Time: 10:06:21 | SolveLeafNode: 384215 [12298, 0] | ActualLeaves: 1867985 (1.8s, 0.1s) gpu: (1.5s, 0.0) sub: 2.1[381486] merge: 0.4 [190705] [hits = 384163, size = 134333]
+Progress:  72.5% (66/91) | Time: 10:06:21 | SolveLeafNode: 384215 [0, 0] | ActualLeaves: 1867985 (1.8s, 0.0s) gpu: (1.5s, 0.0) sub: 2.1[381486] merge: 0.4 [190705] [hits = 384163, size = 134333]
+Progress:  75.8% (69/91) | Time: 10:06:21 | SolveLeafNode: 401280 [17065, 0] | ActualLeaves: 1884574 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.2[398660] merge: 0.4 [199288] [hits = 401228, size = 138257]
+Progress:  79.1% (72/91) | Time: 10:06:21 | SolveLeafNode: 414810 [13530, 0] | ActualLeaves: 1897638 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.3[412456] merge: 0.4 [206182] [hits = 414758, size = 140840]
+Progress:  82.4% (75/91) | Time: 10:06:21 | SolveLeafNode: 430385 [15575, 0] | ActualLeaves: 1912679 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.4[428026] merge: 0.4 [213965] [hits = 430333, size = 144261]
+Progress:  85.7% (78/91) | Time: 10:06:22 | SolveLeafNode: 445256 [14871, 0] | ActualLeaves: 1927076 (2.1s, 0.1s) gpu: (1.7s, 0.1) sub: 2.5[442996] merge: 0.5 [221450] [hits = 445204, size = 147754]
+Progress:  89.0% (81/91) | Time: 10:06:22 | SolveLeafNode: 455824 [10568, 0] | ActualLeaves: 1937132 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.5[453604] merge: 0.5 [226751] [hits = 455772, size = 149389]
+Progress:  92.3% (84/91) | Time: 10:06:22 | SolveLeafNode: 474203 [18379, 0] | ActualLeaves: 1955033 (2.2s, 0.1s) gpu: (1.8s, 0.1) sub: 2.6[471994] merge: 0.5 [235945] [hits = 474151, size = 154362]
+Progress:  95.6% (87/91) | Time: 10:06:22 | SolveLeafNode: 481315 [7112, 0] | ActualLeaves: 1961839 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[479390] merge: 0.5 [239643] [hits = 481263, size = 155153]
+Progress:  98.9% (90/91) | Time: 10:06:22 | SolveLeafNode: 483021 [1706, 0] | ActualLeaves: 1963391 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[481388] merge: 0.5 [240642] [hits = 482969, size = 155221]
+
+ |   5.0 seconds | SolveLeafNode: 483321 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.5
+	LB Merging time: 0.0
+	UB Substracting time: 2.7
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.7s over 485694 calls, avg front 16.8 points
+UB subtracting: 481858 calls, 0 trivial (copy UB), 481858 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 11.0 max 68
+	updated UB  avg 10.7 max 12
+	corner merge pairs avg 60.9
+Merge index: 239292 of 242974 merges, 75716840 of 77890125 candidates rejected by it (4977 merges skipping runs: 5937957 index queries)
+Merge live: 239292 merges (239292 dense index), 2173285 candidates accepted, 1852213 into the UB, 1845540 into the solutions
+ Depth-1 batches: 3705, leaves prefetched: 158130
+   prefetch host: prep 0.34s (0 batches on 24 threads), gpu calls (wall) 1.86s, build 0.00s
+   prefetch device: sums 0.97s, fronts 0.80s over 3705 batches (0.48 ms/batch)
+   prefetch children: 158130 computed, 2958 duplicates dropped, 2679967 front points, 10247312 buckets
+   leaf cache hits: 485642 in 0.13s
+ Leaf keys by branch (leaves of 256+ instances): 354 of 485642 cache hits, 101 leaves registered
+ Look-ahead: 124 depth-2 nodes (0.01s), 6444 children queued, 0 dropped, 6427 batched by the worker; search's depth-1 nodes: 5457 done ahead, 223 waited for (0.09s), 17 taken from the queue, 0 not queued
+ Sibling subtraction: 3051 splits, 119 parent passes; summed 0.2M leaf instances vs 0.5M directly (30.2%)
+  * 304 solutions in 5.00 s: lightgbm/f4/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1094       0.0392       0.1486       0.0993       0.2051       0.3045      
+2      #1     3       7       0.1132       0.0359       0.1492       0.1062       0.1282       0.2344      
+3      #2     3       7       0.1075       0.0425       0.1499       0.0993       0.2051       0.3045      
+4      #3     3       7       0.1021       0.0490       0.1511       0.0986       0.2308       0.3293      
+5      #4     3       7       0.1060       0.0458       0.1517       0.1124       0.1795       0.2919      
+6      #5     3       7       0.1005       0.0523       0.1528       0.1026       0.1795       0.2821      
+7      #6     3       7       0.1205       0.0327       0.1531       0.1026       0.2308       0.3333      
+8      #7     3       7       0.0988       0.0556       0.1544       0.0983       0.1795       0.2778      
+9      #8     3       7       0.0978       0.0588       0.1567       0.0951       0.2308       0.3259      
+10     #9     3       7       0.1281       0.0294       0.1576       0.1170       0.1538       0.2709      
+
+================================================================================
+K-FOLD TRAINING, fold 5 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 5
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 5/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 5 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.946667
+   Test accuracy     : 0.690000
+   Test precision    : 0.483871
+   Test recall       : 0.500000
+   Test F1 score     : 0.491803
+   Train predicted=1 : 314
+   Test predicted=1  : 31
+
+================================================================================
+### TRAINING COMPLETE - fold 5
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f5
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 345  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,608,865  Cache size: 0.16 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,471 distinct costs, 64.1 MB
+
+    Deny Branch On Features:
+     Count:          19 features
+  * Denying branching on 19 features: 4,5,6,7,8,9,34,44,48,52,54,55,56,61,63,64,65,83,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 345 instances x 97417 actions
+   Packed GPU cache from cache.py: 5471 distinct cost values (double table), 64.1 MB
+   Exact sums: on (fixed point 2^-48, 48-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (6 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 346)
+   Train data : 314 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:23 | SolveLeafNode: 3 [-483018, -51] | ActualLeaves: 1963632 (0.0s, -2.2s) gpu: (0.0s, -1.9) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:23 | SolveLeafNode: 717 [714, 2] | ActualLeaves: 1964334 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[708] merge: 0.0 [349] [hits = 714, size = 841]
+Progress:   6.6% ( 6/91) | Time: 10:06:23 | SolveLeafNode: 927 [210, 1] | ActualLeaves: 1964540 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[916] merge: 0.0 [452] [hits = 923, size = 1073]
+Progress:   9.9% ( 9/91) | Time: 10:06:23 | SolveLeafNode: 927 [0, 0] | ActualLeaves: 1964540 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[916] merge: 0.0 [452] [hits = 923, size = 1073]
+Progress:  13.2% (12/91) | Time: 10:06:23 | SolveLeafNode: 1219 [292, 2] | ActualLeaves: 1964824 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1204] merge: 0.0 [596] [hits = 1213, size = 1659]
+Progress:  16.5% (15/91) | Time: 10:06:23 | SolveLeafNode: 1423 [204, 0] | ActualLeaves: 1965024 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1406] merge: 0.0 [697] [hits = 1417, size = 1749]
+Progress:  19.8% (18/91) | Time: 10:06:23 | SolveLeafNode: 2047 [624, 0] | ActualLeaves: 1965636 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2024] merge: 0.0 [1006] [hits = 2041, size = 2540]
+Progress:  23.1% (21/91) | Time: 10:06:23 | SolveLeafNode: 2675 [628, 0] | ActualLeaves: 1966252 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2646] merge: 0.0 [1317] [hits = 2669, size = 3151]
+Progress:  26.4% (24/91) | Time: 10:06:23 | SolveLeafNode: 3099 [424, 0] | ActualLeaves: 1966668 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3066] merge: 0.0 [1527] [hits = 3093, size = 3644]
+Progress:  29.7% (27/91) | Time: 10:06:23 | SolveLeafNode: 3695 [596, 0] | ActualLeaves: 1967252 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3656] merge: 0.0 [1821] [hits = 3689, size = 4372]
+Progress:  33.0% (30/91) | Time: 10:06:23 | SolveLeafNode: 4217 [522, 0] | ActualLeaves: 1967762 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4172] merge: 0.0 [2079] [hits = 4211, size = 5021]
+Progress:  36.3% (33/91) | Time: 10:06:23 | SolveLeafNode: 4525 [308, 1] | ActualLeaves: 1968062 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4476] merge: 0.0 [2231] [hits = 4518, size = 5342]
+Progress:  39.6% (36/91) | Time: 10:06:23 | SolveLeafNode: 4825 [300, 2] | ActualLeaves: 1968354 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4772] merge: 0.0 [2379] [hits = 4816, size = 5712]
+Progress:  42.9% (39/91) | Time: 10:06:23 | SolveLeafNode: 5437 [612, 0] | ActualLeaves: 1968954 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5378] merge: 0.0 [2682] [hits = 5428, size = 6210]
+Progress:  46.2% (42/91) | Time: 10:06:23 | SolveLeafNode: 6111 [674, 0] | ActualLeaves: 1969616 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6046] merge: 0.0 [3016] [hits = 6102, size = 6613]
+Progress:  49.5% (45/91) | Time: 10:06:23 | SolveLeafNode: 6523 [412, 1] | ActualLeaves: 1970020 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6454] merge: 0.0 [3220] [hits = 6513, size = 6633]
+Progress:  52.7% (48/91) | Time: 10:06:23 | SolveLeafNode: 7203 [680, 2] | ActualLeaves: 1970688 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7128] merge: 0.0 [3556] [hits = 7191, size = 6635]
+Progress:  56.0% (51/91) | Time: 10:06:23 | SolveLeafNode: 7651 [448, 1] | ActualLeaves: 1971128 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7572] merge: 0.0 [3778] [hits = 7638, size = 6636]
+Progress:  59.3% (54/91) | Time: 10:06:23 | SolveLeafNode: 8139 [488, 3] | ActualLeaves: 1971608 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8056] merge: 0.0 [4020] [hits = 8123, size = 6639]
+Progress:  62.6% (57/91) | Time: 10:06:23 | SolveLeafNode: 8139 [0, 0] | ActualLeaves: 1971608 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8056] merge: 0.0 [4020] [hits = 8123, size = 6639]
+Progress:  65.9% (60/91) | Time: 10:06:23 | SolveLeafNode: 8715 [576, 3] | ActualLeaves: 1972172 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8626] merge: 0.0 [4305] [hits = 8696, size = 6642]
+Progress:  69.2% (63/91) | Time: 10:06:23 | SolveLeafNode: 9155 [440, 2] | ActualLeaves: 1972604 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9062] merge: 0.0 [4523] [hits = 9134, size = 6644]
+Progress:  72.5% (66/91) | Time: 10:06:23 | SolveLeafNode: 9155 [0, 0] | ActualLeaves: 1972604 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9062] merge: 0.0 [4523] [hits = 9134, size = 6644]
+Progress:  75.8% (69/91) | Time: 10:06:23 | SolveLeafNode: 9743 [588, 3] | ActualLeaves: 1973180 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9644] merge: 0.0 [4814] [hits = 9719, size = 6647]
+Progress:  79.1% (72/91) | Time: 10:06:23 | SolveLeafNode: 10481 [738, 2] | ActualLeaves: 1973906 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10376] merge: 0.0 [5180] [hits = 10455, size = 6649]
+Progress:  82.4% (75/91) | Time: 10:06:23 | SolveLeafNode: 11015 [534, 3] | ActualLeaves: 1974428 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10904] merge: 0.0 [5444] [hits = 10986, size = 6652]
+Progress:  85.7% (78/91) | Time: 10:06:23 | SolveLeafNode: 11597 [582, 5] | ActualLeaves: 1974998 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11480] merge: 0.0 [5732] [hits = 11563, size = 6657]
+Progress:  89.0% (81/91) | Time: 10:06:23 | SolveLeafNode: 12169 [572, 3] | ActualLeaves: 1975558 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12046] merge: 0.0 [6015] [hits = 12132, size = 6660]
+Progress:  92.3% (84/91) | Time: 10:06:23 | SolveLeafNode: 12539 [370, 3] | ActualLeaves: 1975920 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12412] merge: 0.0 [6198] [hits = 12499, size = 6663]
+Progress:  95.6% (87/91) | Time: 10:06:23 | SolveLeafNode: 13171 [632, 3] | ActualLeaves: 1976540 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13038] merge: 0.0 [6510] [hits = 13128, size = 6666]
+Progress:  98.9% (90/91) | Time: 10:06:23 | SolveLeafNode: 13633 [462, 2] | ActualLeaves: 1976994 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13496] merge: 0.0 [6739] [hits = 13588, size = 6668]
+
+ |   0.0 seconds | SolveLeafNode: 13871 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:23 | SolveLeafNode: 13873 [240, 1] | ActualLeaves: 1977228 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13732] merge: 0.0 [6857] [hits = 13827, size = 6669]
+Progress:   3.3% ( 3/91) | Time: 10:06:23 | SolveLeafNode: 63155 [49282, 0] | ActualLeaves: 2025190 (0.3s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[62402] merge: 0.1 [31155] [hits = 63109, size = 29665]
+Progress:   6.6% ( 6/91) | Time: 10:06:23 | SolveLeafNode: 76335 [13180, 0] | ActualLeaves: 2037990 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[75410] merge: 0.1 [37652] [hits = 76289, size = 35512]
+Progress:   9.9% ( 9/91) | Time: 10:06:23 | SolveLeafNode: 76335 [0, 0] | ActualLeaves: 2037990 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[75410] merge: 0.1 [37652] [hits = 76289, size = 35512]
+Progress:  13.2% (12/91) | Time: 10:06:24 | SolveLeafNode: 96837 [20502, 0] | ActualLeaves: 2058082 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.5[95770] merge: 0.1 [47824] [hits = 96791, size = 42494]
+Progress:  16.5% (15/91) | Time: 10:06:24 | SolveLeafNode: 108105 [11268, 0] | ActualLeaves: 2069014 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[106904] merge: 0.1 [53388] [hits = 108059, size = 47263]
+Progress:  19.8% (18/91) | Time: 10:06:24 | SolveLeafNode: 138593 [30488, 0] | ActualLeaves: 2098602 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.8[137110] merge: 0.1 [68487] [hits = 138547, size = 58616]
+Progress:  23.1% (21/91) | Time: 10:06:24 | SolveLeafNode: 165367 [26774, 0] | ActualLeaves: 2124600 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.9[163730] merge: 0.2 [81794] [hits = 165321, size = 66756]
+Progress:  26.4% (24/91) | Time: 10:06:24 | SolveLeafNode: 186363 [20996, 0] | ActualLeaves: 2144950 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[184500] merge: 0.2 [92177] [hits = 186317, size = 74790]
+Progress:  29.7% (27/91) | Time: 10:06:25 | SolveLeafNode: 212663 [26300, 0] | ActualLeaves: 2170446 (1.0s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[210586] merge: 0.2 [105217] [hits = 212617, size = 83544]
+Progress:  33.0% (30/91) | Time: 10:06:25 | SolveLeafNode: 232061 [19398, 0] | ActualLeaves: 2189266 (1.1s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[229922] merge: 0.2 [114882] [hits = 232015, size = 88170]
+Progress:  36.3% (33/91) | Time: 10:06:25 | SolveLeafNode: 248414 [16353, 0] | ActualLeaves: 2205229 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.4[246188] merge: 0.3 [123013] [hits = 248368, size = 92885]
+Progress:  39.6% (36/91) | Time: 10:06:25 | SolveLeafNode: 263319 [14905, 0] | ActualLeaves: 2219786 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.5[261040] merge: 0.3 [130436] [hits = 263273, size = 97028]
+Progress:  42.9% (39/91) | Time: 10:06:26 | SolveLeafNode: 289805 [26486, 0] | ActualLeaves: 2245476 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[287336] merge: 0.3 [143576] [hits = 289759, size = 105803]
+Progress:  46.2% (42/91) | Time: 10:06:26 | SolveLeafNode: 318031 [28226, 0] | ActualLeaves: 2272832 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[315360] merge: 0.3 [157580] [hits = 317985, size = 115295]
+Progress:  49.5% (45/91) | Time: 10:06:26 | SolveLeafNode: 334581 [16550, 0] | ActualLeaves: 2288874 (1.6s, 0.1s) gpu: (1.3s, 0.1) sub: 1.9[331810] merge: 0.4 [165805] [hits = 334535, size = 120531]
+Progress:  52.7% (48/91) | Time: 10:06:26 | SolveLeafNode: 360275 [25694, 0] | ActualLeaves: 2313798 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.0[357408] merge: 0.4 [178585] [hits = 360229, size = 128296]
+Progress:  56.0% (51/91) | Time: 10:06:26 | SolveLeafNode: 375675 [15400, 0] | ActualLeaves: 2328718 (1.7s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[372772] merge: 0.4 [186260] [hits = 375629, size = 132672]
+Progress:  59.3% (54/91) | Time: 10:06:26 | SolveLeafNode: 391475 [15800, 0] | ActualLeaves: 2344068 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.2[388606] merge: 0.4 [194175] [hits = 391429, size = 136965]
+Progress:  62.6% (57/91) | Time: 10:06:26 | SolveLeafNode: 391475 [0, 0] | ActualLeaves: 2344068 (1.8s, 0.0s) gpu: (1.5s, 0.0) sub: 2.2[388606] merge: 0.4 [194175] [hits = 391429, size = 136965]
+Progress:  65.9% (60/91) | Time: 10:06:27 | SolveLeafNode: 410545 [19070, 0] | ActualLeaves: 2362592 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.3[407668] merge: 0.4 [203698] [hits = 410499, size = 141834]
+Progress:  69.2% (63/91) | Time: 10:06:27 | SolveLeafNode: 422953 [12408, 0] | ActualLeaves: 2374608 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.3[420120] merge: 0.5 [209917] [hits = 422907, size = 144711]
+Progress:  72.5% (66/91) | Time: 10:06:27 | SolveLeafNode: 422953 [0, 0] | ActualLeaves: 2374608 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.3[420120] merge: 0.5 [209917] [hits = 422907, size = 144711]
+Progress:  75.8% (69/91) | Time: 10:06:27 | SolveLeafNode: 439988 [17035, 0] | ActualLeaves: 2391169 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.4[437262] merge: 0.5 [218484] [hits = 439942, size = 148440]
+Progress:  79.1% (72/91) | Time: 10:06:27 | SolveLeafNode: 453752 [13764, 0] | ActualLeaves: 2404485 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.5[451310] merge: 0.5 [225502] [hits = 453706, size = 151067]
+Progress:  82.4% (75/91) | Time: 10:06:27 | SolveLeafNode: 469005 [15253, 0] | ActualLeaves: 2419302 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.6[466602] merge: 0.5 [233136] [hits = 468959, size = 154234]
+Progress:  85.7% (78/91) | Time: 10:06:27 | SolveLeafNode: 483958 [14953, 0] | ActualLeaves: 2433801 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.7[481676] merge: 0.5 [240663] [hits = 483912, size = 157418]
+Progress:  89.0% (81/91) | Time: 10:06:27 | SolveLeafNode: 494548 [10590, 0] | ActualLeaves: 2443897 (2.2s, 0.0s) gpu: (1.8s, 0.0) sub: 2.7[492338] merge: 0.5 [245989] [hits = 494502, size = 158887]
+Progress:  92.3% (84/91) | Time: 10:06:27 | SolveLeafNode: 502419 [7871, 0] | ActualLeaves: 2451506 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[500312] merge: 0.6 [249970] [hits = 502373, size = 160189]
+Progress:  95.6% (87/91) | Time: 10:06:28 | SolveLeafNode: 508971 [6552, 0] | ActualLeaves: 2457762 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[507158] merge: 0.6 [253386] [hits = 508925, size = 160795]
+Progress:  98.9% (90/91) | Time: 10:06:28 | SolveLeafNode: 510587 [1616, 0] | ActualLeaves: 2459214 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[509068] merge: 0.6 [254341] [hits = 510541, size = 160864]
+
+ |   5.0 seconds | SolveLeafNode: 510835 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.6
+	LB Merging time: 0.0
+	UB Substracting time: 2.8
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.8s over 513298 calls, avg front 17.2 points
+UB subtracting: 509490 calls, 0 trivial (copy UB), 509490 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 10.9 max 68
+	updated UB  avg 10.7 max 12
+	corner merge pairs avg 59.5
+Merge index: 252788 of 256721 merges, 81460680 of 83820494 candidates rejected by it (6257 merges skipping runs: 7734512 index queries)
+Merge live: 252788 merges (252788 dense index), 2359814 candidates accepted, 2061667 into the UB, 2053519 into the solutions
+ Depth-1 batches: 3898, leaves prefetched: 163110
+   prefetch host: prep 0.35s (0 batches on 24 threads), gpu calls (wall) 1.88s, build 0.00s
+   prefetch device: sums 0.99s, fronts 0.83s over 3898 batches (0.47 ms/batch)
+   prefetch children: 163110 computed, 2291 duplicates dropped, 2819101 front points, 10770505 buckets
+   leaf cache hits: 513252 in 0.14s
+ Leaf keys by branch (leaves of 256+ instances): 827 of 513252 cache hits, 274 leaves registered
+ Look-ahead: 126 depth-2 nodes (0.01s), 6668 children queued, 0 dropped, 6656 batched by the worker; search's depth-1 nodes: 5723 done ahead, 194 waited for (0.08s), 12 taken from the queue, 0 not queued
+ Sibling subtraction: 3227 splits, 121 parent passes; summed 0.2M leaf instances vs 0.6M directly (30.0%)
+  * 313 solutions in 5.00 s: lightgbm/f5/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1139       0.0159       0.1298       0.1197       0.0323       0.1520      
+2      #1     3       7       0.1115       0.0191       0.1306       0.1201       0.0323       0.1524      
+3      #2     3       7       0.1096       0.0223       0.1319       0.1111       0.0323       0.1434      
+4      #3     3       7       0.1078       0.0255       0.1333       0.1221       0.0323       0.1544      
+5      #4     3       7       0.1215       0.0127       0.1343       0.1256       0.0323       0.1578      
+6      #5     3       7       0.1248       0.0096       0.1343       0.1197       0.0323       0.1520      
+7      #6     3       7       0.1060       0.0287       0.1346       0.1131       0.0323       0.1454      
+8      #7     3       7       0.1041       0.0318       0.1360       0.1060       0.0323       0.1383      
+9      #8     3       6       0.1027       0.0350       0.1377       0.1029       0.0323       0.1351      
+10     #9     3       7       0.1014       0.0382       0.1396       0.1036       0.0645       0.1681      
+
+================================================================================
+K-FOLD TRAINING, fold 6 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 6
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 6/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 6 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.932222
+   Test accuracy     : 0.710000
+   Test precision    : 0.516129
+   Test recall       : 0.533333
+   Test F1 score     : 0.524590
+   Train predicted=1 : 317
+   Test predicted=1  : 31
+
+================================================================================
+### TRAINING COMPLETE - fold 6
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f6
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 348  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,901,116  Cache size: 0.16 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,474 distinct costs, 64.7 MB
+
+    Deny Branch On Features:
+     Count:          21 features
+  * Denying branching on 21 features: 4,5,6,7,8,9,32,33,34,44,48,52,54,55,56,61,63,64,65,83,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 348 instances x 97417 actions
+   Packed GPU cache from cache.py: 5474 distinct cost values (double table), 64.7 MB
+   Exact sums: on (fixed point 2^-49, 49-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (7 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 349)
+   Train data : 317 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:28 | SolveLeafNode: 3 [-510584, -45] | ActualLeaves: 2459403 (0.0s, -2.2s) gpu: (0.0s, -1.9) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:28 | SolveLeafNode: 721 [718, 3] | ActualLeaves: 2460109 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[712] merge: 0.0 [355] [hits = 717, size = 1095]
+Progress:   6.6% ( 6/91) | Time: 10:06:28 | SolveLeafNode: 935 [214, 1] | ActualLeaves: 2460319 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[924] merge: 0.0 [461] [hits = 930, size = 1413]
+Progress:   9.9% ( 9/91) | Time: 10:06:28 | SolveLeafNode: 935 [0, 0] | ActualLeaves: 2460319 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[924] merge: 0.0 [461] [hits = 930, size = 1413]
+Progress:  13.2% (12/91) | Time: 10:06:28 | SolveLeafNode: 1241 [306, 2] | ActualLeaves: 2460617 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1226] merge: 0.0 [612] [hits = 1234, size = 1764]
+Progress:  16.5% (15/91) | Time: 10:06:28 | SolveLeafNode: 1437 [196, 0] | ActualLeaves: 2460809 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1420] merge: 0.0 [709] [hits = 1430, size = 1925]
+Progress:  19.8% (18/91) | Time: 10:06:28 | SolveLeafNode: 2055 [618, 0] | ActualLeaves: 2461415 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2032] merge: 0.0 [1015] [hits = 2048, size = 2581]
+Progress:  23.1% (21/91) | Time: 10:06:28 | SolveLeafNode: 2685 [630, 0] | ActualLeaves: 2462033 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2656] merge: 0.0 [1327] [hits = 2678, size = 3134]
+Progress:  26.4% (24/91) | Time: 10:06:28 | SolveLeafNode: 3101 [416, 0] | ActualLeaves: 2462441 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3068] merge: 0.0 [1533] [hits = 3094, size = 3635]
+Progress:  29.7% (27/91) | Time: 10:06:28 | SolveLeafNode: 3683 [582, 0] | ActualLeaves: 2463011 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3644] merge: 0.0 [1821] [hits = 3676, size = 4253]
+Progress:  33.0% (30/91) | Time: 10:06:28 | SolveLeafNode: 4189 [506, 3] | ActualLeaves: 2463505 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4144] merge: 0.0 [2071] [hits = 4179, size = 4899]
+Progress:  36.3% (33/91) | Time: 10:06:28 | SolveLeafNode: 4357 [168, 1] | ActualLeaves: 2463669 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4310] merge: 0.0 [2154] [hits = 4346, size = 5063]
+Progress:  39.6% (36/91) | Time: 10:06:28 | SolveLeafNode: 4517 [160, 1] | ActualLeaves: 2463825 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4468] merge: 0.0 [2233] [hits = 4505, size = 5224]
+Progress:  42.9% (39/91) | Time: 10:06:28 | SolveLeafNode: 5131 [614, 0] | ActualLeaves: 2464427 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5076] merge: 0.0 [2537] [hits = 5119, size = 5713]
+Progress:  46.2% (42/91) | Time: 10:06:28 | SolveLeafNode: 5799 [668, 0] | ActualLeaves: 2465083 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5738] merge: 0.0 [2868] [hits = 5787, size = 6203]
+Progress:  49.5% (45/91) | Time: 10:06:28 | SolveLeafNode: 6219 [420, 1] | ActualLeaves: 2465495 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6154] merge: 0.0 [3076] [hits = 6206, size = 6462]
+Progress:  52.7% (48/91) | Time: 10:06:28 | SolveLeafNode: 6887 [668, 2] | ActualLeaves: 2466151 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6816] merge: 0.0 [3407] [hits = 6872, size = 6513]
+Progress:  56.0% (51/91) | Time: 10:06:28 | SolveLeafNode: 7327 [440, 1] | ActualLeaves: 2466583 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7252] merge: 0.0 [3625] [hits = 7311, size = 6514]
+Progress:  59.3% (54/91) | Time: 10:06:28 | SolveLeafNode: 7815 [488, 3] | ActualLeaves: 2467063 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7736] merge: 0.0 [3867] [hits = 7796, size = 6517]
+Progress:  62.6% (57/91) | Time: 10:06:28 | SolveLeafNode: 7815 [0, 0] | ActualLeaves: 2467063 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7736] merge: 0.0 [3867] [hits = 7796, size = 6517]
+Progress:  65.9% (60/91) | Time: 10:06:28 | SolveLeafNode: 8413 [598, 3] | ActualLeaves: 2467649 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[8328] merge: 0.0 [4163] [hits = 8391, size = 6520]
+Progress:  69.2% (63/91) | Time: 10:06:28 | SolveLeafNode: 8847 [434, 2] | ActualLeaves: 2468075 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8758] merge: 0.0 [4378] [hits = 8823, size = 6522]
+Progress:  72.5% (66/91) | Time: 10:06:28 | SolveLeafNode: 8847 [0, 0] | ActualLeaves: 2468075 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8758] merge: 0.0 [4378] [hits = 8823, size = 6522]
+Progress:  75.8% (69/91) | Time: 10:06:28 | SolveLeafNode: 9437 [590, 3] | ActualLeaves: 2468653 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9342] merge: 0.0 [4670] [hits = 9410, size = 6525]
+Progress:  79.1% (72/91) | Time: 10:06:28 | SolveLeafNode: 10185 [748, 2] | ActualLeaves: 2469389 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10084] merge: 0.0 [5041] [hits = 10156, size = 6527]
+Progress:  82.4% (75/91) | Time: 10:06:28 | SolveLeafNode: 10729 [544, 3] | ActualLeaves: 2469921 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10622] merge: 0.0 [5310] [hits = 10697, size = 6530]
+Progress:  85.7% (78/91) | Time: 10:06:28 | SolveLeafNode: 11311 [582, 5] | ActualLeaves: 2470491 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11198] merge: 0.0 [5598] [hits = 11274, size = 6535]
+Progress:  89.0% (81/91) | Time: 10:06:28 | SolveLeafNode: 11881 [570, 3] | ActualLeaves: 2471049 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11762] merge: 0.0 [5880] [hits = 11841, size = 6538]
+Progress:  92.3% (84/91) | Time: 10:06:28 | SolveLeafNode: 12259 [378, 3] | ActualLeaves: 2471419 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12136] merge: 0.0 [6067] [hits = 12216, size = 6541]
+Progress:  95.6% (87/91) | Time: 10:06:28 | SolveLeafNode: 12901 [642, 3] | ActualLeaves: 2472049 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12772] merge: 0.0 [6385] [hits = 12855, size = 6544]
+Progress:  98.9% (90/91) | Time: 10:06:28 | SolveLeafNode: 13355 [454, 3] | ActualLeaves: 2472495 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13222] merge: 0.0 [6610] [hits = 13306, size = 6547]
+
+ |   0.0 seconds | SolveLeafNode: 13601 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:28 | SolveLeafNode: 13603 [248, 1] | ActualLeaves: 2472737 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13466] merge: 0.0 [6732] [hits = 13553, size = 6548]
+Progress:   3.3% ( 3/91) | Time: 10:06:29 | SolveLeafNode: 63265 [49662, 0] | ActualLeaves: 2521077 (0.3s, 0.3s) gpu: (0.3s, 0.2) sub: 0.3[62518] merge: 0.1 [31235] [hits = 63215, size = 29886]
+Progress:   6.6% ( 6/91) | Time: 10:06:29 | SolveLeafNode: 76727 [13462, 0] | ActualLeaves: 2534149 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[75802] merge: 0.1 [37873] [hits = 76677, size = 35905]
+Progress:   9.9% ( 9/91) | Time: 10:06:29 | SolveLeafNode: 76727 [0, 0] | ActualLeaves: 2534149 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[75802] merge: 0.1 [37873] [hits = 76677, size = 35905]
+Progress:  13.2% (12/91) | Time: 10:06:29 | SolveLeafNode: 96585 [19858, 0] | ActualLeaves: 2553619 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.5[95532] merge: 0.1 [47735] [hits = 96535, size = 42687]
+Progress:  16.5% (15/91) | Time: 10:06:29 | SolveLeafNode: 107589 [11004, 0] | ActualLeaves: 2564303 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[106410] merge: 0.1 [53172] [hits = 107539, size = 47272]
+Progress:  19.8% (18/91) | Time: 10:06:30 | SolveLeafNode: 137879 [30290, 0] | ActualLeaves: 2593707 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.7[136426] merge: 0.1 [68175] [hits = 137829, size = 58628]
+Progress:  23.1% (21/91) | Time: 10:06:30 | SolveLeafNode: 164713 [26834, 0] | ActualLeaves: 2619767 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.9[163110] merge: 0.2 [81514] [hits = 164663, size = 66731]
+Progress:  26.4% (24/91) | Time: 10:06:30 | SolveLeafNode: 185685 [20972, 0] | ActualLeaves: 2640105 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[183860] merge: 0.2 [91885] [hits = 185635, size = 74730]
+Progress:  29.7% (27/91) | Time: 10:06:30 | SolveLeafNode: 213447 [27762, 0] | ActualLeaves: 2667039 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.1[211370] merge: 0.2 [105637] [hits = 213397, size = 84062]
+Progress:  33.0% (30/91) | Time: 10:06:30 | SolveLeafNode: 231393 [17946, 0] | ActualLeaves: 2684477 (1.1s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[229308] merge: 0.2 [114604] [hits = 231343, size = 88064]
+Progress:  36.3% (33/91) | Time: 10:06:30 | SolveLeafNode: 238803 [7410, 0] | ActualLeaves: 2691673 (1.2s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[236670] merge: 0.2 [118284] [hits = 238753, size = 89985]
+Progress:  39.6% (36/91) | Time: 10:06:31 | SolveLeafNode: 247595 [8792, 0] | ActualLeaves: 2700235 (1.2s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[245390] merge: 0.2 [122643] [hits = 247545, size = 92797]
+Progress:  42.9% (39/91) | Time: 10:06:31 | SolveLeafNode: 274065 [26470, 0] | ActualLeaves: 2725903 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.5[271666] merge: 0.3 [135775] [hits = 274015, size = 101671]
+Progress:  46.2% (42/91) | Time: 10:06:31 | SolveLeafNode: 302783 [28718, 0] | ActualLeaves: 2753757 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[300182] merge: 0.3 [150027] [hits = 302733, size = 111397]
+Progress:  49.5% (45/91) | Time: 10:06:31 | SolveLeafNode: 320201 [17418, 0] | ActualLeaves: 2770643 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.7[317484] merge: 0.3 [158676] [hits = 320151, size = 117073]
+Progress:  52.7% (48/91) | Time: 10:06:31 | SolveLeafNode: 346259 [26058, 0] | ActualLeaves: 2795937 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[343440] merge: 0.3 [171644] [hits = 346209, size = 124997]
+Progress:  56.0% (51/91) | Time: 10:06:32 | SolveLeafNode: 361663 [15404, 0] | ActualLeaves: 2810871 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[358810] merge: 0.4 [179319] [hits = 361613, size = 129250]
+Progress:  59.3% (54/91) | Time: 10:06:32 | SolveLeafNode: 377661 [15998, 0] | ActualLeaves: 2826413 (1.7s, 0.1s) gpu: (1.5s, 0.1) sub: 2.0[374836] merge: 0.4 [187325] [hits = 377611, size = 133554]
+Progress:  62.6% (57/91) | Time: 10:06:32 | SolveLeafNode: 377661 [0, 0] | ActualLeaves: 2826413 (1.7s, 0.0s) gpu: (1.5s, 0.0) sub: 2.0[374836] merge: 0.4 [187325] [hits = 377611, size = 133554]
+Progress:  65.9% (60/91) | Time: 10:06:32 | SolveLeafNode: 396375 [18714, 0] | ActualLeaves: 2844595 (1.8s, 0.1s) gpu: (1.6s, 0.1) sub: 2.1[393558] merge: 0.4 [196686] [hits = 396325, size = 138186]
+Progress:  69.2% (63/91) | Time: 10:06:32 | SolveLeafNode: 408709 [12334, 0] | ActualLeaves: 2856541 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.2[405934] merge: 0.4 [202869] [hits = 408659, size = 141080]
+Progress:  72.5% (66/91) | Time: 10:06:32 | SolveLeafNode: 408709 [0, 0] | ActualLeaves: 2856541 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.2[405934] merge: 0.4 [202869] [hits = 408659, size = 141080]
+Progress:  75.8% (69/91) | Time: 10:06:32 | SolveLeafNode: 425896 [17187, 0] | ActualLeaves: 2873262 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.3[423238] merge: 0.4 [211515] [hits = 425846, size = 144860]
+Progress:  79.1% (72/91) | Time: 10:06:32 | SolveLeafNode: 440184 [14288, 0] | ActualLeaves: 2887082 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.4[437800] merge: 0.4 [218791] [hits = 440134, size = 147610]
+Progress:  82.4% (75/91) | Time: 10:06:32 | SolveLeafNode: 454435 [14251, 0] | ActualLeaves: 2900829 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.4[452084] merge: 0.5 [225931] [hits = 454385, size = 150335]
+Progress:  85.7% (78/91) | Time: 10:06:33 | SolveLeafNode: 469622 [15187, 0] | ActualLeaves: 2915558 (2.1s, 0.1s) gpu: (1.8s, 0.0) sub: 2.5[467388] merge: 0.5 [233576] [hits = 469572, size = 153824]
+Progress:  89.0% (81/91) | Time: 10:06:33 | SolveLeafNode: 480326 [10704, 0] | ActualLeaves: 2925846 (2.2s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[478192] merge: 0.5 [238974] [hits = 480276, size = 155372]
+Progress:  92.3% (84/91) | Time: 10:06:33 | SolveLeafNode: 487932 [7606, 0] | ActualLeaves: 2933198 (2.2s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[485910] merge: 0.5 [242831] [hits = 487882, size = 156561]
+Progress:  95.6% (87/91) | Time: 10:06:33 | SolveLeafNode: 494024 [6092, 0] | ActualLeaves: 2939020 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[492328] merge: 0.5 [246038] [hits = 493974, size = 157117]
+Progress:  98.9% (90/91) | Time: 10:06:33 | SolveLeafNode: 495918 [1894, 0] | ActualLeaves: 2940752 (2.2s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[494510] merge: 0.5 [247127] [hits = 495868, size = 157213]
+
+ |   5.0 seconds | SolveLeafNode: 496212 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.5
+	LB Merging time: 0.0
+	UB Substracting time: 2.7
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.7s over 498630 calls, avg front 15.2 points
+UB subtracting: 494974 calls, 0 trivial (copy UB), 494974 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 11.1 max 76
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 62.3
+Merge index: 245486 of 249508 merges, 67411971 of 69569697 candidates rejected by it (3865 merges skipping runs: 6325686 index queries)
+Merge live: 245486 merges (245486 dense index), 2157726 candidates accepted, 1810124 into the UB, 1803007 into the solutions
+ Depth-1 batches: 3790, leaves prefetched: 159533
+   prefetch host: prep 0.34s (0 batches on 24 threads), gpu calls (wall) 1.86s, build 0.00s
+   prefetch device: sums 0.98s, fronts 0.82s over 3790 batches (0.48 ms/batch)
+   prefetch children: 159533 computed, 2368 duplicates dropped, 2422973 front points, 10282529 buckets
+   leaf cache hits: 498580 in 0.13s
+ Leaf keys by branch (leaves of 256+ instances): 513 of 498580 cache hits, 141 leaves registered
+ Look-ahead: 124 depth-2 nodes (0.01s), 6547 children queued, 0 dropped, 6537 batched by the worker; search's depth-1 nodes: 5593 done ahead, 209 waited for (0.09s), 10 taken from the queue, 0 not queued
+ Sibling subtraction: 3127 splits, 119 parent passes; summed 0.2M leaf instances vs 0.5M directly (30.2%)
+  * 314 solutions in 5.00 s: lightgbm/f6/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1075       0.0284       0.1359       0.0963       0.0323       0.1286      
+2      #1     3       7       0.0993       0.0379       0.1371       0.0912       0.0000       0.0912      
+3      #2     3       7       0.1058       0.0315       0.1374       0.0965       0.0000       0.0965      
+4      #3     3       7       0.1125       0.0252       0.1377       0.1056       0.0000       0.1056      
+5      #4     3       7       0.1032       0.0347       0.1379       0.0946       0.0000       0.0946      
+6      #5     3       7       0.0979       0.0410       0.1389       0.0896       0.0000       0.0896      
+7      #6     3       7       0.0962       0.0442       0.1404       0.0896       0.0000       0.0896      
+8      #7     3       7       0.1258       0.0158       0.1416       0.1124       0.0000       0.1124      
+9      #8     3       7       0.1195       0.0221       0.1416       0.1033       0.0000       0.1033      
+10     #9     3       7       0.0945       0.0473       0.1418       0.0916       0.0645       0.1561      
+
+================================================================================
+K-FOLD TRAINING, fold 7 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 7
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 7/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 7 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.948889
+   Test accuracy     : 0.670000
+   Test precision    : 0.457143
+   Test recall       : 0.533333
+   Test F1 score     : 0.492308
+   Train predicted=1 : 306
+   Test predicted=1  : 35
+
+================================================================================
+### TRAINING COMPLETE - fold 7
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f7
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 341  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,219,197  Cache size: 0.15 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,471 distinct costs, 63.4 MB
+
+    Deny Branch On Features:
+     Count:          19 features
+  * Denying branching on 19 features: 4,5,6,7,8,32,33,34,44,48,52,54,55,56,61,63,64,65,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 341 instances x 97417 actions
+   Packed GPU cache from cache.py: 5471 distinct cost values (double table), 63.4 MB
+   Exact sums: on (fixed point 2^-48, 48-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (6 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 342)
+   Train data : 306 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:34 | SolveLeafNode: 3 [-495915, -49] | ActualLeaves: 2940974 (0.0s, -2.2s) gpu: (0.0s, -1.9) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:34 | SolveLeafNode: 715 [712, 4] | ActualLeaves: 2941674 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[706] merge: 0.0 [353] [hits = 710, size = 645]
+Progress:   6.6% ( 6/91) | Time: 10:06:34 | SolveLeafNode: 923 [208, 1] | ActualLeaves: 2941878 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[912] merge: 0.0 [456] [hits = 917, size = 830]
+Progress:   9.9% ( 9/91) | Time: 10:06:34 | SolveLeafNode: 923 [0, 0] | ActualLeaves: 2941878 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[912] merge: 0.0 [456] [hits = 917, size = 830]
+Progress:  13.2% (12/91) | Time: 10:06:34 | SolveLeafNode: 1363 [440, 2] | ActualLeaves: 2942306 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1346] merge: 0.0 [673] [hits = 1355, size = 1464]
+Progress:  16.5% (15/91) | Time: 10:06:34 | SolveLeafNode: 1565 [202, 0] | ActualLeaves: 2942504 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1546] merge: 0.0 [773] [hits = 1557, size = 1720]
+Progress:  19.8% (18/91) | Time: 10:06:34 | SolveLeafNode: 2185 [620, 0] | ActualLeaves: 2943112 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2160] merge: 0.0 [1080] [hits = 2177, size = 2351]
+Progress:  23.1% (21/91) | Time: 10:06:34 | SolveLeafNode: 2815 [630, 0] | ActualLeaves: 2943730 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2784] merge: 0.0 [1392] [hits = 2807, size = 2950]
+Progress:  26.4% (24/91) | Time: 10:06:34 | SolveLeafNode: 3225 [410, 0] | ActualLeaves: 2944132 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3190] merge: 0.0 [1595] [hits = 3217, size = 3335]
+Progress:  29.7% (27/91) | Time: 10:06:34 | SolveLeafNode: 3803 [578, 0] | ActualLeaves: 2944698 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3762] merge: 0.0 [1881] [hits = 3795, size = 3969]
+Progress:  33.0% (30/91) | Time: 10:06:34 | SolveLeafNode: 4303 [500, 3] | ActualLeaves: 2945186 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4256] merge: 0.0 [2128] [hits = 4292, size = 4635]
+Progress:  36.3% (33/91) | Time: 10:06:34 | SolveLeafNode: 4635 [332, 2] | ActualLeaves: 2945510 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4584] merge: 0.0 [2292] [hits = 4622, size = 5119]
+Progress:  39.6% (36/91) | Time: 10:06:34 | SolveLeafNode: 4793 [158, 1] | ActualLeaves: 2945664 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4740] merge: 0.0 [2370] [hits = 4779, size = 5283]
+Progress:  42.9% (39/91) | Time: 10:06:34 | SolveLeafNode: 5391 [598, 0] | ActualLeaves: 2946250 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5332] merge: 0.0 [2666] [hits = 5377, size = 5835]
+Progress:  46.2% (42/91) | Time: 10:06:34 | SolveLeafNode: 6051 [660, 0] | ActualLeaves: 2946898 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5986] merge: 0.0 [2993] [hits = 6037, size = 6324]
+Progress:  49.5% (45/91) | Time: 10:06:34 | SolveLeafNode: 6461 [410, 1] | ActualLeaves: 2947300 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6392] merge: 0.0 [3196] [hits = 6446, size = 6660]
+Progress:  52.7% (48/91) | Time: 10:06:34 | SolveLeafNode: 7137 [676, 2] | ActualLeaves: 2947964 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7062] merge: 0.0 [3531] [hits = 7120, size = 6706]
+Progress:  56.0% (51/91) | Time: 10:06:34 | SolveLeafNode: 7585 [448, 1] | ActualLeaves: 2948404 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7506] merge: 0.0 [3753] [hits = 7567, size = 6707]
+Progress:  59.3% (54/91) | Time: 10:06:34 | SolveLeafNode: 8075 [490, 2] | ActualLeaves: 2948886 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7992] merge: 0.0 [3996] [hits = 8055, size = 6709]
+Progress:  62.6% (57/91) | Time: 10:06:34 | SolveLeafNode: 8075 [0, 0] | ActualLeaves: 2948886 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7992] merge: 0.0 [3996] [hits = 8055, size = 6709]
+Progress:  65.9% (60/91) | Time: 10:06:34 | SolveLeafNode: 8659 [584, 3] | ActualLeaves: 2949458 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8570] merge: 0.0 [4285] [hits = 8636, size = 6712]
+Progress:  69.2% (63/91) | Time: 10:06:34 | SolveLeafNode: 9091 [432, 2] | ActualLeaves: 2949882 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8998] merge: 0.0 [4499] [hits = 9066, size = 6714]
+Progress:  72.5% (66/91) | Time: 10:06:34 | SolveLeafNode: 9091 [0, 0] | ActualLeaves: 2949882 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8998] merge: 0.0 [4499] [hits = 9066, size = 6714]
+Progress:  75.8% (69/91) | Time: 10:06:34 | SolveLeafNode: 9683 [592, 3] | ActualLeaves: 2950462 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9584] merge: 0.0 [4792] [hits = 9655, size = 6717]
+Progress:  79.1% (72/91) | Time: 10:06:34 | SolveLeafNode: 10423 [740, 2] | ActualLeaves: 2951190 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10318] merge: 0.0 [5159] [hits = 10393, size = 6719]
+Progress:  82.4% (75/91) | Time: 10:06:34 | SolveLeafNode: 10941 [518, 3] | ActualLeaves: 2951696 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10830] merge: 0.0 [5415] [hits = 10908, size = 6722]
+Progress:  85.7% (78/91) | Time: 10:06:34 | SolveLeafNode: 11521 [580, 5] | ActualLeaves: 2952264 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11404] merge: 0.0 [5702] [hits = 11483, size = 6727]
+Progress:  89.0% (81/91) | Time: 10:06:34 | SolveLeafNode: 12089 [568, 3] | ActualLeaves: 2952820 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11966] merge: 0.0 [5983] [hits = 12048, size = 6730]
+Progress:  92.3% (84/91) | Time: 10:06:34 | SolveLeafNode: 12595 [506, 4] | ActualLeaves: 2953314 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12466] merge: 0.0 [6233] [hits = 12550, size = 6734]
+Progress:  95.6% (87/91) | Time: 10:06:34 | SolveLeafNode: 13225 [630, 3] | ActualLeaves: 2953932 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13090] merge: 0.0 [6545] [hits = 13177, size = 6737]
+Progress:  98.9% (90/91) | Time: 10:06:34 | SolveLeafNode: 13683 [458, 3] | ActualLeaves: 2954382 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13544] merge: 0.0 [6772] [hits = 13632, size = 6740]
+
+ |   0.0 seconds | SolveLeafNode: 13927 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:34 | SolveLeafNode: 13929 [246, 1] | ActualLeaves: 2954622 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13786] merge: 0.0 [6893] [hits = 13877, size = 6741]
+Progress:   3.3% ( 3/91) | Time: 10:06:34 | SolveLeafNode: 61757 [47828, 0] | ActualLeaves: 3001142 (0.4s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[61012] merge: 0.1 [30483] [hits = 61705, size = 28886]
+Progress:   6.6% ( 6/91) | Time: 10:06:34 | SolveLeafNode: 74807 [13050, 0] | ActualLeaves: 3013808 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[73884] merge: 0.1 [36917] [hits = 74755, size = 34639]
+Progress:   9.9% ( 9/91) | Time: 10:06:34 | SolveLeafNode: 74807 [0, 0] | ActualLeaves: 3013808 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[73884] merge: 0.1 [36917] [hits = 74755, size = 34639]
+Progress:  13.2% (12/91) | Time: 10:06:35 | SolveLeafNode: 103834 [29027, 0] | ActualLeaves: 3042253 (0.6s, 0.1s) gpu: (0.5s, 0.1) sub: 0.6[102734] merge: 0.1 [51328] [hits = 103782, size = 44276]
+Progress:  16.5% (15/91) | Time: 10:06:35 | SolveLeafNode: 114712 [10878, 0] | ActualLeaves: 3052801 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[113482] merge: 0.1 [56699] [hits = 114660, size = 48823]
+Progress:  19.8% (18/91) | Time: 10:06:35 | SolveLeafNode: 144242 [29530, 0] | ActualLeaves: 3081447 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.8[142742] merge: 0.2 [71326] [hits = 144190, size = 59871]
+Progress:  23.1% (21/91) | Time: 10:06:35 | SolveLeafNode: 170234 [25992, 0] | ActualLeaves: 3106671 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 0.9[168590] merge: 0.2 [84244] [hits = 170182, size = 67858]
+Progress:  26.4% (24/91) | Time: 10:06:35 | SolveLeafNode: 190222 [19988, 0] | ActualLeaves: 3126041 (1.0s, 0.1s) gpu: (0.8s, 0.1) sub: 1.1[188366] merge: 0.2 [94126] [hits = 190170, size = 75453]
+Progress:  29.7% (27/91) | Time: 10:06:36 | SolveLeafNode: 216640 [26418, 0] | ActualLeaves: 3151649 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[214546] merge: 0.2 [107210] [hits = 216588, size = 84282]
+Progress:  33.0% (30/91) | Time: 10:06:36 | SolveLeafNode: 234906 [18266, 0] | ActualLeaves: 3169371 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[232762] merge: 0.3 [116317] [hits = 234854, size = 88470]
+Progress:  36.3% (33/91) | Time: 10:06:36 | SolveLeafNode: 246898 [11992, 0] | ActualLeaves: 3180991 (1.3s, 0.1s) gpu: (1.1s, 0.0) sub: 1.4[244710] merge: 0.3 [122291] [hits = 246846, size = 91295]
+Progress:  39.6% (36/91) | Time: 10:06:36 | SolveLeafNode: 255646 [8748, 0] | ActualLeaves: 3189557 (1.3s, 0.0s) gpu: (1.1s, 0.0) sub: 1.4[253412] merge: 0.3 [126637] [hits = 255594, size = 94074]
+Progress:  42.9% (39/91) | Time: 10:06:36 | SolveLeafNode: 281374 [25728, 0] | ActualLeaves: 3214505 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[278952] merge: 0.3 [139398] [hits = 281322, size = 102629]
+Progress:  46.2% (42/91) | Time: 10:06:37 | SolveLeafNode: 308830 [27456, 0] | ActualLeaves: 3241125 (1.5s, 0.1s) gpu: (1.3s, 0.1) sub: 1.7[306226] merge: 0.3 [153032] [hits = 308778, size = 111827]
+Progress:  49.5% (45/91) | Time: 10:06:37 | SolveLeafNode: 325376 [16546, 0] | ActualLeaves: 3257149 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.8[322656] merge: 0.4 [161246] [hits = 325324, size = 117183]
+Progress:  52.7% (48/91) | Time: 10:06:37 | SolveLeafNode: 350168 [24792, 0] | ActualLeaves: 3281191 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.0[347368] merge: 0.4 [173595] [hits = 350116, size = 124531]
+Progress:  56.0% (51/91) | Time: 10:06:37 | SolveLeafNode: 364914 [14746, 0] | ActualLeaves: 3295477 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.0[362098] merge: 0.4 [180956] [hits = 364862, size = 128622]
+Progress:  59.3% (54/91) | Time: 10:06:37 | SolveLeafNode: 380086 [15172, 0] | ActualLeaves: 3310201 (1.8s, 0.1s) gpu: (1.6s, 0.1) sub: 2.1[377308] merge: 0.4 [188549] [hits = 380034, size = 132669]
+Progress:  62.6% (57/91) | Time: 10:06:37 | SolveLeafNode: 380086 [0, 0] | ActualLeaves: 3310201 (1.8s, 0.0s) gpu: (1.6s, 0.0) sub: 2.1[377308] merge: 0.4 [188549] [hits = 380034, size = 132669]
+Progress:  65.9% (60/91) | Time: 10:06:37 | SolveLeafNode: 399606 [19520, 0] | ActualLeaves: 3329141 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.2[396798] merge: 0.4 [198283] [hits = 399554, size = 137889]
+Progress:  69.2% (63/91) | Time: 10:06:37 | SolveLeafNode: 411748 [12142, 0] | ActualLeaves: 3340899 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.3[408984] merge: 0.4 [204371] [hits = 411696, size = 140848]
+Progress:  72.5% (66/91) | Time: 10:06:37 | SolveLeafNode: 411748 [0, 0] | ActualLeaves: 3340899 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.3[408984] merge: 0.4 [204371] [hits = 411696, size = 140848]
+Progress:  75.8% (69/91) | Time: 10:06:38 | SolveLeafNode: 428363 [16615, 0] | ActualLeaves: 3357046 (2.0s, 0.1s) gpu: (1.7s, 0.1) sub: 2.4[425716] merge: 0.5 [212730] [hits = 428311, size = 144543]
+Progress:  79.1% (72/91) | Time: 10:06:38 | SolveLeafNode: 441505 [13142, 0] | ActualLeaves: 3369724 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.5[439128] merge: 0.5 [219430] [hits = 441453, size = 146913]
+Progress:  82.4% (75/91) | Time: 10:06:38 | SolveLeafNode: 458452 [16947, 0] | ActualLeaves: 3386183 (2.2s, 0.1s) gpu: (1.8s, 0.1) sub: 2.6[456062] merge: 0.5 [227895] [hits = 458400, size = 150796]
+Progress:  85.7% (78/91) | Time: 10:06:38 | SolveLeafNode: 474881 [16429, 0] | ActualLeaves: 3402120 (2.2s, 0.1s) gpu: (1.9s, 0.1) sub: 2.6[472572] merge: 0.5 [236140] [hits = 474829, size = 154986]
+Progress:  89.0% (81/91) | Time: 10:06:38 | SolveLeafNode: 485591 [10710, 0] | ActualLeaves: 3412382 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.7[483364] merge: 0.5 [241524] [hits = 485539, size = 156667]
+Progress:  92.3% (84/91) | Time: 10:06:38 | SolveLeafNode: 506277 [20686, 0] | ActualLeaves: 3432552 (2.4s, 0.1s) gpu: (2.0s, 0.1) sub: 2.8[504032] merge: 0.6 [251848] [hits = 506225, size = 162332]
+Progress:  95.6% (87/91) | Time: 10:06:38 | SolveLeafNode: 512841 [6564, 0] | ActualLeaves: 3438822 (2.4s, 0.0s) gpu: (2.0s, 0.0) sub: 2.9[510900] merge: 0.6 [255275] [hits = 512789, size = 162949]
+Progress:  98.9% (90/91) | Time: 10:06:39 | SolveLeafNode: 514467 [1626, 0] | ActualLeaves: 3440286 (2.4s, 0.0s) gpu: (2.0s, 0.0) sub: 2.9[512818] merge: 0.6 [256232] [hits = 514415, size = 163020]
+
+ |   5.0 seconds | SolveLeafNode: 514699 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.6
+	LB Merging time: 0.0
+	UB Substracting time: 2.9
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.8s over 517106 calls, avg front 18.1 points
+UB subtracting: 513224 calls, 0 trivial (copy UB), 513224 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.4 max 12
+	corners     avg 11.1 max 70
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 61.6
+Merge index: 255440 of 258552 merges, 89635791 of 92016254 candidates rejected by it (6036 merges skipping runs: 7208722 index queries)
+Merge live: 255440 merges (255440 dense index), 2380463 candidates accepted, 2088491 into the UB, 2080413 into the solutions
+ Depth-1 batches: 3924, leaves prefetched: 165922
+   prefetch host: prep 0.38s (0 batches on 24 threads), gpu calls (wall) 2.00s, build 0.00s
+   prefetch device: sums 1.00s, fronts 0.88s over 3924 batches (0.48 ms/batch)
+   prefetch children: 165922 computed, 2953 duplicates dropped, 3024725 front points, 11000976 buckets
+   leaf cache hits: 517054 in 0.14s
+ Leaf keys by branch (leaves of 256+ instances): 662 of 517054 cache hits, 230 leaves registered
+ Look-ahead: 126 depth-2 nodes (0.01s), 6740 children queued, 0 dropped, 6727 batched by the worker; search's depth-1 nodes: 5748 done ahead, 229 waited for (0.10s), 13 taken from the queue, 0 not queued
+ Sibling subtraction: 3244 splits, 122 parent passes; summed 0.2M leaf instances vs 0.6M directly (30.4%)
+  * 305 solutions in 5.00 s: lightgbm/f7/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1149       0.0294       0.1443       0.1235       0.0571       0.1807      
+2      #1     3       7       0.1134       0.0327       0.1461       0.1159       0.0286       0.1445      
+3      #2     3       7       0.1103       0.0359       0.1462       0.1219       0.0571       0.1790      
+4      #3     3       7       0.1088       0.0392       0.1480       0.1143       0.0286       0.1429      
+5      #4     3       7       0.1238       0.0261       0.1499       0.1329       0.1143       0.2472      
+6      #5     3       7       0.1077       0.0425       0.1501       0.1122       0.0571       0.1693      
+7      #6     3       7       0.1285       0.0229       0.1514       0.1402       0.0857       0.2259      
+8      #7     3       7       0.1065       0.0458       0.1523       0.1102       0.0571       0.1674      
+9      #8     3       7       0.1333       0.0196       0.1529       0.1403       0.0571       0.1975      
+10     #9     3       7       0.1055       0.0490       0.1546       0.1089       0.0857       0.1946      
+
+================================================================================
+K-FOLD TRAINING, fold 8 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 8
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 8/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 8 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.08
+   Train accuracy    : 0.946667
+   Test accuracy     : 0.780000
+   Test precision    : 0.625000
+   Test recall       : 0.666667
+   Test F1 score     : 0.645161
+   Train predicted=1 : 308
+   Test predicted=1  : 32
+
+================================================================================
+### TRAINING COMPLETE - fold 8
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f8
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 340  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,121,780  Cache size: 0.15 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,380 distinct costs, 63.2 MB
+
+    Deny Branch On Features:
+     Count:          21 features
+  * Denying branching on 21 features: 4,5,6,7,8,9,32,33,34,44,48,52,54,55,56,61,63,64,65,83,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 340 instances x 97417 actions
+   Packed GPU cache from cache.py: 5380 distinct cost values (double table), 63.2 MB
+   Exact sums: on (fixed point 2^-48, 48-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (6 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 341)
+   Train data : 308 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:39 | SolveLeafNode: 3 [-514464, -51] | ActualLeaves: 3440451 (0.0s, -2.4s) gpu: (0.0s, -2.0) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:39 | SolveLeafNode: 675 [672, 4] | ActualLeaves: 3441111 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[666] merge: 0.0 [333] [hits = 670, size = 626]
+Progress:   6.6% ( 6/91) | Time: 10:06:39 | SolveLeafNode: 871 [196, 1] | ActualLeaves: 3441303 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[860] merge: 0.0 [430] [hits = 865, size = 925]
+Progress:   9.9% ( 9/91) | Time: 10:06:39 | SolveLeafNode: 871 [0, 0] | ActualLeaves: 3441303 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[860] merge: 0.0 [430] [hits = 865, size = 925]
+Progress:  13.2% (12/91) | Time: 10:06:39 | SolveLeafNode: 1143 [272, 2] | ActualLeaves: 3441567 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1128] merge: 0.0 [564] [hits = 1135, size = 1418]
+Progress:  16.5% (15/91) | Time: 10:06:39 | SolveLeafNode: 1333 [190, 0] | ActualLeaves: 3441753 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1316] merge: 0.0 [658] [hits = 1325, size = 1666]
+Progress:  19.8% (18/91) | Time: 10:06:39 | SolveLeafNode: 1927 [594, 0] | ActualLeaves: 3442335 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1904] merge: 0.0 [952] [hits = 1919, size = 2191]
+Progress:  23.1% (21/91) | Time: 10:06:39 | SolveLeafNode: 2523 [596, 0] | ActualLeaves: 3442919 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2494] merge: 0.0 [1247] [hits = 2515, size = 2825]
+Progress:  26.4% (24/91) | Time: 10:06:39 | SolveLeafNode: 2923 [400, 0] | ActualLeaves: 3443311 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2890] merge: 0.0 [1445] [hits = 2915, size = 3320]
+Progress:  29.7% (27/91) | Time: 10:06:39 | SolveLeafNode: 3483 [560, 1] | ActualLeaves: 3443859 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3444] merge: 0.0 [1722] [hits = 3474, size = 3919]
+Progress:  33.0% (30/91) | Time: 10:06:39 | SolveLeafNode: 3645 [162, 1] | ActualLeaves: 3444017 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3604] merge: 0.0 [1802] [hits = 3635, size = 4148]
+Progress:  36.3% (33/91) | Time: 10:06:39 | SolveLeafNode: 3807 [162, 1] | ActualLeaves: 3444175 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3764] merge: 0.0 [1882] [hits = 3796, size = 4346]
+Progress:  39.6% (36/91) | Time: 10:06:39 | SolveLeafNode: 3965 [158, 1] | ActualLeaves: 3444329 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3920] merge: 0.0 [1960] [hits = 3953, size = 4553]
+Progress:  42.9% (39/91) | Time: 10:06:39 | SolveLeafNode: 4543 [578, 0] | ActualLeaves: 3444895 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4492] merge: 0.0 [2246] [hits = 4531, size = 5040]
+Progress:  46.2% (42/91) | Time: 10:06:39 | SolveLeafNode: 5187 [644, 0] | ActualLeaves: 3445527 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5130] merge: 0.0 [2565] [hits = 5175, size = 5557]
+Progress:  49.5% (45/91) | Time: 10:06:39 | SolveLeafNode: 5581 [394, 1] | ActualLeaves: 3445913 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5520] merge: 0.0 [2760] [hits = 5568, size = 5913]
+Progress:  52.7% (48/91) | Time: 10:06:39 | SolveLeafNode: 6227 [646, 2] | ActualLeaves: 3446547 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6160] merge: 0.0 [3080] [hits = 6212, size = 6166]
+Progress:  56.0% (51/91) | Time: 10:06:39 | SolveLeafNode: 6645 [418, 1] | ActualLeaves: 3446957 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6574] merge: 0.0 [3287] [hits = 6629, size = 6167]
+Progress:  59.3% (54/91) | Time: 10:06:39 | SolveLeafNode: 7113 [468, 3] | ActualLeaves: 3447417 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7038] merge: 0.0 [3519] [hits = 7094, size = 6170]
+Progress:  62.6% (57/91) | Time: 10:06:39 | SolveLeafNode: 7113 [0, 0] | ActualLeaves: 3447417 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7038] merge: 0.0 [3519] [hits = 7094, size = 6170]
+Progress:  65.9% (60/91) | Time: 10:06:39 | SolveLeafNode: 7645 [532, 3] | ActualLeaves: 3447937 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7564] merge: 0.0 [3782] [hits = 7623, size = 6173]
+Progress:  69.2% (63/91) | Time: 10:06:39 | SolveLeafNode: 8071 [426, 2] | ActualLeaves: 3448355 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7986] merge: 0.0 [3993] [hits = 8047, size = 6175]
+Progress:  72.5% (66/91) | Time: 10:06:39 | SolveLeafNode: 8071 [0, 0] | ActualLeaves: 3448355 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7986] merge: 0.0 [3993] [hits = 8047, size = 6175]
+Progress:  75.8% (69/91) | Time: 10:06:39 | SolveLeafNode: 8637 [566, 3] | ActualLeaves: 3448909 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8546] merge: 0.0 [4273] [hits = 8610, size = 6178]
+Progress:  79.1% (72/91) | Time: 10:06:39 | SolveLeafNode: 9345 [708, 2] | ActualLeaves: 3449605 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9248] merge: 0.0 [4624] [hits = 9316, size = 6180]
+Progress:  82.4% (75/91) | Time: 10:06:39 | SolveLeafNode: 9867 [522, 3] | ActualLeaves: 3450115 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9764] merge: 0.0 [4882] [hits = 9835, size = 6183]
+Progress:  85.7% (78/91) | Time: 10:06:39 | SolveLeafNode: 10423 [556, 5] | ActualLeaves: 3450659 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10314] merge: 0.0 [5156] [hits = 10386, size = 6188]
+Progress:  89.0% (81/91) | Time: 10:06:39 | SolveLeafNode: 10961 [538, 3] | ActualLeaves: 3451185 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10846] merge: 0.0 [5422] [hits = 10921, size = 6191]
+Progress:  92.3% (84/91) | Time: 10:06:39 | SolveLeafNode: 11325 [364, 3] | ActualLeaves: 3451541 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11206] merge: 0.0 [5602] [hits = 11282, size = 6194]
+Progress:  95.6% (87/91) | Time: 10:06:39 | SolveLeafNode: 11933 [608, 3] | ActualLeaves: 3452137 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11808] merge: 0.0 [5903] [hits = 11887, size = 6197]
+Progress:  98.9% (90/91) | Time: 10:06:39 | SolveLeafNode: 12377 [444, 3] | ActualLeaves: 3452573 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12248] merge: 0.0 [6123] [hits = 12328, size = 6200]
+
+ |   0.0 seconds | SolveLeafNode: 12605 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:39 | SolveLeafNode: 12607 [230, 1] | ActualLeaves: 3452797 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12474] merge: 0.0 [6236] [hits = 12557, size = 6201]
+Progress:   3.3% ( 3/91) | Time: 10:06:40 | SolveLeafNode: 57535 [44928, 0] | ActualLeaves: 3496473 (0.3s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[56816] merge: 0.1 [28377] [hits = 57485, size = 27444]
+Progress:   6.6% ( 6/91) | Time: 10:06:40 | SolveLeafNode: 69645 [12110, 0] | ActualLeaves: 3508219 (0.4s, 0.1s) gpu: (0.3s, 0.1) sub: 0.4[68756] merge: 0.1 [34343] [hits = 69595, size = 32950]
+Progress:   9.9% ( 9/91) | Time: 10:06:40 | SolveLeafNode: 69645 [0, 0] | ActualLeaves: 3508219 (0.4s, 0.0s) gpu: (0.3s, 0.0) sub: 0.4[68756] merge: 0.1 [34343] [hits = 69595, size = 32950]
+Progress:  13.2% (12/91) | Time: 10:06:40 | SolveLeafNode: 88411 [18766, 0] | ActualLeaves: 3526597 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.5[87386] merge: 0.1 [43652] [hits = 88361, size = 39577]
+Progress:  16.5% (15/91) | Time: 10:06:40 | SolveLeafNode: 98587 [10176, 0] | ActualLeaves: 3536461 (0.5s, 0.1s) gpu: (0.4s, 0.0) sub: 0.5[97438] merge: 0.1 [48676] [hits = 98537, size = 43904]
+Progress:  19.8% (18/91) | Time: 10:06:40 | SolveLeafNode: 126405 [27818, 0] | ActualLeaves: 3563421 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.7[124986] merge: 0.1 [62447] [hits = 126355, size = 54511]
+Progress:  23.1% (21/91) | Time: 10:06:41 | SolveLeafNode: 150359 [23954, 0] | ActualLeaves: 3586651 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.8[148806] merge: 0.1 [74354] [hits = 150309, size = 61767]
+Progress:  26.4% (24/91) | Time: 10:06:41 | SolveLeafNode: 169585 [19226, 0] | ActualLeaves: 3605265 (0.9s, 0.1s) gpu: (0.7s, 0.1) sub: 0.9[167816] merge: 0.2 [83859] [hits = 169535, size = 69012]
+Progress:  29.7% (27/91) | Time: 10:06:41 | SolveLeafNode: 194005 [24420, 0] | ActualLeaves: 3628931 (1.0s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[192036] merge: 0.2 [95969] [hits = 193955, size = 77113]
+Progress:  33.0% (30/91) | Time: 10:06:41 | SolveLeafNode: 200267 [6262, 0] | ActualLeaves: 3635013 (1.0s, 0.0s) gpu: (0.9s, 0.0) sub: 1.1[198278] merge: 0.2 [99088] [hits = 200217, size = 78616]
+Progress:  36.3% (33/91) | Time: 10:06:41 | SolveLeafNode: 207301 [7034, 0] | ActualLeaves: 3641839 (1.0s, 0.0s) gpu: (0.9s, 0.0) sub: 1.1[205264] merge: 0.2 [102581] [hits = 207251, size = 80480]
+Progress:  39.6% (36/91) | Time: 10:06:41 | SolveLeafNode: 215605 [8304, 0] | ActualLeaves: 3649911 (1.1s, 0.0s) gpu: (0.9s, 0.0) sub: 1.2[213492] merge: 0.2 [106689] [hits = 215555, size = 83255]
+Progress:  42.9% (39/91) | Time: 10:06:41 | SolveLeafNode: 240487 [24882, 0] | ActualLeaves: 3674023 (1.2s, 0.1s) gpu: (1.0s, 0.1) sub: 1.3[238176] merge: 0.2 [119028] [hits = 240437, size = 91805]
+Progress:  46.2% (42/91) | Time: 10:06:42 | SolveLeafNode: 267293 [26806, 0] | ActualLeaves: 3699995 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.4[264786] merge: 0.2 [132329] [hits = 267243, size = 101047]
+Progress:  49.5% (45/91) | Time: 10:06:42 | SolveLeafNode: 283215 [15922, 0] | ActualLeaves: 3715405 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.5[280586] merge: 0.3 [140229] [hits = 283165, size = 106362]
+Progress:  52.7% (48/91) | Time: 10:06:42 | SolveLeafNode: 307125 [23910, 0] | ActualLeaves: 3738567 (1.5s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[304388] merge: 0.3 [152123] [hits = 307075, size = 113704]
+Progress:  56.0% (51/91) | Time: 10:06:42 | SolveLeafNode: 321427 [14302, 0] | ActualLeaves: 3752419 (1.5s, 0.1s) gpu: (1.3s, 0.0) sub: 1.7[318654] merge: 0.3 [159253] [hits = 321377, size = 117800]
+Progress:  59.3% (54/91) | Time: 10:06:42 | SolveLeafNode: 336407 [14980, 0] | ActualLeaves: 3766953 (1.6s, 0.1s) gpu: (1.3s, 0.0) sub: 1.8[333652] merge: 0.3 [166749] [hits = 336357, size = 121945]
+Progress:  62.6% (57/91) | Time: 10:06:42 | SolveLeafNode: 336407 [0, 0] | ActualLeaves: 3766953 (1.6s, 0.0s) gpu: (1.3s, 0.0) sub: 1.8[333652] merge: 0.3 [166749] [hits = 336357, size = 121945]
+Progress:  65.9% (60/91) | Time: 10:06:42 | SolveLeafNode: 355533 [19126, 0] | ActualLeaves: 3785527 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[352740] merge: 0.3 [176292] [hits = 355483, size = 127016]
+Progress:  69.2% (63/91) | Time: 10:06:42 | SolveLeafNode: 367125 [11592, 0] | ActualLeaves: 3796739 (1.7s, 0.0s) gpu: (1.4s, 0.0) sub: 1.9[364374] merge: 0.3 [182106] [hits = 367075, size = 129762]
+Progress:  72.5% (66/91) | Time: 10:06:42 | SolveLeafNode: 367125 [0, 0] | ActualLeaves: 3796739 (1.7s, 0.0s) gpu: (1.4s, 0.0) sub: 1.9[364374] merge: 0.3 [182106] [hits = 367075, size = 129762]
+Progress:  75.8% (69/91) | Time: 10:06:43 | SolveLeafNode: 384032 [16907, 0] | ActualLeaves: 3813168 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.0[381362] merge: 0.4 [190591] [hits = 383982, size = 133699]
+Progress:  79.1% (72/91) | Time: 10:06:43 | SolveLeafNode: 396890 [12858, 0] | ActualLeaves: 3825586 (1.8s, 0.0s) gpu: (1.5s, 0.0) sub: 2.1[394482] merge: 0.4 [197147] [hits = 396840, size = 136139]
+Progress:  82.4% (75/91) | Time: 10:06:43 | SolveLeafNode: 412521 [15631, 0] | ActualLeaves: 3840671 (1.9s, 0.1s) gpu: (1.6s, 0.0) sub: 2.2[410082] merge: 0.4 [204936] [hits = 412471, size = 139841]
+Progress:  85.7% (78/91) | Time: 10:06:43 | SolveLeafNode: 427578 [15057, 0] | ActualLeaves: 3855264 (1.9s, 0.1s) gpu: (1.6s, 0.0) sub: 2.3[425224] merge: 0.4 [212501] [hits = 427528, size = 143475]
+Progress:  89.0% (81/91) | Time: 10:06:43 | SolveLeafNode: 437982 [10404, 0] | ActualLeaves: 3865248 (2.0s, 0.0s) gpu: (1.6s, 0.0) sub: 2.3[435698] merge: 0.4 [217734] [hits = 437932, size = 145051]
+Progress:  92.3% (84/91) | Time: 10:06:43 | SolveLeafNode: 445152 [7170, 0] | ActualLeaves: 3872164 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.4[442966] merge: 0.4 [221368] [hits = 445102, size = 146177]
+Progress:  95.6% (87/91) | Time: 10:06:43 | SolveLeafNode: 451044 [5892, 0] | ActualLeaves: 3877778 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.4[449146] merge: 0.4 [224457] [hits = 450994, size = 146718]
+Progress:  98.9% (90/91) | Time: 10:06:43 | SolveLeafNode: 452480 [1436, 0] | ActualLeaves: 3879064 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.4[450872] merge: 0.4 [225320] [hits = 452430, size = 146779]
+
+ |   4.0 seconds | SolveLeafNode: 452726 
+Total time elapsed: 4.0
+	Terminal time: 0.0
+	Merging time: 0.4
+	LB Merging time: 0.0
+	UB Substracting time: 2.4
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.6s over 455079 calls, avg front 15.2 points
+UB subtracting: 451286 calls, 0 trivial (copy UB), 451286 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 11.1 max 74
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 61.2
+Merge index: 223853 of 227615 merges, 59913308 of 61661750 candidates rejected by it (4132 merges skipping runs: 5610525 index queries)
+Merge live: 223853 merges (223853 dense index), 1748442 candidates accepted, 1477307 into the UB, 1470017 into the solutions
+ Depth-1 batches: 3539, leaves prefetched: 148449
+   prefetch host: prep 0.33s (0 batches on 24 threads), gpu calls (wall) 1.69s, build 0.00s
+   prefetch device: sums 0.87s, fronts 0.74s over 3539 batches (0.45 ms/batch)
+   prefetch children: 148449 computed, 1718 duplicates dropped, 2252243 front points, 9442217 buckets
+   leaf cache hits: 455029 in 0.12s
+ Leaf keys by branch (leaves of 256+ instances): 326 of 455029 cache hits, 91 leaves registered
+ Look-ahead: 120 depth-2 nodes (0.01s), 6200 children queued, 0 dropped, 6186 batched by the worker; search's depth-1 nodes: 5262 done ahead, 196 waited for (0.09s), 14 taken from the queue, 0 not queued
+ Sibling subtraction: 2961 splits, 115 parent passes; summed 0.2M leaf instances vs 0.5M directly (30.6%)
+  * 305 solutions in 4.00 s: lightgbm/f8/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.0965       0.0260       0.1225       0.0960       0.0625       0.1585      
+2      #1     3       6       0.1075       0.0162       0.1238       0.1014       0.0625       0.1639      
+3      #2     3       7       0.0947       0.0292       0.1239       0.0955       0.0625       0.1580      
+4      #3     3       6       0.1047       0.0195       0.1241       0.1014       0.0625       0.1639      
+5      #4     3       6       0.1030       0.0227       0.1257       0.1012       0.0625       0.1637      
+6      #5     3       7       0.0937       0.0325       0.1262       0.0931       0.0625       0.1556      
+7      #6     3       7       0.1135       0.0130       0.1265       0.1120       0.0625       0.1745      
+8      #7     3       7       0.0922       0.0357       0.1279       0.0912       0.0625       0.1537      
+9      #8     3       7       0.0915       0.0390       0.1304       0.0915       0.0938       0.1852      
+10     #9     3       6       0.1222       0.0097       0.1319       0.1117       0.0625       0.1742      
+
+================================================================================
+K-FOLD TRAINING, fold 9 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 9
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 9/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 9 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.09
+   Train accuracy    : 0.957778
+   Test accuracy     : 0.650000
+   Test precision    : 0.424242
+   Test recall       : 0.466667
+   Test F1 score     : 0.444444
+   Train predicted=1 : 300
+   Test predicted=1  : 33
+
+================================================================================
+### TRAINING COMPLETE - fold 9
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f9
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 333  Features: 40  Actions: 97,417 (91 single)
+   Entries: 32,439,861  Cache size: 0.15 GB
+   GPU free: 22.7 GB -> batch 381 instances (37,115,877 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,334 distinct costs, 61.9 MB
+
+    Deny Branch On Features:
+     Count:          20 features
+  * Denying branching on 20 features: 4,5,6,7,8,32,33,34,44,48,52,54,55,56,61,63,64,65,83,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 333 instances x 97417 actions
+   Packed GPU cache from cache.py: 5334 distinct cost values (double table), 61.9 MB
+   Exact sums: on (fixed point 2^-47, 47-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (6 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 334)
+   Train data : 300 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:44 | SolveLeafNode: 3 [-452477, -49] | ActualLeaves: 3879257 (0.0s, -2.0s) gpu: (0.0s, -1.7) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:44 | SolveLeafNode: 709 [706, 4] | ActualLeaves: 3879951 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[700] merge: 0.0 [349] [hits = 704, size = 640]
+Progress:   6.6% ( 6/91) | Time: 10:06:44 | SolveLeafNode: 919 [210, 1] | ActualLeaves: 3880157 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[908] merge: 0.0 [453] [hits = 913, size = 819]
+Progress:   9.9% ( 9/91) | Time: 10:06:44 | SolveLeafNode: 919 [0, 0] | ActualLeaves: 3880157 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[908] merge: 0.0 [453] [hits = 913, size = 819]
+Progress:  13.2% (12/91) | Time: 10:06:44 | SolveLeafNode: 1369 [450, 2] | ActualLeaves: 3880595 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1352] merge: 0.0 [675] [hits = 1361, size = 1473]
+Progress:  16.5% (15/91) | Time: 10:06:44 | SolveLeafNode: 1569 [200, 0] | ActualLeaves: 3880791 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1550] merge: 0.0 [774] [hits = 1561, size = 1801]
+Progress:  19.8% (18/91) | Time: 10:06:44 | SolveLeafNode: 1983 [414, 0] | ActualLeaves: 3881197 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1960] merge: 0.0 [979] [hits = 1975, size = 2190]
+Progress:  23.1% (21/91) | Time: 10:06:44 | SolveLeafNode: 2403 [420, 0] | ActualLeaves: 3881609 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2378] merge: 0.0 [1188] [hits = 2395, size = 2661]
+Progress:  26.4% (24/91) | Time: 10:06:44 | SolveLeafNode: 2815 [412, 0] | ActualLeaves: 3882013 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2786] merge: 0.0 [1392] [hits = 2807, size = 2998]
+Progress:  29.7% (27/91) | Time: 10:06:44 | SolveLeafNode: 3395 [580, 1] | ActualLeaves: 3882581 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3360] merge: 0.0 [1679] [hits = 3386, size = 3769]
+Progress:  33.0% (30/91) | Time: 10:06:44 | SolveLeafNode: 3897 [502, 3] | ActualLeaves: 3883071 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3856] merge: 0.0 [1927] [hits = 3885, size = 4442]
+Progress:  36.3% (33/91) | Time: 10:06:44 | SolveLeafNode: 4229 [332, 2] | ActualLeaves: 3883395 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4184] merge: 0.0 [2091] [hits = 4215, size = 4840]
+Progress:  39.6% (36/91) | Time: 10:06:44 | SolveLeafNode: 4387 [158, 1] | ActualLeaves: 3883549 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4340] merge: 0.0 [2169] [hits = 4372, size = 5076]
+Progress:  42.9% (39/91) | Time: 10:06:44 | SolveLeafNode: 4991 [604, 0] | ActualLeaves: 3884141 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4938] merge: 0.0 [2468] [hits = 4976, size = 5563]
+Progress:  46.2% (42/91) | Time: 10:06:44 | SolveLeafNode: 5649 [658, 0] | ActualLeaves: 3884787 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5590] merge: 0.0 [2794] [hits = 5634, size = 6066]
+Progress:  49.5% (45/91) | Time: 10:06:44 | SolveLeafNode: 6051 [402, 1] | ActualLeaves: 3885181 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5988] merge: 0.0 [2993] [hits = 6035, size = 6279]
+Progress:  52.7% (48/91) | Time: 10:06:44 | SolveLeafNode: 6731 [680, 2] | ActualLeaves: 3885849 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6662] merge: 0.0 [3329] [hits = 6713, size = 6381]
+Progress:  56.0% (51/91) | Time: 10:06:44 | SolveLeafNode: 7181 [450, 1] | ActualLeaves: 3886291 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7108] merge: 0.0 [3552] [hits = 7162, size = 6382]
+Progress:  59.3% (54/91) | Time: 10:06:44 | SolveLeafNode: 7669 [488, 2] | ActualLeaves: 3886771 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7592] merge: 0.0 [3794] [hits = 7648, size = 6384]
+Progress:  62.6% (57/91) | Time: 10:06:44 | SolveLeafNode: 7669 [0, 0] | ActualLeaves: 3886771 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7592] merge: 0.0 [3794] [hits = 7648, size = 6384]
+Progress:  65.9% (60/91) | Time: 10:06:44 | SolveLeafNode: 8245 [576, 3] | ActualLeaves: 3887335 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[8162] merge: 0.0 [4079] [hits = 8221, size = 6387]
+Progress:  69.2% (63/91) | Time: 10:06:44 | SolveLeafNode: 8681 [436, 2] | ActualLeaves: 3887763 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8594] merge: 0.0 [4295] [hits = 8655, size = 6389]
+Progress:  72.5% (66/91) | Time: 10:06:44 | SolveLeafNode: 8681 [0, 0] | ActualLeaves: 3887763 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8594] merge: 0.0 [4295] [hits = 8655, size = 6389]
+Progress:  75.8% (69/91) | Time: 10:06:44 | SolveLeafNode: 9269 [588, 3] | ActualLeaves: 3888339 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9176] merge: 0.0 [4585] [hits = 9240, size = 6392]
+Progress:  79.1% (72/91) | Time: 10:06:44 | SolveLeafNode: 10009 [740, 2] | ActualLeaves: 3889067 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9910] merge: 0.0 [4952] [hits = 9978, size = 6394]
+Progress:  82.4% (75/91) | Time: 10:06:44 | SolveLeafNode: 10551 [542, 3] | ActualLeaves: 3889597 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10446] merge: 0.0 [5219] [hits = 10517, size = 6397]
+Progress:  85.7% (78/91) | Time: 10:06:44 | SolveLeafNode: 11129 [578, 5] | ActualLeaves: 3890163 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11018] merge: 0.0 [5505] [hits = 11090, size = 6402]
+Progress:  89.0% (81/91) | Time: 10:06:44 | SolveLeafNode: 11697 [568, 3] | ActualLeaves: 3890719 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11580] merge: 0.0 [5786] [hits = 11655, size = 6405]
+Progress:  92.3% (84/91) | Time: 10:06:44 | SolveLeafNode: 12063 [366, 3] | ActualLeaves: 3891077 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11942] merge: 0.0 [5967] [hits = 12018, size = 6408]
+Progress:  95.6% (87/91) | Time: 10:06:44 | SolveLeafNode: 12687 [624, 3] | ActualLeaves: 3891689 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12560] merge: 0.0 [6276] [hits = 12639, size = 6411]
+Progress:  98.9% (90/91) | Time: 10:06:44 | SolveLeafNode: 13143 [456, 3] | ActualLeaves: 3892137 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13012] merge: 0.0 [6502] [hits = 13092, size = 6414]
+
+ |   0.0 seconds | SolveLeafNode: 13385 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:44 | SolveLeafNode: 13387 [244, 1] | ActualLeaves: 3892375 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13252] merge: 0.0 [6622] [hits = 13335, size = 6415]
+Progress:   3.3% ( 3/91) | Time: 10:06:45 | SolveLeafNode: 60367 [46980, 0] | ActualLeaves: 3938063 (0.4s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[59640] merge: 0.1 [29797] [hits = 60315, size = 28167]
+Progress:   6.6% ( 6/91) | Time: 10:06:45 | SolveLeafNode: 72879 [12512, 0] | ActualLeaves: 3950197 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[71982] merge: 0.1 [35961] [hits = 72827, size = 33695]
+Progress:   9.9% ( 9/91) | Time: 10:06:45 | SolveLeafNode: 72879 [0, 0] | ActualLeaves: 3950197 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[71982] merge: 0.1 [35961] [hits = 72827, size = 33695]
+Progress:  13.2% (12/91) | Time: 10:06:45 | SolveLeafNode: 102378 [29499, 0] | ActualLeaves: 3979110 (0.5s, 0.1s) gpu: (0.5s, 0.1) sub: 0.6[101288] merge: 0.1 [50612] [hits = 102326, size = 43598]
+Progress:  16.5% (15/91) | Time: 10:06:45 | SolveLeafNode: 113304 [10926, 0] | ActualLeaves: 3989712 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[112088] merge: 0.1 [56011] [hits = 113252, size = 48150]
+Progress:  19.8% (18/91) | Time: 10:06:45 | SolveLeafNode: 135564 [22260, 0] | ActualLeaves: 4011312 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.7[134098] merge: 0.1 [67010] [hits = 135512, size = 57295]
+Progress:  23.1% (21/91) | Time: 10:06:45 | SolveLeafNode: 154588 [19024, 0] | ActualLeaves: 4029778 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.8[152982] merge: 0.2 [76452] [hits = 154536, size = 63678]
+Progress:  26.4% (24/91) | Time: 10:06:46 | SolveLeafNode: 174830 [20242, 0] | ActualLeaves: 4049392 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[173004] merge: 0.2 [86461] [hits = 174778, size = 71421]
+Progress:  29.7% (27/91) | Time: 10:06:46 | SolveLeafNode: 199980 [25150, 0] | ActualLeaves: 4073762 (1.0s, 0.1s) gpu: (0.9s, 0.1) sub: 1.1[197948] merge: 0.2 [98929] [hits = 199928, size = 79775]
+Progress:  33.0% (30/91) | Time: 10:06:46 | SolveLeafNode: 216444 [16464, 0] | ActualLeaves: 4089730 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[214412] merge: 0.2 [107160] [hits = 216392, size = 83355]
+Progress:  36.3% (33/91) | Time: 10:06:46 | SolveLeafNode: 227882 [11438, 0] | ActualLeaves: 4100812 (1.1s, 0.1s) gpu: (1.0s, 0.0) sub: 1.3[225822] merge: 0.2 [112865] [hits = 227830, size = 85943]
+Progress:  39.6% (36/91) | Time: 10:06:46 | SolveLeafNode: 236290 [8408, 0] | ActualLeaves: 4108998 (1.2s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[234164] merge: 0.2 [117036] [hits = 236238, size = 88638]
+Progress:  42.9% (39/91) | Time: 10:06:47 | SolveLeafNode: 262144 [25854, 0] | ActualLeaves: 4134058 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.5[259822] merge: 0.3 [129860] [hits = 262092, size = 97406]
+Progress:  46.2% (42/91) | Time: 10:06:47 | SolveLeafNode: 290058 [27914, 0] | ActualLeaves: 4161112 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[287528] merge: 0.3 [143707] [hits = 290006, size = 106956]
+Progress:  49.5% (45/91) | Time: 10:06:47 | SolveLeafNode: 306268 [16210, 0] | ActualLeaves: 4176810 (1.5s, 0.1s) gpu: (1.2s, 0.1) sub: 1.7[303624] merge: 0.3 [151754] [hits = 306216, size = 112134]
+Progress:  52.7% (48/91) | Time: 10:06:47 | SolveLeafNode: 331524 [25256, 0] | ActualLeaves: 4201302 (1.6s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[328790] merge: 0.3 [164333] [hits = 331472, size = 119801]
+Progress:  56.0% (51/91) | Time: 10:06:47 | SolveLeafNode: 346512 [14988, 0] | ActualLeaves: 4215832 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[343766] merge: 0.3 [171816] [hits = 346460, size = 124018]
+Progress:  59.3% (54/91) | Time: 10:06:47 | SolveLeafNode: 361926 [15414, 0] | ActualLeaves: 4230792 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.0[359210] merge: 0.4 [179528] [hits = 361874, size = 128235]
+Progress:  62.6% (57/91) | Time: 10:06:47 | SolveLeafNode: 361926 [0, 0] | ActualLeaves: 4230792 (1.7s, 0.0s) gpu: (1.4s, 0.0) sub: 2.0[359210] merge: 0.4 [179528] [hits = 361874, size = 128235]
+Progress:  65.9% (60/91) | Time: 10:06:48 | SolveLeafNode: 380632 [18706, 0] | ActualLeaves: 4248936 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[377886] merge: 0.4 [188863] [hits = 380580, size = 133077]
+Progress:  69.2% (63/91) | Time: 10:06:48 | SolveLeafNode: 392658 [12026, 0] | ActualLeaves: 4260578 (1.8s, 0.0s) gpu: (1.5s, 0.0) sub: 2.2[389960] merge: 0.4 [194895] [hits = 392606, size = 135941]
+Progress:  72.5% (66/91) | Time: 10:06:48 | SolveLeafNode: 392658 [0, 0] | ActualLeaves: 4260578 (1.8s, 0.0s) gpu: (1.5s, 0.0) sub: 2.2[389960] merge: 0.4 [194895] [hits = 392606, size = 135941]
+Progress:  75.8% (69/91) | Time: 10:06:48 | SolveLeafNode: 410475 [17817, 0] | ActualLeaves: 4277903 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.3[407866] merge: 0.4 [203846] [hits = 410423, size = 140112]
+Progress:  79.1% (72/91) | Time: 10:06:48 | SolveLeafNode: 424081 [13606, 0] | ActualLeaves: 4291037 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.3[421734] merge: 0.4 [210779] [hits = 424029, size = 142642]
+Progress:  82.4% (75/91) | Time: 10:06:48 | SolveLeafNode: 439288 [15207, 0] | ActualLeaves: 4305726 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.4[436958] merge: 0.4 [218390] [hits = 439236, size = 145889]
+Progress:  85.7% (78/91) | Time: 10:06:48 | SolveLeafNode: 453961 [14673, 0] | ActualLeaves: 4319939 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.5[451742] merge: 0.5 [225779] [hits = 453909, size = 149256]
+Progress:  89.0% (81/91) | Time: 10:06:48 | SolveLeafNode: 464355 [10394, 0] | ActualLeaves: 4329815 (2.1s, 0.0s) gpu: (1.7s, 0.0) sub: 2.5[462180] merge: 0.5 [230997] [hits = 464303, size = 150751]
+Progress:  92.3% (84/91) | Time: 10:06:48 | SolveLeafNode: 472526 [8171, 0] | ActualLeaves: 4337706 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[470432] merge: 0.5 [235121] [hits = 472474, size = 152202]
+Progress:  95.6% (87/91) | Time: 10:06:48 | SolveLeafNode: 479214 [6688, 0] | ActualLeaves: 4344094 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[477408] merge: 0.5 [238609] [hits = 479162, size = 152862]
+Progress:  98.9% (90/91) | Time: 10:06:48 | SolveLeafNode: 480804 [1590, 0] | ActualLeaves: 4345528 (2.1s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[479294] merge: 0.5 [239552] [hits = 480752, size = 152926]
+
+ |   4.0 seconds | SolveLeafNode: 481038 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.5
+	LB Merging time: 0.0
+	UB Substracting time: 2.6
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.7s over 483340 calls, avg front 16.2 points
+UB subtracting: 479698 calls, 0 trivial (copy UB), 479698 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.3 max 12
+	corners     avg 11.0 max 81
+	updated UB  avg 10.7 max 12
+	corner merge pairs avg 60.4
+Merge index: 238304 of 241801 merges, 71028754 of 73050094 candidates rejected by it (4614 merges skipping runs: 6082521 index queries)
+Merge live: 238304 merges (238304 dense index), 2021340 candidates accepted, 1705632 into the UB, 1699608 into the solutions
+ Depth-1 batches: 3690, leaves prefetched: 156013
+   prefetch host: prep 0.34s (0 batches on 24 threads), gpu calls (wall) 1.79s, build 0.00s
+   prefetch device: sums 0.93s, fronts 0.76s over 3690 batches (0.46 ms/batch)
+   prefetch children: 156013 computed, 3138 duplicates dropped, 2519549 front points, 9757597 buckets
+   leaf cache hits: 483288 in 0.13s
+ Leaf keys by branch (leaves of 256+ instances): 182 of 483288 cache hits, 58 leaves registered
+ Look-ahead: 124 depth-2 nodes (0.01s), 6414 children queued, 0 dropped, 6397 batched by the worker; search's depth-1 nodes: 5461 done ahead, 202 waited for (0.08s), 17 taken from the queue, 0 not queued
+ Sibling subtraction: 3057 splits, 118 parent passes; summed 0.2M leaf instances vs 0.5M directly (30.6%)
+  * 299 solutions in 5.00 s: lightgbm/f9/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       7       0.1165       0.0267       0.1432       0.1216       0.0606       0.1822      
+2      #1     3       7       0.1132       0.0300       0.1432       0.1210       0.0606       0.1816      
+3      #2     3       7       0.1105       0.0333       0.1438       0.1194       0.0606       0.1800      
+4      #3     3       7       0.1079       0.0367       0.1446       0.1370       0.0909       0.2279      
+5      #4     3       7       0.1215       0.0233       0.1448       0.1299       0.0909       0.2208      
+6      #5     3       7       0.1256       0.0200       0.1456       0.1485       0.0909       0.2394      
+7      #6     3       7       0.1003       0.0467       0.1470       0.1228       0.1212       0.2440      
+8      #7     3       7       0.1071       0.0400       0.1471       0.1384       0.1212       0.2596      
+9      #8     3       7       0.1307       0.0167       0.1473       0.1491       0.0606       0.2098      
+10     #9     3       7       0.1043       0.0433       0.1476       0.1185       0.1212       0.2397      
+
+================================================================================
+K-FOLD TRAINING, fold 10 of 10 splits
+================================================================================
+
+Dataset : german
+Model     : lightgbm
+Fold      : 10
+Data file : results/sogar/german/german.csv
+
+Data shape         : (1000, 41)
+Target column      : GoodCustomer
+Class distribution : {0: 700, 1: 300}
+
+============================================================
+FOLD 10/10
+============================================================
+
+Training lightgbm model...
+
+   Fold              : 10 from 10
+   Model             : lightgbm
+   Dataset           : german (1000 x 40)
+   Target            : GoodCustomer (0 = 700, 1 = 300)
+   Train size        : 900 (90.0%)
+   Test size         : 100 (10.0%)
+   Fold time (s)     : 0.09
+   Train accuracy    : 0.950000
+   Test accuracy     : 0.750000
+   Test precision    : 0.586207
+   Test recall       : 0.566667
+   Test F1 score     : 0.576271
+   Train predicted=1 : 311
+   Test predicted=1  : 29
+
+================================================================================
+### TRAINING COMPLETE - fold 10
+================================================================================
+
+Results saved in: results/sogar/german/lightgbm/f10
+Contains:
+  - trained_model.(json|txt|pt|zip) - xgboost|lightgbm|dnn|tabnet
+  - train_data.csv
+  - train_instances_predicted_1.csv - for debug
+  - test_instances_predicted_1.csv - for debug
+  - concatenated_instances.csv - train + test predicted 1 streed format to create prediction_cache.bin from cache.py
+  - train_instances_predicted_1_streed.csv - used by STREED
+  - test_instances_predicted_1_streed.csv - used by STREED
+  - train.log
+  - train_metrics.json
+   Instances: 340  Features: 40  Actions: 97,417 (91 single)
+   Entries: 33,121,780  Cache size: 0.15 GB
+   GPU free: 22.8 GB -> batch 382 instances (37,213,294 rows)
+   Progress: 100%
+  * kept on the GPU in 0.4s: packed, 5,295 distinct costs, 63.2 MB
+
+    Deny Branch On Features:
+     Count:          19 features
+  * Denying branching on 19 features: 4,5,6,7,8,9,32,33,34,44,48,52,54,55,56,61,63,65,88
+  * Calling STreeD in-process (cstreed)
+
+ Using the cost-prediction cache on the GPU from cache.py: 340 instances x 97417 actions
+   Packed GPU cache from cache.py: 5295 distinct cost values (double table), 63.2 MB
+   Exact sums: on (fixed point 2^-49, 49-bit costs split at bit 55), depth-1 nodes batched
+   Depth-1 tensor cores: on (7 cost limbs + flip)
+   GPU Pareto ready (max flip per entry 1, bucket capacity 341)
+   Train data : 311 instances, 91 features
+Search d (_max_depth) =  2 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:49 | SolveLeafNode: 3 [-480801, -51] | ActualLeaves: 4345694 (0.0s, -2.1s) gpu: (0.0s, -1.8) sub: 0.0[0] merge: 0.0 [0] [hits = 2, size = 1]
+Progress:   3.3% ( 3/91) | Time: 10:06:49 | SolveLeafNode: 699 [696, 3] | ActualLeaves: 4346378 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[690] merge: 0.0 [345] [hits = 695, size = 810]
+Progress:   6.6% ( 6/91) | Time: 10:06:49 | SolveLeafNode: 903 [204, 1] | ActualLeaves: 4346578 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[892] merge: 0.0 [446] [hits = 898, size = 1051]
+Progress:   9.9% ( 9/91) | Time: 10:06:49 | SolveLeafNode: 903 [0, 0] | ActualLeaves: 4346578 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[892] merge: 0.0 [446] [hits = 898, size = 1051]
+Progress:  13.2% (12/91) | Time: 10:06:49 | SolveLeafNode: 1203 [300, 2] | ActualLeaves: 4346870 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1188] merge: 0.0 [594] [hits = 1196, size = 1629]
+Progress:  16.5% (15/91) | Time: 10:06:49 | SolveLeafNode: 1405 [202, 0] | ActualLeaves: 4347068 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1388] merge: 0.0 [694] [hits = 1398, size = 1718]
+Progress:  19.8% (18/91) | Time: 10:06:49 | SolveLeafNode: 2019 [614, 0] | ActualLeaves: 4347670 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[1996] merge: 0.0 [998] [hits = 2012, size = 2505]
+Progress:  23.1% (21/91) | Time: 10:06:49 | SolveLeafNode: 2645 [626, 0] | ActualLeaves: 4348284 (0.0s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[2616] merge: 0.0 [1308] [hits = 2638, size = 3048]
+Progress:  26.4% (24/91) | Time: 10:06:49 | SolveLeafNode: 3045 [400, 0] | ActualLeaves: 4348676 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3012] merge: 0.0 [1506] [hits = 3038, size = 3555]
+Progress:  29.7% (27/91) | Time: 10:06:49 | SolveLeafNode: 3413 [368, 1] | ActualLeaves: 4349036 (0.1s, 0.0s) gpu: (0.0s, 0.0) sub: 0.0[3378] merge: 0.0 [1689] [hits = 3405, size = 4030]
+Progress:  33.0% (30/91) | Time: 10:06:49 | SolveLeafNode: 3923 [510, 3] | ActualLeaves: 4349534 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[3882] merge: 0.0 [1941] [hits = 3912, size = 4753]
+Progress:  36.3% (33/91) | Time: 10:06:49 | SolveLeafNode: 4087 [164, 1] | ActualLeaves: 4349694 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4044] merge: 0.0 [2022] [hits = 4075, size = 5006]
+Progress:  39.6% (36/91) | Time: 10:06:49 | SolveLeafNode: 4249 [162, 1] | ActualLeaves: 4349852 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4204] merge: 0.0 [2102] [hits = 4236, size = 5093]
+Progress:  42.9% (39/91) | Time: 10:06:49 | SolveLeafNode: 4853 [604, 0] | ActualLeaves: 4350444 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[4802] merge: 0.0 [2401] [hits = 4840, size = 5600]
+Progress:  46.2% (42/91) | Time: 10:06:49 | SolveLeafNode: 5501 [648, 0] | ActualLeaves: 4351080 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5444] merge: 0.0 [2722] [hits = 5488, size = 6100]
+Progress:  49.5% (45/91) | Time: 10:06:49 | SolveLeafNode: 5909 [408, 1] | ActualLeaves: 4351480 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[5848] merge: 0.0 [2924] [hits = 5895, size = 6468]
+Progress:  52.7% (48/91) | Time: 10:06:49 | SolveLeafNode: 6573 [664, 2] | ActualLeaves: 4352132 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6506] merge: 0.0 [3253] [hits = 6557, size = 6512]
+Progress:  56.0% (51/91) | Time: 10:06:49 | SolveLeafNode: 7007 [434, 1] | ActualLeaves: 4352558 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[6936] merge: 0.0 [3468] [hits = 6990, size = 6513]
+Progress:  59.3% (54/91) | Time: 10:06:49 | SolveLeafNode: 7493 [486, 3] | ActualLeaves: 4353036 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7418] merge: 0.0 [3709] [hits = 7473, size = 6516]
+Progress:  62.6% (57/91) | Time: 10:06:49 | SolveLeafNode: 7493 [0, 0] | ActualLeaves: 4353036 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7418] merge: 0.0 [3709] [hits = 7473, size = 6516]
+Progress:  65.9% (60/91) | Time: 10:06:49 | SolveLeafNode: 8053 [560, 3] | ActualLeaves: 4353584 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.0[7972] merge: 0.0 [3986] [hits = 8030, size = 6519]
+Progress:  69.2% (63/91) | Time: 10:06:49 | SolveLeafNode: 8493 [440, 2] | ActualLeaves: 4354016 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8408] merge: 0.0 [4204] [hits = 8468, size = 6521]
+Progress:  72.5% (66/91) | Time: 10:06:49 | SolveLeafNode: 8631 [138, 1] | ActualLeaves: 4354150 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[8544] merge: 0.0 [4272] [hits = 8605, size = 6522]
+Progress:  75.8% (69/91) | Time: 10:06:49 | SolveLeafNode: 9221 [590, 3] | ActualLeaves: 4354728 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9128] merge: 0.0 [4564] [hits = 9192, size = 6525]
+Progress:  79.1% (72/91) | Time: 10:06:49 | SolveLeafNode: 9947 [726, 2] | ActualLeaves: 4355442 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[9848] merge: 0.0 [4924] [hits = 9916, size = 6527]
+Progress:  82.4% (75/91) | Time: 10:06:49 | SolveLeafNode: 10505 [558, 3] | ActualLeaves: 4355988 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10400] merge: 0.0 [5200] [hits = 10471, size = 6530]
+Progress:  85.7% (78/91) | Time: 10:06:49 | SolveLeafNode: 11079 [574, 4] | ActualLeaves: 4356550 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[10968] merge: 0.0 [5484] [hits = 11041, size = 6534]
+Progress:  89.0% (81/91) | Time: 10:06:49 | SolveLeafNode: 11649 [570, 3] | ActualLeaves: 4357108 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[11532] merge: 0.0 [5766] [hits = 11608, size = 6537]
+Progress:  92.3% (84/91) | Time: 10:06:49 | SolveLeafNode: 12149 [500, 3] | ActualLeaves: 4357596 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12026] merge: 0.0 [6013] [hits = 12105, size = 6540]
+Progress:  95.6% (87/91) | Time: 10:06:49 | SolveLeafNode: 12773 [624, 3] | ActualLeaves: 4358208 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[12644] merge: 0.0 [6322] [hits = 12726, size = 6543]
+Progress:  98.9% (90/91) | Time: 10:06:49 | SolveLeafNode: 13239 [466, 3] | ActualLeaves: 4358666 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13106] merge: 0.0 [6553] [hits = 13189, size = 6546]
+
+ |   0.0 seconds | SolveLeafNode: 13477 
+Search d (_max_depth) =  3 | 
+Progress:   0.0% ( 0/91) | Time: 10:06:49 | SolveLeafNode: 13479 [240, 1] | ActualLeaves: 4358900 (0.1s, 0.0s) gpu: (0.1s, 0.0) sub: 0.1[13342] merge: 0.0 [6670] [hits = 13428, size = 6547]
+Progress:   3.3% ( 3/91) | Time: 10:06:50 | SolveLeafNode: 60269 [46790, 0] | ActualLeaves: 4404416 (0.3s, 0.2s) gpu: (0.3s, 0.2) sub: 0.3[59548] merge: 0.1 [29762] [hits = 60218, size = 28188]
+Progress:   6.6% ( 6/91) | Time: 10:06:50 | SolveLeafNode: 72633 [12364, 0] | ActualLeaves: 4416410 (0.4s, 0.1s) gpu: (0.4s, 0.1) sub: 0.4[71744] merge: 0.1 [35855] [hits = 72582, size = 33596]
+Progress:   9.9% ( 9/91) | Time: 10:06:50 | SolveLeafNode: 72633 [0, 0] | ActualLeaves: 4416410 (0.4s, 0.0s) gpu: (0.4s, 0.0) sub: 0.4[71744] merge: 0.1 [35855] [hits = 72582, size = 33596]
+Progress:  13.2% (12/91) | Time: 10:06:50 | SolveLeafNode: 92777 [20144, 0] | ActualLeaves: 4436142 (0.5s, 0.1s) gpu: (0.4s, 0.1) sub: 0.5[91742] merge: 0.1 [45851] [hits = 92726, size = 40783]
+Progress:  16.5% (15/91) | Time: 10:06:50 | SolveLeafNode: 103777 [11000, 0] | ActualLeaves: 4446812 (0.6s, 0.1s) gpu: (0.5s, 0.0) sub: 0.6[102612] merge: 0.1 [51282] [hits = 103726, size = 45434]
+Progress:  19.8% (18/91) | Time: 10:06:50 | SolveLeafNode: 133321 [29544, 0] | ActualLeaves: 4475478 (0.7s, 0.1s) gpu: (0.6s, 0.1) sub: 0.7[131886] merge: 0.1 [65910] [hits = 133270, size = 56527]
+Progress:  23.1% (21/91) | Time: 10:06:51 | SolveLeafNode: 159015 [25694, 0] | ActualLeaves: 4500418 (0.8s, 0.1s) gpu: (0.7s, 0.1) sub: 0.9[157446] merge: 0.2 [78687] [hits = 158964, size = 64386]
+Progress:  26.4% (24/91) | Time: 10:06:51 | SolveLeafNode: 178289 [19274, 0] | ActualLeaves: 4519098 (0.9s, 0.1s) gpu: (0.8s, 0.1) sub: 1.0[176522] merge: 0.2 [88224] [hits = 178238, size = 71512]
+Progress:  29.7% (27/91) | Time: 10:06:51 | SolveLeafNode: 195843 [17554, 0] | ActualLeaves: 4536114 (1.0s, 0.1s) gpu: (0.9s, 0.1) sub: 1.1[193904] merge: 0.2 [96913] [hits = 195792, size = 77960]
+Progress:  33.0% (30/91) | Time: 10:06:51 | SolveLeafNode: 213569 [17726, 0] | ActualLeaves: 4553300 (1.1s, 0.1s) gpu: (0.9s, 0.1) sub: 1.2[211594] merge: 0.2 [105755] [hits = 213518, size = 82094]
+Progress:  36.3% (33/91) | Time: 10:06:51 | SolveLeafNode: 220743 [7174, 0] | ActualLeaves: 4560262 (1.1s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[218718] merge: 0.2 [109316] [hits = 220692, size = 83936]
+Progress:  39.6% (36/91) | Time: 10:06:51 | SolveLeafNode: 229563 [8820, 0] | ActualLeaves: 4568848 (1.2s, 0.0s) gpu: (1.0s, 0.0) sub: 1.3[227464] merge: 0.2 [113685] [hits = 229512, size = 86834]
+Progress:  42.9% (39/91) | Time: 10:06:52 | SolveLeafNode: 255367 [25804, 0] | ActualLeaves: 4593876 (1.3s, 0.1s) gpu: (1.1s, 0.1) sub: 1.4[253090] merge: 0.3 [126491] [hits = 255316, size = 95429]
+Progress:  46.2% (42/91) | Time: 10:06:52 | SolveLeafNode: 282813 [27446, 0] | ActualLeaves: 4620492 (1.4s, 0.1s) gpu: (1.2s, 0.1) sub: 1.6[280348] merge: 0.3 [140118] [hits = 282762, size = 104744]
+Progress:  49.5% (45/91) | Time: 10:06:52 | SolveLeafNode: 299217 [16404, 0] | ActualLeaves: 4636374 (1.5s, 0.1s) gpu: (1.2s, 0.1) sub: 1.7[296634] merge: 0.3 [148257] [hits = 299166, size = 110068]
+Progress:  52.7% (48/91) | Time: 10:06:52 | SolveLeafNode: 323895 [24678, 0] | ActualLeaves: 4660304 (1.6s, 0.1s) gpu: (1.3s, 0.1) sub: 1.8[321222] merge: 0.3 [160537] [hits = 323844, size = 117425]
+Progress:  56.0% (51/91) | Time: 10:06:52 | SolveLeafNode: 338875 [14980, 0] | ActualLeaves: 4674818 (1.6s, 0.1s) gpu: (1.4s, 0.1) sub: 1.9[336166] merge: 0.3 [167995] [hits = 338824, size = 121663]
+Progress:  59.3% (54/91) | Time: 10:06:53 | SolveLeafNode: 354511 [15636, 0] | ActualLeaves: 4690000 (1.7s, 0.1s) gpu: (1.4s, 0.1) sub: 2.0[351830] merge: 0.4 [175816] [hits = 354460, size = 125856]
+Progress:  62.6% (57/91) | Time: 10:06:53 | SolveLeafNode: 354511 [0, 0] | ActualLeaves: 4690000 (1.7s, 0.0s) gpu: (1.4s, 0.0) sub: 2.0[351830] merge: 0.4 [175816] [hits = 354460, size = 125856]
+Progress:  65.9% (60/91) | Time: 10:06:53 | SolveLeafNode: 374947 [20436, 0] | ActualLeaves: 4709840 (1.8s, 0.1s) gpu: (1.5s, 0.1) sub: 2.1[372208] merge: 0.4 [185992] [hits = 374896, size = 131581]
+Progress:  69.2% (63/91) | Time: 10:06:53 | SolveLeafNode: 387551 [12604, 0] | ActualLeaves: 4722048 (1.8s, 0.1s) gpu: (1.5s, 0.0) sub: 2.2[384852] merge: 0.4 [192309] [hits = 387500, size = 134709]
+Progress:  72.5% (66/91) | Time: 10:06:53 | SolveLeafNode: 398496 [10945, 0] | ActualLeaves: 4732779 (1.9s, 0.0s) gpu: (1.6s, 0.0) sub: 2.2[395718] merge: 0.4 [197741] [hits = 398445, size = 138393]
+Progress:  75.8% (69/91) | Time: 10:06:53 | SolveLeafNode: 416877 [18381, 0] | ActualLeaves: 4750664 (1.9s, 0.1s) gpu: (1.6s, 0.1) sub: 2.3[414186] merge: 0.4 [206955] [hits = 416826, size = 142722]
+Progress:  79.1% (72/91) | Time: 10:06:53 | SolveLeafNode: 430139 [13262, 0] | ActualLeaves: 4763476 (2.0s, 0.0s) gpu: (1.7s, 0.0) sub: 2.4[427718] merge: 0.4 [213710] [hits = 430088, size = 145126]
+Progress:  82.4% (75/91) | Time: 10:06:53 | SolveLeafNode: 444618 [14479, 0] | ActualLeaves: 4777429 (2.0s, 0.1s) gpu: (1.7s, 0.0) sub: 2.5[442222] merge: 0.5 [220960] [hits = 444567, size = 148112]
+Progress:  85.7% (78/91) | Time: 10:06:54 | SolveLeafNode: 460631 [16013, 0] | ActualLeaves: 4792958 (2.1s, 0.1s) gpu: (1.8s, 0.1) sub: 2.6[458318] merge: 0.5 [228998] [hits = 460580, size = 152125]
+Progress:  89.0% (81/91) | Time: 10:06:54 | SolveLeafNode: 471373 [10742, 0] | ActualLeaves: 4803344 (2.2s, 0.0s) gpu: (1.8s, 0.0) sub: 2.6[469178] merge: 0.5 [234418] [hits = 471322, size = 153779]
+Progress:  92.3% (84/91) | Time: 10:06:54 | SolveLeafNode: 490451 [19078, 0] | ActualLeaves: 4821930 (2.2s, 0.1s) gpu: (1.9s, 0.1) sub: 2.7[488256] merge: 0.5 [243940] [hits = 490400, size = 158819]
+Progress:  95.6% (87/91) | Time: 10:06:54 | SolveLeafNode: 496925 [6474, 0] | ActualLeaves: 4828108 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[495024] merge: 0.5 [247321] [hits = 496874, size = 159400]
+Progress:  98.9% (90/91) | Time: 10:06:54 | SolveLeafNode: 498461 [1536, 0] | ActualLeaves: 4829476 (2.3s, 0.0s) gpu: (1.9s, 0.0) sub: 2.8[496854] merge: 0.5 [248235] [hits = 498410, size = 159454]
+
+ |   5.0 seconds | SolveLeafNode: 498627 
+Total time elapsed: 5.0
+	Terminal time: 0.0
+	Merging time: 0.5
+	LB Merging time: 0.0
+	UB Substracting time: 2.8
+	Reconstructing time: 0.0
+Terminal calls: 0
+	Terminal 1 node: 0
+	Terminal 2 node: 0
+	Terminal 3 node: 0
+Leaf wrapper (Solver::SolveLeafNode): 0.7s over 501001 calls, avg front 16.1 points
+UB subtracting: 497198 calls, 0 trivial (copy UB), 497198 full
+	UB size     avg 11.5 max 12
+	sols size   avg 6.4 max 12
+	corners     avg 11.0 max 66
+	updated UB  avg 10.8 max 12
+	corner merge pairs avg 60.6
+Merge index: 247216 of 250511 merges, 74981830 of 77110208 candidates rejected by it (3843 merges skipping runs: 7042312 index queries)
+Merge live: 247216 merges (247216 dense index), 2128378 candidates accepted, 1795008 into the UB, 1789020 into the solutions
+ Depth-1 batches: 3757, leaves prefetched: 162377
+   prefetch host: prep 0.35s (0 batches on 24 threads), gpu calls (wall) 1.90s, build 0.00s
+   prefetch device: sums 0.99s, fronts 0.82s over 3757 batches (0.48 ms/batch)
+   prefetch children: 162377 computed, 2972 duplicates dropped, 2637026 front points, 10900854 buckets
+   leaf cache hits: 500950 in 0.13s
+ Leaf keys by branch (leaves of 256+ instances): 916 of 500950 cache hits, 295 leaves registered
+ Look-ahead: 123 depth-2 nodes (0.01s), 6546 children queued, 0 dropped, 6529 batched by the worker; search's depth-1 nodes: 5590 done ahead, 197 waited for (0.10s), 17 taken from the queue, 0 not queued
+ Sibling subtraction: 3156 splits, 119 parent passes; summed 0.2M leaf instances vs 0.6M directly (30.4%)
+  * 307 solutions in 5.00 s: lightgbm/f10/result/D3-N7-L10/solutions.json
+
+================================================================================
+ TOP 10 (BEST) SOLUTIONS
+Rank   Sol#   Depth   Nodes   Train Cost   Train Flip   Train Total  Test Cost    Test Flip    Test Total  
+------------------------------------------------------------------------------------------------------------------------
+1      #0     3       6       0.1129       0.0225       0.1354       0.1063       0.0345       0.1408      
+2      #1     3       6       0.1098       0.0257       0.1356       0.1063       0.0345       0.1408      
+3      #2     3       7       0.1068       0.0289       0.1358       0.1130       0.0345       0.1474      
+4      #3     3       7       0.1048       0.0322       0.1370       0.1064       0.1034       0.2099      
+5      #4     3       7       0.1033       0.0354       0.1386       0.1054       0.0345       0.1398      
+6      #5     3       7       0.1201       0.0193       0.1394       0.1099       0.0690       0.1789      
+7      #6     3       7       0.1021       0.0386       0.1407       0.1032       0.0345       0.1377      
+8      #7     3       7       0.1011       0.0418       0.1429       0.1012       0.0345       0.1357      
+9      #8     3       7       0.1282       0.0161       0.1443       0.1176       0.0345       0.1520      
+10     #9     3       7       0.0996       0.0450       0.1447       0.1015       0.0345       0.1360      
+ Loading 97417 actions from results/sogar/german/actions.json...
+ Loading context from results/sogar/german/context.json...

@@ -1,10 +1,18 @@
+--extra-index-url https://pypi.nvidia.com
 numpy
 pandas
 tabulate
 scikit-learn
+threadpoolctl
+scipy
+numba
 lightgbm
 graphviz
 matplotlib
 torch
 xgboost
 pytorch_tabnet
+cupy-cuda13x
+cuml-cu13
+nvforest-cu13
+pybind11

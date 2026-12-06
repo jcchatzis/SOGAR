@@ -1,0 +1,265 @@
+{
+  "german":{
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "GoodCustomer",
+      "labels": ["Good", "Bad"]
+    },
+    "immutable": ["Age", "ForeignWorker", "Single", "Gender"],
+    "exp": true,
+    "bins": {
+      "Age": {
+        "n_bins": 5
+      },
+      "LoanDuration": {
+        "n_bins": 30,
+        "max_steps": 5,
+        "step_size": 2
+      },
+      "LoanAmount": {
+        "n_bins": 10,
+        "max_steps": 10,
+        "step_size": 500
+      },
+      "LoanRateAsPercentOfIncome": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "YearsAtCurrentHome": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "NumberOfOtherLoansAtBank": {
+        "n_bins": 4,
+        "max_steps": 3
+      }
+    }
+  },
+  "adult": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 500,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "Income",
+      "labels": [">50K","<=50K"]
+    },
+    "immutable": ["fnlwgt", "Race", "Sex", "Country"],
+    "increase": ["Age"],
+    "bins": {
+      "Age": {
+        "n_bins": 10,
+        "max_steps": 5,
+        "step_size": 5
+      },
+      "fnlwgt" : {
+        "n_bins": 10
+      },
+      "Education-Num": {
+        "n_bins": 10,
+        "max_steps": 5
+      },
+      "Capital_Gain": {
+        "n_bins": 10,
+        "max_steps": 5,
+        "step_size": 500
+      },
+      "Capital_Loss": {
+        "n_bins": 10,
+        "max_steps": 5,
+        "step_size": 500
+      },
+      "Hours_per_week": {
+        "n_bins": 10,
+        "max_steps": 5,
+        "step_size": 3
+      }
+    },
+    "exp": true
+  },
+  "bank": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "target": {
+      "name": "subscribe",
+      "labels": ["Yes", "No"]
+    },
+    "immutable": ["age", "balance", "job", "marital", "education", "default", "housing", "loan"],
+    "increase": ["campaign", "previous"],
+    "exp": true,
+    "bins": {
+      "age": {
+        "n_bins": 10
+      },
+      "balance": {
+        "n_bins": 10
+      },
+      "duration": {
+        "n_bins": 20,
+        "max_steps": 5,
+        "step_size": 50
+      },
+      "campaign": {
+        "n_bins": 20,
+        "max_steps": 5,
+        "step_size": 5
+      },
+      "pdays": {
+        "n_bins": 10,
+        "max_steps": 5,
+        "step_size": 50
+      },
+      "previous": {
+        "n_bins": 5,
+        "max_steps": 4,
+        "step_size": 2
+      }
+    }
+  },
+  "attrition": {
+    "n_folds": 10,
+    "solver": {
+      "max_depth": 3,
+      "min_leaf_size": 10,
+      "time": 7200
+    },
+    "cache": {
+      "loss": "01",
+      "cost": "MPS"
+    },
+    "actions": {
+      "max_combinations": 3,
+      "min_combinations": 1,
+      "categorical_mode": "target",
+      "include_categorical": true
+    },
+    "actions_combinations": 3,
+    "target": {
+      "name": "Attrition",
+      "labels": ["No", "Yes"]
+    },
+    "immutable": ["Age", "DistanceFromHome", "Education", "NumCompaniesWorked", "EducationField", "MaritalStatus", "Gender"],
+    "increase": ["YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrentManager"],
+    "exp": true,
+    "bins": {
+      "Age": {
+        "n_bins": 20
+      },
+      "BusinessTravel": {
+        "n_bins": 3,
+        "max_steps": 2
+      },
+      "DistanceFromHome": {
+        "n_bins": 5
+      },
+      "Education": {
+        "n_bins": 5
+      },
+      "EnvironmentSatisfaction": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "JobInvolvement": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "JobLevel": {
+        "n_bins": 5,
+        "max_steps": 3
+      },
+      "JobSatisfaction": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "MonthlyIncome": {
+        "n_bins": 50,
+        "max_steps": 3,
+        "step_size": 500
+      },
+      "NumCompaniesWorked": {
+        "n_bins": 4
+      },
+      "PercentSalaryHike": {
+        "n_bins": 7,
+        "max_steps": 3
+      },
+      "RelationshipSatisfaction": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "StockOptionLevel": {
+        "n_bins": 4,
+        "max_steps": 1
+      },
+      "TotalWorkingYears": {
+        "n_bins": 9,
+        "max_steps": 2
+      },
+      "TrainingTimesLastYear": {
+        "n_bins": 7,
+        "max_steps": 2
+      },
+      "WorkLifeBalance": {
+        "n_bins": 4,
+        "max_steps": 3
+      },
+      "YearsAtCompany": {
+        "n_bins": 5,
+        "max_steps": 4
+      },
+      "YearsInCurrentRole": {
+        "n_bins": 5,
+        "max_steps": 4
+      },
+      "YearsSinceLastPromotion": {
+        "n_bins": 5,
+        "max_steps": 4
+      },
+      "YearsWithCurrManager": {
+        "n_bins": 5,
+        "max_steps": 4
+      }
+    }
+  }
+}

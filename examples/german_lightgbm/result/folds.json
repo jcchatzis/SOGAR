@@ -1,0 +1,105 @@
+{
+ "result": "D3-N7-L10",
+ "folds": [
+  {
+   "fold": 1,
+   "train_cost": 0.1250433618336266,
+   "train_flip_failure": 0.028037383177570093,
+   "train_invalidity": 0.1530807450111967,
+   "test_cost": 0.12986527937345016,
+   "test_flip_failure": 0.1794871794871795,
+   "test_invalidity": 0.3093524588606297,
+   "time": 5.0
+  },
+  {
+   "fold": 2,
+   "train_cost": 0.11423598757025853,
+   "train_flip_failure": 0.042483660130718956,
+   "train_invalidity": 0.1567196477009775,
+   "test_cost": 0.10650579159458479,
+   "test_flip_failure": 0.1,
+   "test_invalidity": 0.2065057915945848,
+   "time": 5.0
+  },
+  {
+   "fold": 3,
+   "train_cost": 0.11606821417808533,
+   "train_flip_failure": 0.038461538461538464,
+   "train_invalidity": 0.1545297526396238,
+   "test_cost": 0.12018654681742191,
+   "test_flip_failure": 0.0625,
+   "test_invalidity": 0.1826865468174219,
+   "time": 6.0
+  },
+  {
+   "fold": 4,
+   "train_cost": 0.10936914461062235,
+   "train_flip_failure": 0.0392156862745098,
+   "train_invalidity": 0.14858483088513214,
+   "test_cost": 0.09934398837578602,
+   "test_flip_failure": 0.20512820512820512,
+   "test_invalidity": 0.30447219350399113,
+   "time": 5.0
+  },
+  {
+   "fold": 5,
+   "train_cost": 0.11390073008977683,
+   "train_flip_failure": 0.01592356687898089,
+   "train_invalidity": 0.12982429696875772,
+   "test_cost": 0.11972015735603148,
+   "test_flip_failure": 0.03225806451612903,
+   "test_invalidity": 0.1519782218721605,
+   "time": 5.0
+  },
+  {
+   "fold": 6,
+   "train_cost": 0.10751575407533898,
+   "train_flip_failure": 0.028391167192429023,
+   "train_invalidity": 0.135906921267768,
+   "test_cost": 0.09631826476224008,
+   "test_flip_failure": 0.03225806451612903,
+   "test_invalidity": 0.1285763292783691,
+   "time": 5.0
+  },
+  {
+   "fold": 7,
+   "train_cost": 0.11490613679870282,
+   "train_flip_failure": 0.029411764705882353,
+   "train_invalidity": 0.14431790150458518,
+   "test_cost": 0.12350923546722957,
+   "test_flip_failure": 0.05714285714285714,
+   "test_invalidity": 0.18065209261008672,
+   "time": 5.0
+  },
+  {
+   "fold": 8,
+   "train_cost": 0.09653958282735828,
+   "train_flip_failure": 0.025974025974025976,
+   "train_invalidity": 0.12251360880138426,
+   "test_cost": 0.0960492854937911,
+   "test_flip_failure": 0.0625,
+   "test_invalidity": 0.1585492854937911,
+   "time": 4.0
+  },
+  {
+   "fold": 9,
+   "train_cost": 0.11653598237782717,
+   "train_flip_failure": 0.02666666666666667,
+   "train_invalidity": 0.14320264904449384,
+   "test_cost": 0.12162940407341177,
+   "test_flip_failure": 0.06060606060606061,
+   "test_invalidity": 0.18223546467947238,
+   "time": 5.0
+  },
+  {
+   "fold": 10,
+   "train_cost": 0.11293893705131157,
+   "train_flip_failure": 0.022508038585209004,
+   "train_invalidity": 0.13544697563652058,
+   "test_cost": 0.10628348409101881,
+   "test_flip_failure": 0.034482758620689655,
+   "test_invalidity": 0.14076624271170846,
+   "time": 5.0
+  }
+ ]
+}
